@@ -3,6 +3,7 @@ import { Button, Modal, Spinner } from '../../components'
 import { formatLongDate } from '../../lib/formatters'
 import { validateReschedule } from './validateReschedule'
 import type { DeliveryOrderDetail } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface DeliveryRescheduleModalProps {
   isOpen: boolean
@@ -12,14 +13,25 @@ export interface DeliveryRescheduleModalProps {
   onConfirm: (values: { newDate: string; reason: string }) => void
 }
 
-export function DeliveryRescheduleModal({ isOpen, order, isSaving, onClose, onConfirm }: DeliveryRescheduleModalProps) {
+export function DeliveryRescheduleModal({
+  isOpen,
+  order,
+  isSaving,
+  onClose,
+  onConfirm,
+}: DeliveryRescheduleModalProps) {
+  const { t } = useTranslation('deliveries')
   const [newDate, setNewDate] = useState('')
   const [reason, setReason] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   if (!order) {
     return (
-      <Modal isOpen={isOpen} onClose={onClose} title="Reagendar entrega">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        title={t('deliveryRescheduleModal.reagendarEntrega')}
+      >
         <div className="flex justify-center py-6">
           <Spinner />
         </div>
@@ -31,7 +43,10 @@ export function DeliveryRescheduleModal({ isOpen, order, isSaving, onClose, onCo
 
   function handleConfirm() {
     if (!order) return
-    const validationError = validateReschedule({ newDate, reason }, order.expectedDeliveryDate)
+    const validationError = validateReschedule(
+      { newDate, reason },
+      order.expectedDeliveryDate,
+    )
     if (validationError) {
       setError(validationError)
       return
@@ -41,20 +56,26 @@ export function DeliveryRescheduleModal({ isOpen, order, isSaving, onClose, onCo
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Reagendar entrega">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('deliveryRescheduleModal.reagendarEntrega')}
+    >
       <div className="flex flex-col gap-4">
         <p className="text-sm text-ink-muted">
-          {order.orderNumber} ({order.items.length} {order.items.length === 1 ? 'subpedido' : 'subpedidos'}) ·{' '}
+          {order.orderNumber} ({t('shared.subpedidos', { count: order.items.length })}) ·{' '}
           {supplierNames || '—'}
         </p>
 
         <p className="text-sm text-ink">
-          Data atual de entrega: {formatLongDate(new Date(`${order.expectedDeliveryDate}T00:00:00`))}
+          {t('deliveryRescheduleModal.currentDate', {
+            date: formatLongDate(new Date(`${order.expectedDeliveryDate}T00:00:00`)),
+          })}
         </p>
 
         <div className="flex flex-col gap-1">
           <label htmlFor="reschedule-new-date" className="text-sm font-medium text-ink">
-            Nova Data de Entrega
+            {t('deliveryRescheduleModal.novaDataDeEntrega')}
           </label>
           <input
             id="reschedule-new-date"
@@ -67,7 +88,7 @@ export function DeliveryRescheduleModal({ isOpen, order, isSaving, onClose, onCo
 
         <div className="flex flex-col gap-1">
           <label htmlFor="reschedule-reason" className="text-sm font-medium text-ink">
-            Motivo (opcional)
+            {t('deliveryRescheduleModal.motivoOpcional')}
           </label>
           <textarea
             id="reschedule-reason"
@@ -82,10 +103,10 @@ export function DeliveryRescheduleModal({ isOpen, order, isSaving, onClose, onCo
 
         <div className="flex justify-end gap-2 border-t border-line pt-3">
           <Button variant="secondary" onClick={onClose}>
-            Cancelar
+            {t('deliveryRescheduleModal.cancelar')}
           </Button>
           <Button onClick={handleConfirm} disabled={isSaving}>
-            Confirmar Reagendamento
+            {t('deliveryRescheduleModal.confirmarReagendamento')}
           </Button>
         </div>
       </div>

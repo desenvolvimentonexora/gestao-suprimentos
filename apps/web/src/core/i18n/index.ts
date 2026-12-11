@@ -104,6 +104,16 @@ void i18n.use(initReactI18next).init({
   returnNull: false,
 })
 
+// Idioma padrão do tenant (settings.default_locale). Conteúdo enviado a terceiros
+// (e-mail/WhatsApp ao fornecedor) usa este idioma, não o do usuário logado.
+let tenantDefaultLocale: Locale = DEFAULT_LOCALE
+export function setTenantDefaultLocale(locale: Locale): void {
+  tenantDefaultLocale = locale
+}
+export function getTenantDefaultLocale(): Locale {
+  return tenantDefaultLocale
+}
+
 export function setLocale(locale: Locale): Promise<unknown> {
   document.documentElement.lang = locale
   return i18n.changeLanguage(locale)

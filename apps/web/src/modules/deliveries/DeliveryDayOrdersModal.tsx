@@ -1,6 +1,11 @@
 import { Modal } from '../../components'
+import { useTranslation } from 'react-i18next'
 import { formatLongDate } from '../../lib/formatters'
-import { DELIVERY_STATUS_BADGE_CLASSES, DELIVERY_STATUS_BORDER_CLASSES, getDeliveryStatus } from './deliveryStatus'
+import {
+  DELIVERY_STATUS_BADGE_CLASSES,
+  DELIVERY_STATUS_BORDER_CLASSES,
+  getDeliveryStatus,
+} from './deliveryStatus'
 import type { DeliveryOrderRow } from './types'
 
 export interface DeliveryDayOrdersModalProps {
@@ -12,8 +17,20 @@ export interface DeliveryDayOrdersModalProps {
   onSelectOrder: (orderId: string) => void
 }
 
-export function DeliveryDayOrdersModal({ isOpen, isoDate, orders, today, onClose, onSelectOrder }: DeliveryDayOrdersModalProps) {
-  const title = isoDate ? `Pedidos de ${formatLongDate(new Date(`${isoDate}T00:00:00`))}` : 'Pedidos do dia'
+export function DeliveryDayOrdersModal({
+  isOpen,
+  isoDate,
+  orders,
+  today,
+  onClose,
+  onSelectOrder,
+}: DeliveryDayOrdersModalProps) {
+  const { t } = useTranslation('deliveries')
+  const title = isoDate
+    ? t('deliveryDayOrdersModal.title', {
+        date: formatLongDate(new Date(`${isoDate}T00:00:00`)),
+      })
+    : t('deliveryDayOrdersModal.titleFallback')
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>

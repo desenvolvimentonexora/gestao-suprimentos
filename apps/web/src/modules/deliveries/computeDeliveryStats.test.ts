@@ -26,7 +26,11 @@ describe('computeDeliveryStats', () => {
       makeOrder({ id: 'o1', expectedDeliveryDate: '2026-09-10' }), // atrasado
       makeOrder({ id: 'o2', expectedDeliveryDate: '2026-09-15' }), // hoje
       makeOrder({ id: 'o3', expectedDeliveryDate: '2026-09-20' }), // no prazo
-      makeOrder({ id: 'o4', expectedDeliveryDate: '2026-09-01', deliveredAt: '2026-09-14T00:00:00Z' }), // chegou · AR pendente
+      makeOrder({
+        id: 'o4',
+        expectedDeliveryDate: '2026-09-01',
+        deliveredAt: '2026-09-14T00:00:00Z',
+      }), // chegou · AR pendente
     ]
     expect(computeDeliveryStats(orders, today)).toEqual({
       totalAtivos: 4,
@@ -46,10 +50,20 @@ describe('computeDeliveryStats', () => {
         deliveryReceiptConfirmedAt: '2026-09-06T00:00:00Z',
       }),
     ]
-    expect(computeDeliveryStats(orders, today)).toEqual({ totalAtivos: 0, atrasados: 0, hoje: 0, futuros: 0 })
+    expect(computeDeliveryStats(orders, today)).toEqual({
+      totalAtivos: 0,
+      atrasados: 0,
+      hoje: 0,
+      futuros: 0,
+    })
   })
 
   it('retorna todos os contadores zerados quando não há pedidos', () => {
-    expect(computeDeliveryStats([], today)).toEqual({ totalAtivos: 0, atrasados: 0, hoje: 0, futuros: 0 })
+    expect(computeDeliveryStats([], today)).toEqual({
+      totalAtivos: 0,
+      atrasados: 0,
+      hoje: 0,
+      futuros: 0,
+    })
   })
 })

@@ -11,7 +11,12 @@ export interface DeliveryPartialChecklistProps {
 // Marca a entrega item a item, sem exigir que todos os itens do pedido
 // estejam entregues pra fechar — "Pedido Chegou" (delivered_at do pedido) é
 // uma ação separada, não amarrada a este checklist.
-export function DeliveryPartialChecklist({ orderNumber, items, isSaving, onToggleItem }: DeliveryPartialChecklistProps) {
+export function DeliveryPartialChecklist({
+  orderNumber,
+  items,
+  isSaving,
+  onToggleItem,
+}: DeliveryPartialChecklistProps) {
   return (
     <ul className="flex flex-col gap-2 rounded border border-line bg-bg p-3">
       {items.map((item, index) => (

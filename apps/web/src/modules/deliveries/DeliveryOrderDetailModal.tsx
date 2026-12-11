@@ -12,7 +12,7 @@ import {
   User,
 } from 'lucide-react'
 import { Button, Modal, Spinner } from '../../components'
-import { formatDate, formatLongDate } from '../../lib/formatters'
+import { formatCurrency, formatDate, formatLongDate } from '../../lib/formatters'
 import { buildCobrancaMessage } from './buildCobrancaMessage'
 import { openMailto } from './buildMailtoUrl'
 import { buildWhatsAppUrl } from './buildWhatsAppUrl'
@@ -21,7 +21,7 @@ import { DeliveryActionButton } from './DeliveryActionButton'
 import {
   DELIVERY_STATUS_BORDER_CLASSES,
   DELIVERY_STATUS_HEADER_CLASSES,
-  DELIVERY_STATUS_LABELS,
+  DELIVERY_STATUS_KEYS,
   DELIVERY_STATUS_TEXT_CLASSES,
   getDeliveryStatus,
 } from './deliveryStatus'
@@ -29,9 +29,11 @@ import { DeliveryNotesField } from './DeliveryNotesField'
 import { DeliveryPartialChecklist } from './DeliveryPartialChecklist'
 import { formatSubpedidoLabel } from './formatSubpedidoLabel'
 import type { DeliveryOrderDetail } from './types'
+import { useTranslation } from 'react-i18next'
 
+// Pedidos vêm do ERP em reais; o idioma muda só a formatação.
 function formatCurrencyBRL(value: number): string {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
+  return formatCurrency(value, 'BRL')
 }
 
 export interface DeliveryOrderDetailModalProps {
@@ -63,11 +65,16 @@ export function DeliveryOrderDetailModal({
   onSaveNotes,
   isSavingNotes,
 }: DeliveryOrderDetailModalProps) {
+  const { t } = useTranslation('deliveries')
   const [showPartial, setShowPartial] = useState(false)
 
   if (!order) {
     return (
-      <Modal isOpen={isOpen} onClose={onClose} title="Pedido">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        title={t('deliveryOrderDetailModal.pedido')}
+      >
         <div className="flex justify-center py-6">
           <Spinner />
         </div>
@@ -90,14 +97,18 @@ export function DeliveryOrderDetailModal({
   function handleSendWhatsApp() {
     if (!primaryContact?.phone || !order) return
     const message = buildCobrancaMessage(order, primarySupplier?.name ?? '', today)
-    window.open(buildWhatsAppUrl(primaryContact.phone, message.body), '_blank', 'noopener')
+    window.open(
+      buildWhatsAppUrl(primaryContact.phone, message.body),
+      '_blank',
+      'noopener',
+    )
   }
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`Pedido ${order.orderNumber}`}
+      title={t('deliveryOrderDetailModal.orderTitle', { number: order.orderNumber })}
       titleClassName="text-white"
       headerClassName={DELIVERY_STATUS_HEADER_CLASSES[status]}
       maxWidthClassName="max-w-2xl"
@@ -106,15 +117,20 @@ export function DeliveryOrderDetailModal({
           próprio `mb-2` — os dois juntos abririam uma faixa branca entre o
           título e esta faixa. -mt-6 cancela os dois (16px do gap + 8px do
           mb-2), colando as duas faixas coloridas sem espaço entre elas. */}
-      <div className={`-mx-6 -mt-6 px-6 pb-3 text-sm ${DELIVERY_STATUS_HEADER_CLASSES[status]}`}>
+      <div
+        className={`-mx-6 -mt-6 px-6 pb-3 text-sm ${DELIVERY_STATUS_HEADER_CLASSES[status]}`}
+      >
         <div className="flex flex-wrap items-center gap-2">
-          <span>{formatLongDate(new Date(`${order.expectedDeliveryDate}T00:00:00`))}</span>
+          <span>
+            {formatLongDate(new Date(`${order.expectedDeliveryDate}T00:00:00`))}
+          </span>
           <span className="rounded-full border border-white/40 bg-white/15 px-2 py-0.5 text-xs font-medium">
-            {DELIVERY_STATUS_LABELS[status]}
+            {t(DELIVERY_STATUS_KEYS[status])}
           </span>
         </div>
         <p className="mt-1">
-          <span className="font-medium">Obra:</span> {order.unitName}
+          <span className="font-medium">{t('deliveryOrderDetailModal.obra')}</span>{' '}
+          {order.unitName}
         </p>
       </div>
 
@@ -128,10 +144,16 @@ export function DeliveryOrderDetailModal({
             className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-bg"
           >
             <span className="flex flex-wrap items-center gap-1.5 text-ink">
-              <ShoppingCart size={14} className={DELIVERY_STATUS_TEXT_CLASSES[status]} aria-hidden="true" />
-              <span className={`font-semibold ${DELIVERY_STATUS_TEXT_CLASSES[status]}`}>PC {order.orderNumber}</span>
+              <ShoppingCart
+                size={14}
+                className={DELIVERY_STATUS_TEXT_CLASSES[status]}
+                aria-hidden="true"
+              />
+              <span className={`font-semibold ${DELIVERY_STATUS_TEXT_CLASSES[status]}`}>
+                {t('deliveryOrderDetailModal.pcNumber', { number: order.orderNumber })}
+              </span>
               <span className="text-ink-muted">
-                ({order.items.length} {order.items.length === 1 ? 'subpedido' : 'subpedidos'})
+                ({t('shared.subpedidos', { count: order.items.length })})
               </span>
               <Building2 size={14} className="text-ink-muted" aria-hidden="true" />
               <span>{supplierNames || '—'}</span>
@@ -143,9 +165,12 @@ export function DeliveryOrderDetailModal({
           </button>
 
           {order.suppliers.map((supplier) => (
-            <div key={supplier.id} className="flex flex-wrap items-center gap-3 border-t border-line p-3 text-sm text-ink-muted">
+            <div
+              key={supplier.id}
+              className="flex flex-wrap items-center gap-3 border-t border-line p-3 text-sm text-ink-muted"
+            >
               {supplier.contacts.length === 0 ? (
-                <span>Sem contato cadastrado.</span>
+                <span>{t('deliveryOrderDetailModal.semContatoCadastrado')}</span>
               ) : (
                 supplier.contacts.map((contact) => (
                   <span key={contact.id} className="flex flex-wrap items-center gap-3">
@@ -175,12 +200,14 @@ export function DeliveryOrderDetailModal({
 
           <div className="flex flex-wrap items-center gap-3 border-t border-line p-3 text-sm text-ink-muted">
             <span className="flex items-center gap-1">
-              <Calendar size={12} aria-hidden="true" /> Entrega em{' '}
-              {formatDate(new Date(`${order.expectedDeliveryDate}T00:00:00`))}
+              <Calendar size={12} aria-hidden="true" />{' '}
+              {t('deliveryOrderDetailModal.deliveryOn', {
+                date: formatDate(new Date(`${order.expectedDeliveryDate}T00:00:00`)),
+              })}
             </span>
             <span className="flex items-center gap-1">
-              <Package size={12} aria-hidden="true" /> {order.items.length}{' '}
-              {order.items.length === 1 ? 'item' : 'itens'}
+              <Package size={12} aria-hidden="true" />{' '}
+              {t('shared.itens', { count: order.items.length })}
             </span>
           </div>
         </div>
@@ -188,24 +215,38 @@ export function DeliveryOrderDetailModal({
         <div className="rounded border border-line bg-surface p-3">
           <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700">
             <AlertTriangle size={14} aria-hidden="true" />
-            {order.items.length} {order.items.length === 1 ? 'subpedido' : 'subpedidos'} no total (
-            {order.items.length} {order.items.length === 1 ? 'item' : 'itens'})
+            {t('deliveryOrderDetailModal.totalSummary', {
+              orders: t('shared.subpedidos', { count: order.items.length }),
+              items: t('shared.itens', { count: order.items.length }),
+            })}
           </p>
           <ul className="flex flex-col gap-1 text-sm text-ink">
             {order.items.map((item, index) => (
-              <li key={item.id} className="flex items-center justify-between border-b border-line py-1 last:border-0">
+              <li
+                key={item.id}
+                className="flex items-center justify-between border-b border-line py-1 last:border-0"
+              >
                 <span>
                   {formatSubpedidoLabel(order.orderNumber, index)} ·{' '}
-                  {item.materialCode ?? item.materialName} · Qtd{' '}
-                  {item.quantity} {item.unitOfMeasure ?? ''}
+                  {item.materialCode ?? item.materialName} ·{' '}
+                  {t('deliveryOrderDetailModal.qty', {
+                    quantity: item.quantity,
+                    unit: item.unitOfMeasure ?? '',
+                  })}
                 </span>
-                <span className="text-ink-muted">{formatCurrencyBRL(item.quantity * item.unitPrice)}</span>
+                <span className="text-ink-muted">
+                  {formatCurrencyBRL(item.quantity * item.unitPrice)}
+                </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <DeliveryNotesField notes={order.deliveryNotes} isSaving={isSavingNotes} onSave={onSaveNotes} />
+        <DeliveryNotesField
+          notes={order.deliveryNotes}
+          isSaving={isSavingNotes}
+          onSave={onSaveNotes}
+        />
 
         {showPartial && (
           <DeliveryPartialChecklist
@@ -221,37 +262,49 @@ export function DeliveryOrderDetailModal({
             <DeliveryActionButton
               tone="blue"
               disabled={!primaryContact?.email}
-              title={primaryContact?.email ? undefined : 'Fornecedor sem e-mail cadastrado'}
+              title={
+                primaryContact?.email ? undefined : t('deliveryOrderDetailModal.noEmail')
+              }
               onClick={handleSendCobranca}
             >
-              Enviar Cobrança
+              {t('deliveryOrderDetailModal.enviarCobranca')}
             </DeliveryActionButton>
             <DeliveryActionButton
               tone="green"
               disabled={!primaryContact?.phone}
-              title={primaryContact?.phone ? undefined : 'Fornecedor sem telefone cadastrado'}
+              title={
+                primaryContact?.phone ? undefined : t('deliveryOrderDetailModal.noPhone')
+              }
               onClick={handleSendWhatsApp}
             >
-              WhatsApp
+              {t('deliveryOrderDetailModal.whatsapp')}
             </DeliveryActionButton>
             <DeliveryActionButton tone="neutral" onClick={() => onViewOrder(order.id)}>
-              Ver Pedido
+              {t('deliveryOrderDetailModal.verPedido')}
             </DeliveryActionButton>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <DeliveryActionButton tone="blue" onClick={() => onReschedule(order.id)}>
-              Reagendar
+              {t('deliveryOrderDetailModal.reagendar')}
             </DeliveryActionButton>
-            <DeliveryActionButton tone="amber" onClick={() => setShowPartial((current) => !current)}>
-              Entrega Parcial
+            <DeliveryActionButton
+              tone="amber"
+              onClick={() => setShowPartial((current) => !current)}
+            >
+              {t('deliveryOrderDetailModal.entregaParcial')}
             </DeliveryActionButton>
             {order.deliveredAt ? (
               <span className="flex items-center text-sm text-ink-muted">
-                Chegou em {formatDate(new Date(order.deliveredAt))}
+                {t('deliveryOrderDetailModal.arrivedOn', {
+                  date: formatDate(new Date(order.deliveredAt)),
+                })}
               </span>
             ) : (
-              <Button onClick={() => onMarkDelivered(order.id)} disabled={isMarkingDelivered}>
-                Pedido Chegou
+              <Button
+                onClick={() => onMarkDelivered(order.id)}
+                disabled={isMarkingDelivered}
+              >
+                {t('deliveryOrderDetailModal.pedidoChegou')}
               </Button>
             )}
           </div>

@@ -18,7 +18,11 @@ export function buildCalendarGrid(year: number, month: number): CalendarDay[][] 
   const lastOfMonth = new Date(year, month + 1, 0)
 
   const gridStart = new Date(year, month, 1 - firstOfMonth.getDay())
-  const gridEnd = new Date(year, month, lastOfMonth.getDate() + (6 - lastOfMonth.getDay()))
+  const gridEnd = new Date(
+    year,
+    month,
+    lastOfMonth.getDate() + (6 - lastOfMonth.getDay()),
+  )
 
   const weeks: CalendarDay[][] = []
   let week: CalendarDay[] = []

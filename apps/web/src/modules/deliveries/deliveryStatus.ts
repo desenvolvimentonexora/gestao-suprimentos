@@ -6,18 +6,20 @@ import type { DeliveryOrderRow, DeliveryStatus } from './types'
 // (CLAUDE.md §7), mas continuam configuráveis por tenant (regra 4.1: nada
 // de cor fixa no código) — daqui só saem nomes de classe Tailwind, nunca
 // um valor de cor literal.
-export const DELIVERY_STATUS_LABELS: Record<DeliveryStatus, string> = {
-  atrasado: 'Atrasado',
-  hoje: 'Hoje',
-  no_prazo: 'No prazo',
-  chegou_ar_pendente: 'Chegou · AR pendente',
-}
+// Chaves do namespace deliveries (locales/<idioma>/deliveries.json).
+export const DELIVERY_STATUS_KEYS = {
+  atrasado: 'status.atrasado',
+  hoje: 'status.hoje',
+  no_prazo: 'status.no_prazo',
+  chegou_ar_pendente: 'status.chegou_ar_pendente',
+} as const satisfies Record<DeliveryStatus, string>
 
 export const DELIVERY_STATUS_BADGE_CLASSES: Record<DeliveryStatus, string> = {
   atrasado: 'border-status-atrasado/30 bg-status-atrasado/10 text-status-atrasado',
   hoje: 'border-status-hoje/30 bg-status-hoje/10 text-status-hoje',
   no_prazo: 'border-status-no-prazo/30 bg-status-no-prazo/10 text-status-no-prazo',
-  chegou_ar_pendente: 'border-status-chegou-ar-pendente/30 bg-status-chegou-ar-pendente/10 text-status-chegou-ar-pendente',
+  chegou_ar_pendente:
+    'border-status-chegou-ar-pendente/30 bg-status-chegou-ar-pendente/10 text-status-chegou-ar-pendente',
 }
 
 export const DELIVERY_STATUS_DOT_CLASSES: Record<DeliveryStatus, string> = {
@@ -62,7 +64,9 @@ function toDateOnly(date: Date): number {
 // Pedido some da cobrança quando é cancelado ou quando a entrega já foi
 // confirmada por completo (AR recebido) — os 4 status do calendário só
 // existem enquanto o pedido está ativo.
-export function isActiveDelivery(order: Pick<DeliveryOrderRow, 'apiStatus' | 'deliveryReceiptConfirmedAt'>): boolean {
+export function isActiveDelivery(
+  order: Pick<DeliveryOrderRow, 'apiStatus' | 'deliveryReceiptConfirmedAt'>,
+): boolean {
   return order.apiStatus !== 'cancelled' && !order.deliveryReceiptConfirmedAt
 }
 

@@ -15,6 +15,11 @@ describe('validateReschedule', () => {
   })
 
   it('aceita uma nova data diferente da atual', () => {
-    expect(validateReschedule({ newDate: '2026-09-25', reason: 'Atraso do fornecedor' }, '2026-09-20')).toBeNull()
+    expect(
+      validateReschedule(
+        { newDate: '2026-09-25', reason: 'Atraso do fornecedor' },
+        '2026-09-20',
+      ),
+    ).toBeNull()
   })
 })

@@ -1,17 +1,10 @@
+import { i18n } from '../../core/i18n'
+import { formatIsoDateOnly } from '../../lib/formatters'
 import { getDeliveryStatus, isActiveDelivery } from './deliveryStatus'
 import type { DeliveryOrderRow } from './types'
 
-export interface OverdueExportRow {
-  'Nº PC': string
-  Fornecedor: string
-  Obra: string
-  'Entrega prevista': string
-  'Dias em atraso': number
-}
-
-function formatDateOnly(isoDate: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${isoDate}T00:00:00`))
-}
+// Colunas da planilha seguem o idioma ativo da interface.
+export type OverdueExportRow = Record<string, string | number>
 
 export function daysLate(expectedDeliveryDate: string, today: Date): number {
   const expected = new Date(`${expectedDeliveryDate}T00:00:00`)
@@ -19,14 +12,25 @@ export function daysLate(expectedDeliveryDate: string, today: Date): number {
   return Math.floor((todayOnly.getTime() - expected.getTime()) / (1000 * 60 * 60 * 24))
 }
 
-export function buildOverdueExportRows(orders: DeliveryOrderRow[], today: Date): OverdueExportRow[] {
+export function buildOverdueExportRows(
+  orders: DeliveryOrderRow[],
+  today: Date,
+): OverdueExportRow[] {
   return orders
-    .filter((order) => isActiveDelivery(order) && getDeliveryStatus(order, today) === 'atrasado')
+    .filter(
+      (order) =>
+        isActiveDelivery(order) && getDeliveryStatus(order, today) === 'atrasado',
+    )
     .map((order) => ({
-      'Nº PC': order.orderNumber,
-      Fornecedor: order.supplierNames.join(', '),
-      Obra: order.unitName,
-      'Entrega prevista': formatDateOnly(order.expectedDeliveryDate),
-      'Dias em atraso': daysLate(order.expectedDeliveryDate, today),
+      [i18n.t('export.pc', { ns: 'deliveries' })]: order.orderNumber,
+      [i18n.t('export.supplier', { ns: 'deliveries' })]: order.supplierNames.join(', '),
+      [i18n.t('export.unit', { ns: 'deliveries' })]: order.unitName,
+      [i18n.t('export.expectedDate', { ns: 'deliveries' })]: formatIsoDateOnly(
+        order.expectedDeliveryDate,
+      ),
+      [i18n.t('export.daysLate', { ns: 'deliveries' })]: daysLate(
+        order.expectedDeliveryDate,
+        today,
+      ),
     }))
 }

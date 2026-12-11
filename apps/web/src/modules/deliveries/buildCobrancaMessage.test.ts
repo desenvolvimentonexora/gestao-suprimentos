@@ -6,7 +6,12 @@ describe('buildCobrancaMessage', () => {
 
   it('menciona os dias de atraso quando o pedido está atrasado', () => {
     const message = buildCobrancaMessage(
-      { orderNumber: 'PC-100', unitName: 'UP Graça', expectedDeliveryDate: '2026-09-15', deliveredAt: null },
+      {
+        orderNumber: 'PC-100',
+        unitName: 'UP Graça',
+        expectedDeliveryDate: '2026-09-15',
+        deliveredAt: null,
+      },
       'Fornecedor Alfa',
       today,
     )
@@ -19,7 +24,12 @@ describe('buildCobrancaMessage', () => {
 
   it('não menciona atraso quando o pedido está no prazo', () => {
     const message = buildCobrancaMessage(
-      { orderNumber: 'PC-200', unitName: 'UP Graça', expectedDeliveryDate: '2026-09-25', deliveredAt: null },
+      {
+        orderNumber: 'PC-200',
+        unitName: 'UP Graça',
+        expectedDeliveryDate: '2026-09-25',
+        deliveredAt: null,
+      },
       'Fornecedor Beta',
       today,
     )

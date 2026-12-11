@@ -5,7 +5,13 @@ import { DeliveryNotesField } from './DeliveryNotesField'
 
 describe('DeliveryNotesField', () => {
   it('começa com a observação atual e o botão desabilitado', () => {
-    render(<DeliveryNotesField notes="Combinado com o fornecedor" isSaving={false} onSave={vi.fn()} />)
+    render(
+      <DeliveryNotesField
+        notes="Combinado com o fornecedor"
+        isSaving={false}
+        onSave={vi.fn()}
+      />,
+    )
     expect(screen.getByLabelText('Observações')).toHaveValue('Combinado com o fornecedor')
     expect(screen.getByRole('button', { name: '+ Add' })).toBeDisabled()
   })

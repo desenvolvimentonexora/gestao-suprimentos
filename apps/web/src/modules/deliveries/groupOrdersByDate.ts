@@ -1,6 +1,8 @@
 import type { DeliveryOrderRow } from './types'
 
-export function groupOrdersByDate(orders: DeliveryOrderRow[]): Map<string, DeliveryOrderRow[]> {
+export function groupOrdersByDate(
+  orders: DeliveryOrderRow[],
+): Map<string, DeliveryOrderRow[]> {
   const map = new Map<string, DeliveryOrderRow[]>()
   for (const order of orders) {
     const list = map.get(order.expectedDeliveryDate) ?? []

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as XLSX from 'xlsx'
 import { Button, Card, ComingSoonButton } from '../../components'
+import { i18n, useLocale } from '../../core/i18n'
 import { buildCalendarGrid } from './buildCalendarGrid'
 import { buildOverdueExportRows, type OverdueExportRow } from './buildOverdueExportRows'
 import { computeDeliveryStats } from './computeDeliveryStats'
@@ -21,13 +22,12 @@ import {
   useUnitOptions,
   useUpdateDeliveryNotes,
 } from './queries'
+import { useTranslation } from 'react-i18next'
 
 export interface DeliveryCalendarPageProps {
   tenantId: string
   userId: string
 }
-
-const MONTH_LABEL_FORMATTER = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
 
 function capitalizeFirst(text: string): string {
   return text.length === 0 ? text : text.charAt(0).toUpperCase() + text.slice(1)
@@ -36,13 +36,21 @@ function capitalizeFirst(text: string): string {
 function exportOverdueToExcel(rows: OverdueExportRow[]) {
   const worksheet = XLSX.utils.json_to_sheet(rows)
   const workbook = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Atrasados')
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    i18n.t('export.sheet', { ns: 'deliveries' }),
+  )
   XLSX.writeFile(workbook, 'pedidos-atrasados.xlsx')
 }
 
 export function DeliveryCalendarPage({ tenantId, userId }: DeliveryCalendarPageProps) {
+  const { t } = useTranslation('deliveries')
+  const locale = useLocale()
   const today = useMemo(() => new Date(), [])
-  const [visibleMonth, setVisibleMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1))
+  const [visibleMonth, setVisibleMonth] = useState(
+    () => new Date(today.getFullYear(), today.getMonth(), 1),
+  )
   const [search, setSearch] = useState('')
   const [unitFilter, setUnitFilter] = useState<string | null>(null)
   const [dayListIsoDate, setDayListIsoDate] = useState<string | null>(null)
@@ -64,15 +72,23 @@ export function DeliveryCalendarPage({ tenantId, userId }: DeliveryCalendarPageP
   const stats = computeDeliveryStats(filteredOrders, today)
   const weeks = buildCalendarGrid(visibleMonth.getFullYear(), visibleMonth.getMonth())
   const ordersByDate = groupOrdersByDate(filteredOrders)
-  const monthLabel = capitalizeFirst(MONTH_LABEL_FORMATTER.format(visibleMonth))
+  const monthLabel = capitalizeFirst(
+    new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
+      visibleMonth,
+    ),
+  )
   const dayListOrders = dayListIsoDate ? (ordersByDate.get(dayListIsoDate) ?? []) : []
 
   function goToPreviousMonth() {
-    setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))
+    setVisibleMonth(
+      (current) => new Date(current.getFullYear(), current.getMonth() - 1, 1),
+    )
   }
 
   function goToNextMonth() {
-    setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))
+    setVisibleMonth(
+      (current) => new Date(current.getFullYear(), current.getMonth() + 1, 1),
+    )
   }
 
   function goToToday() {
@@ -116,38 +132,51 @@ export function DeliveryCalendarPage({ tenantId, userId }: DeliveryCalendarPageP
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-semibold text-on-primary">Cobrador de Entregas</h1>
-              <p className="text-sm text-on-primary/80">Calendário de pedidos de compra por obra.</p>
+              <h1 className="text-2xl font-semibold text-on-primary">
+                {t('deliveryCalendarPage.cobradorDeEntregas')}
+              </h1>
+              <p className="text-sm text-on-primary/80">
+                {t('deliveryCalendarPage.calendarioDePedidosDeCompra')}
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="on-primary" onClick={handleExportOverdue}>
-                Exportar Atrasados
+                {t('deliveryCalendarPage.exportarAtrasados')}
               </Button>
               <Link
                 to="/suprimentos/equalizacao"
                 className="rounded border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-on-primary hover:bg-white/20"
               >
-                Importar PCs
+                {t('deliveryCalendarPage.importarPcs')}
               </Link>
-              <ComingSoonButton label="Monitor de NF (SEFAZ)" variant="on-primary" />
+              <ComingSoonButton
+                label={t('deliveryCalendarPage.monitorDeNfSefaz')}
+                variant="on-primary"
+              />
             </div>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Card>
-              <p className="text-xs text-ink-muted">Total Ativos</p>
+              <p className="text-xs text-ink-muted">
+                {t('deliveryCalendarPage.totalAtivos')}
+              </p>
               <p className="text-2xl font-semibold text-ink">{stats.totalAtivos}</p>
             </Card>
             <Card>
-              <p className="text-xs text-ink-muted">Atrasados</p>
+              <p className="text-xs text-ink-muted">
+                {t('deliveryCalendarPage.atrasados')}
+              </p>
               <p className="text-2xl font-semibold text-red-700">{stats.atrasados}</p>
             </Card>
             <Card>
-              <p className="text-xs text-ink-muted">Hoje</p>
+              <p className="text-xs text-ink-muted">{t('deliveryCalendarPage.hoje')}</p>
               <p className="text-2xl font-semibold text-blue-700">{stats.hoje}</p>
             </Card>
             <Card>
-              <p className="text-xs text-ink-muted">Futuros</p>
+              <p className="text-xs text-ink-muted">
+                {t('deliveryCalendarPage.futuros')}
+              </p>
               <p className="text-2xl font-semibold text-emerald-700">{stats.futuros}</p>
             </Card>
           </div>
@@ -157,34 +186,44 @@ export function DeliveryCalendarPage({ tenantId, userId }: DeliveryCalendarPageP
       <div className="mx-auto max-w-6xl px-6 py-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Button variant="secondary" onClick={goToPreviousMonth} aria-label="Mês anterior">
+            <Button
+              variant="secondary"
+              onClick={goToPreviousMonth}
+              aria-label={t('deliveryCalendarPage.mesAnterior')}
+            >
               ←
             </Button>
-            <span className="min-w-[10rem] text-center text-sm font-medium text-ink">{monthLabel}</span>
-            <Button variant="secondary" onClick={goToNextMonth} aria-label="Próximo mês">
+            <span className="min-w-[10rem] text-center text-sm font-medium text-ink">
+              {monthLabel}
+            </span>
+            <Button
+              variant="secondary"
+              onClick={goToNextMonth}
+              aria-label={t('deliveryCalendarPage.proximoMes')}
+            >
               →
             </Button>
           </div>
           <Button variant="secondary" onClick={goToToday}>
-            Hoje
+            {t('deliveryCalendarPage.hoje')}
           </Button>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
           <input
             type="search"
-            placeholder="Buscar por nº do PC ou fornecedor"
+            placeholder={t('deliveryCalendarPage.buscarPorNDoPc')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           <select
-            aria-label="Filtrar por obra"
+            aria-label={t('deliveryCalendarPage.filtrarPorObra')}
             value={unitFilter ?? ''}
             onChange={(e) => setUnitFilter(e.target.value || null)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todas as obras</option>
+            <option value="">{t('deliveryCalendarPage.todasAsObras')}</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name}
@@ -223,7 +262,9 @@ export function DeliveryCalendarPage({ tenantId, userId }: DeliveryCalendarPageP
         onReschedule={() => setIsRescheduleOpen(true)}
         onMarkDelivered={() => markDelivered.mutate()}
         isMarkingDelivered={markDelivered.isPending}
-        onToggleItemDelivered={(orderItemId, delivered) => markItemDelivered.mutate({ orderItemId, delivered })}
+        onToggleItemDelivered={(orderItemId, delivered) =>
+          markItemDelivered.mutate({ orderItemId, delivered })
+        }
         isTogglingItem={markItemDelivered.isPending}
         onSaveNotes={(notes) => updateNotes.mutate(notes)}
         isSavingNotes={updateNotes.isPending}

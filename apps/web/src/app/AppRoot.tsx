@@ -18,7 +18,7 @@ import {
 } from '../core/auth'
 import { useSettings, type Brand } from '../core/config'
 import { applyTheme } from '../core/theme'
-import { resolveLocale, setLocale } from '../core/i18n'
+import { isLocale, resolveLocale, setLocale, setTenantDefaultLocale } from '../core/i18n'
 import { getTenant } from '../core/tenant'
 import { useUserPermissions } from '../core/permissions'
 import { HomePage } from '../modules/home/HomePage'
@@ -228,6 +228,10 @@ export function AppRoot() {
   // Sem sessão (tela de login) vale o padrão do tenant.
   const userLocale = profileQuery.data?.locale
   const tenantDefaultLocale = settingsQuery.data?.default_locale
+  useEffect(() => {
+    if (isLocale(tenantDefaultLocale)) setTenantDefaultLocale(tenantDefaultLocale)
+  }, [tenantDefaultLocale])
+
   useEffect(() => {
     void setLocale(
       resolveLocale({

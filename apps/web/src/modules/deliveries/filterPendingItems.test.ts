@@ -12,6 +12,8 @@ describe('filterPendingItems', () => {
   })
 
   it('retorna lista vazia quando todos os itens já chegaram', () => {
-    expect(filterPendingItems([{ id: 'i1', deliveredAt: '2026-09-20T00:00:00Z' }])).toEqual([])
+    expect(
+      filterPendingItems([{ id: 'i1', deliveredAt: '2026-09-20T00:00:00Z' }]),
+    ).toEqual([])
   })
 })

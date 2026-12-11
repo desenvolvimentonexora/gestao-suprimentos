@@ -25,15 +25,27 @@ describe('DeliveryDayOrdersModal', () => {
 
   it('mostra a data por extenso no título', () => {
     render(
-      <DeliveryDayOrdersModal isOpen isoDate="2026-09-15" orders={[]} today={today} onClose={vi.fn()} onSelectOrder={vi.fn()} />,
+      <DeliveryDayOrdersModal
+        isOpen
+        isoDate="2026-09-15"
+        orders={[]}
+        today={today}
+        onClose={vi.fn()}
+        onSelectOrder={vi.fn()}
+      />,
     )
-    expect(screen.getByRole('dialog', { name: /terça-feira, 15 de setembro de 2026/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('dialog', { name: /terça-feira, 15 de setembro de 2026/i }),
+    ).toBeInTheDocument()
   })
 
   it('lista cada pedido do dia e chama onSelectOrder ao clicar', async () => {
     const user = userEvent.setup()
     const onSelectOrder = vi.fn()
-    const orders = [makeOrder({ id: 'o1', orderNumber: 'PC-1' }), makeOrder({ id: 'o2', orderNumber: 'PC-2' })]
+    const orders = [
+      makeOrder({ id: 'o1', orderNumber: 'PC-1' }),
+      makeOrder({ id: 'o2', orderNumber: 'PC-2' }),
+    ]
     render(
       <DeliveryDayOrdersModal
         isOpen

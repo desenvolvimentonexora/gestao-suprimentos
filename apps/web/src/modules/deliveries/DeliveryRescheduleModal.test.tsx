@@ -37,15 +37,35 @@ function makeOrder(overrides: Partial<DeliveryOrderDetail> = {}): DeliveryOrderD
 
 describe('DeliveryRescheduleModal', () => {
   it('mostra o PC, fornecedor e a data atual por extenso', () => {
-    render(<DeliveryRescheduleModal isOpen order={makeOrder()} isSaving={false} onClose={vi.fn()} onConfirm={vi.fn()} />)
-    expect(screen.getByText(/PC-100 \(1 subpedido\) · Fornecedor Alfa/)).toBeInTheDocument()
-    expect(screen.getByText(/Data atual de entrega: domingo, 20 de setembro de 2026/)).toBeInTheDocument()
+    render(
+      <DeliveryRescheduleModal
+        isOpen
+        order={makeOrder()}
+        isSaving={false}
+        onClose={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
+    )
+    expect(
+      screen.getByText(/PC-100 \(1 subpedido\) · Fornecedor Alfa/),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Data atual de entrega: domingo, 20 de setembro de 2026/),
+    ).toBeInTheDocument()
   })
 
   it('mostra erro e não chama onConfirm quando a nova data não é informada', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<DeliveryRescheduleModal isOpen order={makeOrder()} isSaving={false} onClose={vi.fn()} onConfirm={onConfirm} />)
+    render(
+      <DeliveryRescheduleModal
+        isOpen
+        order={makeOrder()}
+        isSaving={false}
+        onClose={vi.fn()}
+        onConfirm={onConfirm}
+      />,
+    )
 
     await user.click(screen.getByRole('button', { name: 'Confirmar Reagendamento' }))
 
@@ -55,30 +75,59 @@ describe('DeliveryRescheduleModal', () => {
 
   it('mostra erro quando a nova data é igual à atual', async () => {
     const user = userEvent.setup()
-    render(<DeliveryRescheduleModal isOpen order={makeOrder()} isSaving={false} onClose={vi.fn()} onConfirm={vi.fn()} />)
+    render(
+      <DeliveryRescheduleModal
+        isOpen
+        order={makeOrder()}
+        isSaving={false}
+        onClose={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
+    )
 
     await user.type(screen.getByLabelText('Nova Data de Entrega'), '2026-09-20')
     await user.click(screen.getByRole('button', { name: 'Confirmar Reagendamento' }))
 
-    expect(screen.getByText('A nova data precisa ser diferente da atual.')).toBeInTheDocument()
+    expect(
+      screen.getByText('A nova data precisa ser diferente da atual.'),
+    ).toBeInTheDocument()
   })
 
   it('chama onConfirm com a nova data e o motivo quando válido', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<DeliveryRescheduleModal isOpen order={makeOrder()} isSaving={false} onClose={vi.fn()} onConfirm={onConfirm} />)
+    render(
+      <DeliveryRescheduleModal
+        isOpen
+        order={makeOrder()}
+        isSaving={false}
+        onClose={vi.fn()}
+        onConfirm={onConfirm}
+      />,
+    )
 
     await user.type(screen.getByLabelText('Nova Data de Entrega'), '2026-09-25')
     await user.type(screen.getByLabelText('Motivo (opcional)'), 'Atraso do fornecedor')
     await user.click(screen.getByRole('button', { name: 'Confirmar Reagendamento' }))
 
-    expect(onConfirm).toHaveBeenCalledWith({ newDate: '2026-09-25', reason: 'Atraso do fornecedor' })
+    expect(onConfirm).toHaveBeenCalledWith({
+      newDate: '2026-09-25',
+      reason: 'Atraso do fornecedor',
+    })
   })
 
   it('chama onClose ao clicar em Cancelar', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()
-    render(<DeliveryRescheduleModal isOpen order={makeOrder()} isSaving={false} onClose={onClose} onConfirm={vi.fn()} />)
+    render(
+      <DeliveryRescheduleModal
+        isOpen
+        order={makeOrder()}
+        isSaving={false}
+        onClose={onClose}
+        onConfirm={vi.fn()}
+      />,
+    )
 
     await user.click(screen.getByRole('button', { name: 'Cancelar' }))
 

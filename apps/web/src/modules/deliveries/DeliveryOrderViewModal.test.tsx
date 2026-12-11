@@ -52,7 +52,13 @@ describe('DeliveryOrderViewModal', () => {
   })
 
   it('mostra o grid de metadados com "—" quando negociador está ausente', () => {
-    render(<DeliveryOrderViewModal isOpen order={makeOrder({ negotiatorName: null })} onClose={vi.fn()} />)
+    render(
+      <DeliveryOrderViewModal
+        isOpen
+        order={makeOrder({ negotiatorName: null })}
+        onClose={vi.fn()}
+      />,
+    )
     expect(screen.getByText('Centro')).toBeInTheDocument()
     expect(screen.getByText('Negociado Por')).toBeInTheDocument()
     expect(screen.getAllByText('—').length).toBeGreaterThan(0)
