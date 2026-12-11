@@ -17,7 +17,8 @@ export function filterRequests(
     if (unitId && request.unitId !== unitId) return false
     if (normalizedSearch) {
       const matchesUnit = request.unitName.toLowerCase().includes(normalizedSearch)
-      const matchesRef = request.externalRef?.toLowerCase().includes(normalizedSearch) ?? false
+      const matchesRef =
+        request.externalRef?.toLowerCase().includes(normalizedSearch) ?? false
       if (!matchesUnit && !matchesRef) return false
     }
     return true

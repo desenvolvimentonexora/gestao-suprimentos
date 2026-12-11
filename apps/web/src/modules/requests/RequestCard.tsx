@@ -3,10 +3,12 @@ import { Folder, Lock, MapPin } from 'lucide-react'
 import { Badge, Button } from '../../components'
 import { getDeadlineBadge } from './deadlineBadge'
 import { formatRequestNumber } from './formatRequestNumber'
-import { STATUS_LABELS } from './requestStatusLabels'
+import { STATUS_KEYS } from './requestStatusLabels'
+import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { RequestItemsTable } from './RequestItemsTable'
 import { RequestNotesField } from './RequestNotesField'
 import type { RequestRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 const DEADLINE_BADGE_CLASSES: Record<'restante' | 'atrasada', string> = {
   restante: 'border-amber-200 bg-amber-50 text-amber-700',
@@ -29,11 +31,11 @@ const DEADLINE_BORDER_CLASSES: Record<'restante' | 'atrasada', string> = {
 const MINIMUM_QUOTATIONS_TO_NEGOTIATE = 3
 
 function formatDate(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(value))
+  return formatDateValue(new Date(value))
 }
 
 function formatDateOnly(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`))
+  return formatIsoDateOnly(value)
 }
 
 export interface RequestCardProps {
@@ -61,6 +63,7 @@ export function RequestCard({
   isRetryingDispatch,
   onOpenAttachments,
 }: RequestCardProps) {
+  const { t } = useTranslation('requests')
   const [isExpanded, setIsExpanded] = useState(false)
 
   const deadlineBadge = getDeadlineBadge(request.neededBy, today)
@@ -70,13 +73,15 @@ export function RequestCard({
     <div
       data-testid={`request-card-${request.id}`}
       className={`flex flex-col gap-3 rounded-lg border-y border-r border-l-4 p-4 border-line ${
-        deadlineBadge ? DEADLINE_BORDER_CLASSES[deadlineBadge.tone] : 'border-l-line bg-surface'
+        deadlineBadge
+          ? DEADLINE_BORDER_CLASSES[deadlineBadge.tone]
+          : 'border-l-line bg-surface'
       }`}
     >
       <div className="flex items-center gap-2">
         <button
           type="button"
-          aria-label={`Ver arquivos de ${displayNumber}`}
+          aria-label={t('shared.viewFilesOf', { number: displayNumber })}
           onClick={() => onOpenAttachments(request.id)}
           className="shrink-0 text-ink-muted hover:text-ink"
         >
@@ -92,7 +97,9 @@ export function RequestCard({
           <span className="flex flex-wrap items-center gap-4">
             <Lock size={16} className="shrink-0 text-ink-muted" aria-hidden="true" />
 
-            <span className="shrink-0 whitespace-nowrap font-semibold text-ink">{displayNumber}</span>
+            <span className="shrink-0 whitespace-nowrap font-semibold text-ink">
+              {displayNumber}
+            </span>
 
             <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-ink-muted">
               <MapPin size={14} className="text-blue-600" aria-hidden="true" />
@@ -100,18 +107,18 @@ export function RequestCard({
             </span>
 
             <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
-              Solicitada em {formatDate(request.createdAt)}
+              {t('shared.requestedOn', { date: formatDate(request.createdAt) })}
             </span>
 
             {request.neededBy && (
               <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
-                Entrega {formatDateOnly(request.neededBy)}
+                {t('shared.deliveryOn', { date: formatDateOnly(request.neededBy) })}
               </span>
             )}
           </span>
 
           <span className="flex flex-wrap items-center gap-2">
-            <Badge className="shrink-0">{STATUS_LABELS[request.status]}</Badge>
+            <Badge className="shrink-0">{t(STATUS_KEYS[request.status])}</Badge>
 
             {deadlineBadge && (
               <Badge className={`shrink-0 ${DEADLINE_BADGE_CLASSES[deadlineBadge.tone]}`}>
@@ -129,8 +136,12 @@ export function RequestCard({
       {request.dispatchBlockedReason && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
           <span>{request.dispatchBlockedReason}</span>
-          <Button variant="secondary" onClick={() => onRetryDispatch(request.id)} disabled={isRetryingDispatch}>
-            {isRetryingDispatch ? 'Tentando de novo...' : 'Tentar disparo automático novamente'}
+          <Button
+            variant="secondary"
+            onClick={() => onRetryDispatch(request.id)}
+            disabled={isRetryingDispatch}
+          >
+            {isRetryingDispatch ? t('requestCard.retrying') : t('requestCard.retryAuto')}
           </Button>
         </div>
       )}
@@ -146,14 +157,25 @@ export function RequestCard({
             diasValue={deadlineBadge ? (deadlineBadge.label.split(' ')[0] ?? '—') : '—'}
           />
 
-          <RequestNotesField requestId={request.id} initialValue={request.notes ?? ''} onSave={onUpdateNotes} />
+          <RequestNotesField
+            requestId={request.id}
+            initialValue={request.notes ?? ''}
+            onSave={onUpdateNotes}
+          />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => onDispatch(request.id)}>Disparar SOL</Button>
+              <Button onClick={() => onDispatch(request.id)}>
+                {t('requestCard.dispararSol')}
+              </Button>
               {request.quotationsCount >= MINIMUM_QUOTATIONS_TO_NEGOTIATE && (
-                <Button variant="secondary" onClick={() => onNegotiateDirectly(request.id)}>
-                  Tenho {request.quotationsCount} orçamentos → Enviar para negociação
+                <Button
+                  variant="secondary"
+                  onClick={() => onNegotiateDirectly(request.id)}
+                >
+                  {t('requestCard.negotiateWithQuotes', {
+                    count: request.quotationsCount,
+                  })}
                 </Button>
               )}
             </div>
@@ -161,20 +183,20 @@ export function RequestCard({
             <div className="flex gap-3">
               <button
                 type="button"
-                aria-label={`Editar requisição de ${request.unitName}`}
+                aria-label={t('shared.editRequestOf', { unit: request.unitName })}
                 onClick={() => onEditRequest(request.id)}
                 className="text-sm text-ink-muted hover:text-ink"
               >
-                Editar
+                {t('requestCard.editar')}
               </button>
               {request.status !== 'cancelled' && (
                 <button
                   type="button"
-                  aria-label={`Cancelar requisição de ${request.unitName}`}
+                  aria-label={t('shared.cancelRequestOf', { unit: request.unitName })}
                   onClick={() => onCancelRequest(request)}
                   className="text-sm text-ink-muted hover:text-accent"
                 >
-                  Cancelar
+                  {t('requestCard.cancelar')}
                 </button>
               )}
             </div>

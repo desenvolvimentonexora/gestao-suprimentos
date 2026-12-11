@@ -4,7 +4,11 @@ import { IndicatorCards } from './IndicatorCards'
 
 describe('IndicatorCards', () => {
   it('mostra os quatro indicadores com seus números', () => {
-    render(<IndicatorCards indicators={{ ativas: 12, pendentes: 5, enviadas: 7, concluidas: 3 }} />)
+    render(
+      <IndicatorCards
+        indicators={{ ativas: 12, pendentes: 5, enviadas: 7, concluidas: 3 }}
+      />,
+    )
     expect(screen.getByText('Total Ativas')).toBeInTheDocument()
     expect(screen.getByText('12')).toBeInTheDocument()
     expect(screen.getByText('Pendentes')).toBeInTheDocument()

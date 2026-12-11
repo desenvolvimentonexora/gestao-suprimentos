@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Button } from '../../components'
 import { formatRequestNumber } from './formatRequestNumber'
 import { RequestAttachmentsModal } from './RequestAttachmentsModal'
-import { STATUS_LABELS } from './requestStatusLabels'
+import { STATUS_KEYS } from './requestStatusLabels'
 import {
   useDiscardQuotationAttachment,
   useRequestAttachments,
@@ -10,8 +10,10 @@ import {
   useUnitOptions,
   useViewRequestAttachment,
 } from './queries'
+import { useTranslation } from 'react-i18next'
 
 export function RequestDocumentsPage() {
+  const { t } = useTranslation('requests')
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null)
   const [attachmentsRequestId, setAttachmentsRequestId] = useState<string | null>(null)
 
@@ -23,22 +25,32 @@ export function RequestDocumentsPage() {
 
   const units = unitsQuery.data ?? []
   const requests = requestsQuery.data ?? []
-  const unitRequests = selectedUnitId ? requests.filter((request) => request.unitId === selectedUnitId) : []
-  const attachmentsRequest = requests.find((request) => request.id === attachmentsRequestId)
+  const unitRequests = selectedUnitId
+    ? requests.filter((request) => request.unitId === selectedUnitId)
+    : []
+  const attachmentsRequest = requests.find(
+    (request) => request.id === attachmentsRequestId,
+  )
 
   return (
     <div className="min-h-screen bg-bg">
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-2xl font-semibold text-on-primary">Documentos</h1>
+          <h1 className="text-2xl font-semibold text-on-primary">
+            {t('requestDocumentsPage.documentos')}
+          </h1>
         </div>
       </div>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 py-8 lg:grid-cols-[240px_1fr]">
         <div className="flex flex-col gap-1">
-          <span className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">Obras</span>
+          <span className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+            {t('requestDocumentsPage.obras')}
+          </span>
           {units.length === 0 ? (
-            <p className="text-sm text-ink-muted">Nenhuma obra cadastrada.</p>
+            <p className="text-sm text-ink-muted">
+              {t('requestDocumentsPage.nenhumaObraCadastrada')}
+            </p>
           ) : (
             units.map((unit) => (
               <button
@@ -59,9 +71,13 @@ export function RequestDocumentsPage() {
 
         <div className="flex flex-col gap-3">
           {!selectedUnitId ? (
-            <p className="text-sm text-ink-muted">Selecione uma obra pra ver as Solicitações.</p>
+            <p className="text-sm text-ink-muted">
+              {t('requestDocumentsPage.selecioneUmaObraPraVer')}
+            </p>
           ) : unitRequests.length === 0 ? (
-            <p className="text-sm text-ink-muted">Nenhuma Solicitação encontrada para esta obra.</p>
+            <p className="text-sm text-ink-muted">
+              {t('requestDocumentsPage.nenhumaSolicitacaoEncontradaParaEsta')}
+            </p>
           ) : (
             unitRequests.map((request) => (
               <div
@@ -72,10 +88,15 @@ export function RequestDocumentsPage() {
                   <span className="font-medium text-ink">
                     {formatRequestNumber(request.externalRef, request.sequenceNumber)}
                   </span>
-                  <span className="text-xs text-ink-muted">{STATUS_LABELS[request.status]}</span>
+                  <span className="text-xs text-ink-muted">
+                    {t(STATUS_KEYS[request.status])}
+                  </span>
                 </div>
-                <Button variant="secondary" onClick={() => setAttachmentsRequestId(request.id)}>
-                  Ver arquivos
+                <Button
+                  variant="secondary"
+                  onClick={() => setAttachmentsRequestId(request.id)}
+                >
+                  {t('requestDocumentsPage.verArquivos')}
                 </Button>
               </div>
             ))
@@ -88,13 +109,18 @@ export function RequestDocumentsPage() {
         onClose={() => setAttachmentsRequestId(null)}
         requestLabel={
           attachmentsRequest
-            ? formatRequestNumber(attachmentsRequest.externalRef, attachmentsRequest.sequenceNumber)
+            ? formatRequestNumber(
+                attachmentsRequest.externalRef,
+                attachmentsRequest.sequenceNumber,
+              )
             : ''
         }
         attachments={attachmentsQuery.data ?? []}
         isLoading={attachmentsQuery.isLoading}
         onView={(attachment) => viewAttachment.mutate(attachment)}
-        onDiscardQuotation={(quotationId) => discardQuotationAttachment.mutate(quotationId)}
+        onDiscardQuotation={(quotationId) =>
+          discardQuotationAttachment.mutate(quotationId)
+        }
       />
     </div>
   )

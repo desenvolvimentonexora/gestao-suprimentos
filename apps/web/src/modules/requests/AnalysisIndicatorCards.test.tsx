@@ -7,7 +7,13 @@ const indicators = { total: 12, urgentes: 3, atencao: 4, tranquilas: 5, agAprova
 
 describe('AnalysisIndicatorCards', () => {
   it('mostra os cinco indicadores com seus números', () => {
-    render(<AnalysisIndicatorCards indicators={indicators} selectedTier={null} onSelectTier={vi.fn()} />)
+    render(
+      <AnalysisIndicatorCards
+        indicators={indicators}
+        selectedTier={null}
+        onSelectTier={vi.fn()}
+      />,
+    )
     expect(screen.getByText('Total')).toBeInTheDocument()
     expect(screen.getByText('12')).toBeInTheDocument()
     expect(screen.getByText('Urgentes')).toBeInTheDocument()
@@ -23,7 +29,13 @@ describe('AnalysisIndicatorCards', () => {
   it('funciona como filtro clicável, chamando onSelectTier com a faixa escolhida', async () => {
     const user = userEvent.setup()
     const onSelectTier = vi.fn()
-    render(<AnalysisIndicatorCards indicators={indicators} selectedTier={null} onSelectTier={onSelectTier} />)
+    render(
+      <AnalysisIndicatorCards
+        indicators={indicators}
+        selectedTier={null}
+        onSelectTier={onSelectTier}
+      />,
+    )
 
     await user.click(screen.getByRole('button', { name: /urgentes/i }))
     expect(onSelectTier).toHaveBeenCalledWith('urgente')
@@ -33,7 +45,11 @@ describe('AnalysisIndicatorCards', () => {
     const user = userEvent.setup()
     const onSelectTier = vi.fn()
     render(
-      <AnalysisIndicatorCards indicators={indicators} selectedTier="urgente" onSelectTier={onSelectTier} />,
+      <AnalysisIndicatorCards
+        indicators={indicators}
+        selectedTier="urgente"
+        onSelectTier={onSelectTier}
+      />,
     )
 
     const button = screen.getByRole('button', { name: /urgentes/i })

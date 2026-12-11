@@ -5,6 +5,8 @@ import type { DispatchDetailsValues } from './api'
 import { formatRequestNumber } from './formatRequestNumber'
 import { groupMaterialsByCategory } from './groupMaterialsByCategory'
 import type { MaterialWithSupplierCount, RequestRow } from './types'
+import { useTranslation } from 'react-i18next'
+import { getTenantDefaultLocale, i18n } from '../../core/i18n'
 
 /** Descrição do insumo (a variante específica); cai pro nome do material (a categoria) só quando não há descrição cadastrada. */
 function materialLabel(material: MaterialWithSupplierCount): string {
@@ -20,7 +22,9 @@ interface MaterialNameGroup {
 // "Abraçadeira Tipo U") são variantes de um só material — agrupar por nome
 // deixa claro, ao abrir a categoria, quais variantes existem de cada um, em
 // vez de uma lista só com tudo misturado.
-function groupByMaterialName(materials: MaterialWithSupplierCount[]): MaterialNameGroup[] {
+function groupByMaterialName(
+  materials: MaterialWithSupplierCount[],
+): MaterialNameGroup[] {
   const groups = new Map<string, MaterialWithSupplierCount[]>()
   for (const material of materials) {
     const list = groups.get(material.name) ?? []
@@ -49,6 +53,7 @@ export function DisparoSolModal({
   onSubmit,
   isSubmitting,
 }: DisparoSolModalProps) {
+  const { t } = useTranslation('requests')
   const [subjectCategory, setSubjectCategory] = useState(request.subjectCategory ?? '')
   const [notes, setNotes] = useState(request.notes ?? '')
   const [materialSearch, setMaterialSearch] = useState('')
@@ -81,12 +86,18 @@ export function DisparoSolModal({
     .filter((material) => selectedMaterialIds.has(material.id))
     .map(materialLabel)
 
-  const subject = `Disparar ${label}`
+  // O e-mail é modelo para fornecedores: usa o idioma padrão do tenant.
+  const tt = i18n.getFixedT(getTenantDefaultLocale(), 'requests')
+  const subject = tt('disparoSolModal.dispatch', { label })
   const bodyLines = [
-    `Obra: ${request.unitName}`,
-    subjectCategory ? `Categoria: ${subjectCategory}` : null,
-    selectedMaterialLabels.length > 0 ? `Insumos: ${selectedMaterialLabels.join(', ')}` : null,
-    notes ? `Observação: ${notes}` : null,
+    tt('disparoSolModal.bodyUnit', { unit: request.unitName }),
+    subjectCategory
+      ? tt('disparoSolModal.bodyCategory', { category: subjectCategory })
+      : null,
+    selectedMaterialLabels.length > 0
+      ? tt('disparoSolModal.bodySupplies', { list: selectedMaterialLabels.join(', ') })
+      : null,
+    notes ? tt('disparoSolModal.bodyNotes', { notes }) : null,
   ].filter(Boolean)
   const mailtoHref = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`
 
@@ -95,36 +106,42 @@ export function DisparoSolModal({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={`Disparar ${label}`}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('disparoSolModal.dispatch', { label })}
+    >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-ink-muted">
-          {request.unitName} · {request.items.length} {request.items.length === 1 ? 'item' : 'itens'}
+          {request.unitName} · {request.items.length}{' '}
+          {request.items.length === 1 ? 'item' : 'itens'}
         </p>
 
         <div className="flex items-center gap-2 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-800">
           <MapPin size={16} className="shrink-0 text-green-600" aria-hidden="true" />
           <span>
-            Obra detectada: <span className="font-semibold">{request.unitName}</span>
+            {t('disparoSolModal.obraDetectada')}{' '}
+            <span className="font-semibold">{request.unitName}</span>
           </span>
         </div>
 
         <Input
-          label="Categoria do material (assunto)"
+          label={t('disparoSolModal.categoriaDoMaterialAssunto')}
           value={subjectCategory}
           onChange={(e) => setSubjectCategory(e.target.value)}
         />
 
         <div className="flex flex-col gap-2 border-t border-line pt-3">
           <span className="text-sm font-medium text-ink">
-            Insumos relacionados a esta SOL <span className="text-accent">*</span>
+            {t('disparoSolModal.insumosRelacionadosAEstaSol')}{' '}
+            <span className="text-accent">*</span>
           </span>
           <p className="text-xs text-ink-muted">
-            Selecione os insumos da Agenda que correspondem aos itens desta SOL. Os fornecedores aparecerão
-            abaixo automaticamente.
+            {t('disparoSolModal.selecioneOsInsumosDaAgenda')}
           </p>
           <input
             type="search"
-            placeholder="Buscar insumo"
+            placeholder={t('disparoSolModal.buscarInsumo')}
             value={materialSearch}
             onChange={(e) => setMaterialSearch(e.target.value)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
@@ -137,13 +154,20 @@ export function DisparoSolModal({
                     {group.categoryName}
                   </span>
                   <span className="text-xs text-ink-muted">
-                    {group.supplierCount} {group.supplierCount === 1 ? 'fornecedor cadastrado' : 'fornecedores cadastrados'}
+                    {t('disparoSolModal.suppliersRegistered', {
+                      count: group.supplierCount,
+                    })}
                   </span>
                 </div>
                 {groupByMaterialName(group.materials).map((materialGroup) => (
-                  <div key={materialGroup.materialName} className="flex flex-col gap-1 pl-2">
+                  <div
+                    key={materialGroup.materialName}
+                    className="flex flex-col gap-1 pl-2"
+                  >
                     {materialGroup.variants.length > 1 && (
-                      <span className="text-xs font-medium text-ink-muted">{materialGroup.materialName}</span>
+                      <span className="text-xs font-medium text-ink-muted">
+                        {materialGroup.materialName}
+                      </span>
                     )}
                     {materialGroup.variants.map((material) => (
                       <label
@@ -156,10 +180,13 @@ export function DisparoSolModal({
                             checked={selectedMaterialIds.has(material.id)}
                             onChange={() => toggleMaterial(material.id)}
                           />
-                          {material.code ? `${material.code} · ${materialLabel(material)}` : materialLabel(material)}
+                          {material.code
+                            ? `${material.code} · ${materialLabel(material)}`
+                            : materialLabel(material)}
                         </span>
                         <span className="text-xs text-ink-muted">
-                          {material.supplierCount} {material.supplierCount === 1 ? 'fornecedor' : 'fornecedores'}
+                          {material.supplierCount}{' '}
+                          {material.supplierCount === 1 ? 'fornecedor' : 'fornecedores'}
                         </span>
                       </label>
                     ))}
@@ -172,7 +199,7 @@ export function DisparoSolModal({
 
         <div className="flex flex-col gap-1 border-t border-line pt-3">
           <label htmlFor="dispatch-notes" className="text-sm font-medium text-ink">
-            Observação
+            {t('disparoSolModal.observacao')}
           </label>
           <textarea
             id="dispatch-notes"
@@ -180,12 +207,14 @@ export function DisparoSolModal({
             onChange={(e) => setNotes(e.target.value)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
-          <p className="text-xs text-ink-muted">Ficam registradas até a SOL ser aprovada.</p>
+          <p className="text-xs text-ink-muted">
+            {t('disparoSolModal.ficamRegistradasAteASol')}
+          </p>
         </div>
 
         <div className="flex justify-end gap-2">
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancelar
+            {t('disparoSolModal.cancelar')}
           </Button>
           <a
             href={mailtoHref}
@@ -193,7 +222,7 @@ export function DisparoSolModal({
             aria-disabled={isSubmitting}
             className="rounded bg-primary px-4 py-2 text-sm font-medium text-white hover:opacity-90"
           >
-            Abrir Gmail e marcar como enviada
+            {t('disparoSolModal.abrirGmailEMarcarComo')}
           </a>
         </div>
       </div>

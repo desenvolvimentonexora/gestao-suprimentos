@@ -1,5 +1,6 @@
 import { formatItemReference } from './formatItemReference'
 import type { RequestItemRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR').format(new Date(value))
@@ -30,22 +31,45 @@ export function RequestItemsTable({
   createdAt,
   diasValue,
 }: RequestItemsTableProps) {
+  const { t } = useTranslation('requests')
   return (
     <div className="overflow-x-auto rounded-lg border border-line">
       <table className="w-full border-collapse text-left text-sm">
         <thead className="bg-bg">
           <tr className="divide-x divide-ink-muted/20 border-b-2 border-ink-muted/30 text-ink">
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Centro</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Insumo-Sub</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Sit</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Especificação</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Unid</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Qtd</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Solicitação</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Entrega SOL.</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Data Solic.</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Data Aut.</th>
-            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">Dias</th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.centro')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.insumoSub')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.sit')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.especificacao')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.unid')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.qtd')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.solicitacao')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.entregaSol')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.dataSolic')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.dataAut')}
+            </th>
+            <th className="px-3 py-2 text-xs font-semibold uppercase tracking-wide">
+              {t('requestItemsTable.dias')}
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-ink-muted/20">
@@ -60,7 +84,9 @@ export function RequestItemsTable({
               <td className="px-3 py-2">{formatItemReference(displayNumber, index)}</td>
               <td className="px-3 py-2">{neededBy ? formatDateOnly(neededBy) : '—'}</td>
               <td className="px-3 py-2">{formatDate(createdAt)}</td>
-              <td className="px-3 py-2">{item.authorizedAt ? formatDateOnly(item.authorizedAt) : '—'}</td>
+              <td className="px-3 py-2">
+                {item.authorizedAt ? formatDateOnly(item.authorizedAt) : '—'}
+              </td>
               <td className="px-3 py-2">{diasValue}</td>
             </tr>
           ))}

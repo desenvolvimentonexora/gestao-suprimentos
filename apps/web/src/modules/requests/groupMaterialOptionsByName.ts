@@ -10,7 +10,9 @@ export interface MaterialOptionGroup {
 // verdade, cada um com código próprio). Agrupar por materialName deixa
 // claro, ao abrir a lista, quais variantes existem dentro de cada material,
 // em vez de uma lista só com tudo misturado.
-export function groupMaterialOptionsByName(materials: MaterialOption[]): MaterialOptionGroup[] {
+export function groupMaterialOptionsByName(
+  materials: MaterialOption[],
+): MaterialOptionGroup[] {
   const groups = new Map<string, MaterialOption[]>()
   for (const material of materials) {
     const list = groups.get(material.materialName) ?? []

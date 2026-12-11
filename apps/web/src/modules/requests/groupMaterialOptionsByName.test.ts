@@ -5,8 +5,18 @@ import type { MaterialOption } from './types'
 describe('groupMaterialOptionsByName', () => {
   it('agrupa variantes que compartilham o mesmo material genérico', () => {
     const materials: MaterialOption[] = [
-      { id: 'v5', materialName: 'Abraçadeira Tipo U', code: '027818-005', description: 'ABRAÇADEIRA "U" 5"' },
-      { id: 'v6', materialName: 'Abraçadeira Tipo U', code: '027818-006', description: 'ABRAÇADEIRA "U" 6"' },
+      {
+        id: 'v5',
+        materialName: 'Abraçadeira Tipo U',
+        code: '027818-005',
+        description: 'ABRAÇADEIRA "U" 5"',
+      },
+      {
+        id: 'v6',
+        materialName: 'Abraçadeira Tipo U',
+        code: '027818-006',
+        description: 'ABRAÇADEIRA "U" 6"',
+      },
       { id: 'areia', materialName: 'Areia', code: null, description: null },
     ]
 

@@ -1,1 +1,236 @@
-{}
+{
+  "shared": {
+    "genericActionError": "Could not complete the action. Please try again.",
+    "viewFilesOf": "View files for {{number}}",
+    "requestedOn": "Requested on {{date}}",
+    "deliveryOn": "Delivery {{date}}",
+    "deleteRequestOf": "Delete request from {{unit}}",
+    "editRequestOf": "Edit request from {{unit}}",
+    "cancelRequestOf": "Cancel request from {{unit}}",
+    "fileNotFound": "File not found.",
+    "openFileFailed": "Could not open the file. Please try again.",
+    "autoDispatched": "SOL dispatched automatically — it is already In Negotiation."
+  },
+  "status": {
+    "draft": "Draft",
+    "open": "Open",
+    "negotiating": "In negotiation",
+    "quoted": "Quoted",
+    "cancelled": "Cancelled",
+    "pending_review": "Under review",
+    "clarification_requested": "Awaiting clarification",
+    "extension_requested": "Extension requested",
+    "released_to_dispatch": "Released to Dispatch"
+  },
+  "indicators": {
+    "ativas": "Total active",
+    "pendentes": "Pending",
+    "enviadas": "Sent",
+    "concluidas": "Completed"
+  },
+  "analysisIndicators": {
+    "total": "Total",
+    "urgente": "Urgent",
+    "atencao": "Attention",
+    "tranquila": "Relaxed",
+    "ag_aprovacao": "Awaiting approval"
+  },
+  "urgency": {
+    "awaitingApproval": "Awaiting approval",
+    "days": "{{days}} days"
+  },
+  "deadline": {
+    "late": "{{days}} days overdue",
+    "remaining": "{{days}} days left"
+  },
+  "analysisPage": {
+    "confirmDelete": "Delete the {{label}} from \"{{unit}}\"?",
+    "searchPlaceholder": "Search {{label}}, site or material...",
+    "empty": "No {{label}} awaiting review at the moment.",
+    "releasedToDispatch": "SOL released to Dispatch.",
+    "releaseFailed": "Could not release it.",
+    "extensionRegistered": "Extension recorded. Opening your email with the text ready — if nothing opens, your browser has no default email client set up; copy the text and send it manually.",
+    "extensionSubject": "Deadline extension — {{number}}"
+  },
+  "disparoPage": {
+    "stillBlocked": "Not yet — the blocking reason was updated.",
+    "retryFailed": "Could not try again."
+  },
+  "disparoSolModal": {
+    "dispatch": "Dispatch {{label}}",
+    "bodyUnit": "Site: {{unit}}",
+    "bodyCategory": "Category: {{category}}",
+    "bodySupplies": "Supplies: {{list}}",
+    "bodyNotes": "Note: {{notes}}",
+    "suppliersRegistered_one": "{{count}} registered supplier",
+    "suppliersRegistered_other": "{{count}} registered suppliers",
+    "obraDetectada": "Site detected:",
+    "categoriaDoMaterialAssunto": "Material category (subject)",
+    "insumosRelacionadosAEstaSol": "Supplies related to this SOL",
+    "selecioneOsInsumosDaAgenda": "Select the supplies from the Directory that match this SOL's items. The suppliers will appear below automatically.",
+    "buscarInsumo": "Search supply",
+    "observacao": "Note",
+    "ficamRegistradasAteASol": "Kept until the SOL is approved.",
+    "cancelar": "Cancel",
+    "abrirGmailEMarcarComo": "Open Gmail and mark as sent"
+  },
+  "extensionMessage": {
+    "notInformed": "not provided",
+    "intro": "Hello! The current delivery deadline for this SOL ({{current}}) is not feasible.",
+    "proposing": "We are proposing to extend the delivery to {{date}}.",
+    "reason": "Reason: {{reason}}",
+    "confirm": "Please confirm whether this new date works or suggest an alternative."
+  },
+  "extensionModal": {
+    "newDateRequired": "Enter the proposed new delivery date.",
+    "reasonRequired": "Enter the reason for the extension.",
+    "currentDelivery": "Current delivery: {{date}}",
+    "pedirProrrogacao": "Request extension",
+    "novaDataProposta": "Proposed new date",
+    "motivo": "Reason",
+    "enviar": "Send"
+  },
+  "importMapping": {
+    "pickColumn": "Select the matching column.",
+    "mapMaterialOrCode": "Map at least the material or the supply code.",
+    "openStatusValue": "Enter which column value indicates an open SOL.",
+    "unit": "Unit",
+    "material": "Material",
+    "materialCode": "Supply code",
+    "quantity": "Quantity",
+    "unitOfMeasure": "Unit of measure",
+    "neededBy": "Deadline",
+    "externalRef": "External no.",
+    "status": "SOL status",
+    "select": "Select…",
+    "doNotMap": "Do not map"
+  },
+  "importPdf": {
+    "readFailed": "Could not read the PDF. Try again or register it manually."
+  },
+  "importResult": {
+    "errorsSheet": "Errors",
+    "created_one": "{{count}} request created ({{items}} items).",
+    "created_other": "{{count}} requests created ({{items}} items).",
+    "errorsCount_one": " {{count}} row with an error.",
+    "errorsCount_other": " {{count}} rows with errors.",
+    "rowError": "Row {{row}}: {{reason}}"
+  },
+  "parse": {
+    "unitNotFound": "Unit not found: \"{{value}}\".",
+    "materialNotFound": "Material not found: \"{{value}}\".",
+    "invalidQuantity": "Invalid quantity: \"{{value}}\"."
+  },
+  "requestFormModal": {
+    "selectMaterial": "Select the material.",
+    "invalidQuantity": "Enter a valid quantity.",
+    "selectUnit": "Select the unit.",
+    "addItem": "Add at least one item.",
+    "unit": "Unit",
+    "newRequest": "New request",
+    "editRequest": "Edit request",
+    "createRequest": "Create request",
+    "saveChanges": "Save changes",
+    "removeItem": "Remove item {{n}}",
+    "selecione": "Select…",
+    "prazo": "Deadline",
+    "nExterno": "External no.",
+    "itens": "Items",
+    "material": "Material",
+    "quantidade": "Quantity",
+    "unidadeDeMedida": "Unit of measure",
+    "adicionarItem": "+ Add item"
+  },
+  "requestCard": {
+    "retrying": "Trying again...",
+    "retryAuto": "Retry automatic dispatch",
+    "negotiateWithQuotes": "I have {{count}} quotes → Send to negotiation",
+    "dispararSol": "Dispatch SOL",
+    "editar": "Edit",
+    "cancelar": "Cancel"
+  },
+  "requestsTable": {
+    "confirmCancel": "Cancel the request from \"{{unit}}\"?",
+    "buscarPorUnidadeOuN": "Search by unit or external no.",
+    "filtrarPorStatus": "Filter by status",
+    "todosOsStatus": "All statuses",
+    "filtrarPorUnidade": "Filter by unit",
+    "todosOsCentros": "All sites",
+    "novaRequisicao": "+ New request",
+    "nenhumaRequisicaoAindaImporteUma": "No requests yet. Import a spreadsheet or create the first one."
+  },
+  "requestAttachmentsModal": {
+    "discardQuotation": "Discard quote from {{name}}",
+    "carregandoArquivos": "Loading files...",
+    "pdfDaSolicitacao": "Request PDF",
+    "pdfDaSolicitacaoAindaNao": "Request PDF not generated yet — available after Dispatch.",
+    "ver": "View",
+    "cotacoesRecebidas": "Quotes received",
+    "nenhumaCotacaoRecebidaAinda": "No quotes received yet."
+  },
+  "analiseSolicitacoesPage": {
+    "analiseDeSolicitacoes": "Request Review",
+    "engenheiros": "Engineers",
+    "importarSolicitacoesDoDia": "Import today's requests",
+    "importarPdfDaSolicitacao": "Import request PDF",
+    "filtrarPorCentro": "Filter by site",
+    "todosOsCentros": "All sites",
+    "novaSolicitacao": "+ New request"
+  },
+  "analysisRequestCard": {
+    "pedirProrrogacao": "Request extension",
+    "liberarProDisparo": "Release to Dispatch"
+  },
+  "disparoSolicitacoesPage": {
+    "disparoDeSolicitacoes": "Request Dispatch",
+    "limparNf": "Clear invoice",
+    "buscarSolSumida": "Find missing SOL"
+  },
+  "importMappingForm": {
+    "indiqueQualColunaDaPlanilha": "Indicate which spreadsheet column corresponds to each system field.",
+    "valorQueIndicaSolAberta": "Value that indicates an open SOL",
+    "exAb": "E.g.: \"AB\"",
+    "linhasComOutroValorNessa": "Rows with a different value in this column are ignored on import.",
+    "cancelar": "Cancel",
+    "confirmarMapeamento": "Confirm mapping"
+  },
+  "importRequestPdfModal": {
+    "importarPdfDaSolicitacao": "Import request PDF",
+    "selecioneOPdfDaSolicitacao": "Select the request PDF exported from the ERP. The extracted data opens in the registration form for you to review and complete before saving — no request is created automatically.",
+    "lendoOPdf": "Reading the PDF..."
+  },
+  "importRequestsModal": {
+    "importarRequisicoes": "Import requests",
+    "selecioneAPlanilhaXlsxCom": "Select the spreadsheet (.xlsx) with today's requests.",
+    "mapeamentoDeColunasAplicadoAutomaticamen": "Column mapping applied automatically (same as the last import).",
+    "baixarLinhasComErro": "Download rows with errors",
+    "concluir": "Done"
+  },
+  "requestDocumentsPage": {
+    "documentos": "Documents",
+    "obras": "Sites",
+    "nenhumaObraCadastrada": "No sites registered.",
+    "selecioneUmaObraPraVer": "Select a site to see the requests.",
+    "nenhumaSolicitacaoEncontradaParaEsta": "No requests found for this site.",
+    "verArquivos": "View files"
+  },
+  "requestItemsTable": {
+    "centro": "Site",
+    "insumoSub": "Supply-Sub",
+    "sit": "Status",
+    "especificacao": "Specification",
+    "unid": "Unit",
+    "qtd": "Qty",
+    "solicitacao": "Request",
+    "entregaSol": "SOL delivery",
+    "dataSolic": "Request date",
+    "dataAut": "Approval date",
+    "dias": "Days"
+  },
+  "requestNotesField": {
+    "observacoes": "Notes",
+    "ficamRegistradasAteASol": "(kept until the SOL is approved)",
+    "adicionarObservacao": "Add a note...",
+    "adicionar": "+ Add"
+  }
+}

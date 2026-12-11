@@ -62,7 +62,9 @@ describe('AnalysisRequestCard', () => {
   })
 
   it('mostra "Ag. Aprovação" quando a SOL não tem data de entrega', () => {
-    render(<AnalysisRequestCard {...baseProps()} request={makeRequest({ neededBy: null })} />)
+    render(
+      <AnalysisRequestCard {...baseProps()} request={makeRequest({ neededBy: null })} />,
+    )
     expect(screen.getByText('Ag. Aprovação')).toBeInTheDocument()
   })
 
@@ -111,15 +113,29 @@ describe('AnalysisRequestCard', () => {
     const user = userEvent.setup()
     const onDeleteRequest = vi.fn()
     const request = makeRequest({})
-    render(<AnalysisRequestCard {...baseProps()} onDeleteRequest={onDeleteRequest} request={request} />)
+    render(
+      <AnalysisRequestCard
+        {...baseProps()}
+        onDeleteRequest={onDeleteRequest}
+        request={request}
+      />,
+    )
 
-    await user.click(screen.getByRole('button', { name: 'Excluir requisição de Serralheria' }))
+    await user.click(
+      screen.getByRole('button', { name: 'Excluir requisição de Serralheria' }),
+    )
     expect(onDeleteRequest).toHaveBeenCalledWith(request)
   })
 
   it('desabilita as ações de análise quando o usuário não tem a permissão', async () => {
     const user = userEvent.setup()
-    render(<AnalysisRequestCard {...baseProps()} canAnalyze={false} request={makeRequest({})} />)
+    render(
+      <AnalysisRequestCard
+        {...baseProps()}
+        canAnalyze={false}
+        request={makeRequest({})}
+      />,
+    )
     await user.click(screen.getByText('SOL 1097'))
 
     expect(screen.getByRole('button', { name: 'Pedir prorrogação' })).toBeDisabled()

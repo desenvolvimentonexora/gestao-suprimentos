@@ -1,13 +1,14 @@
 import type { RequestStatus } from './types'
 
-export const STATUS_LABELS: Record<RequestStatus, string> = {
-  draft: 'Rascunho',
-  open: 'Aberta',
-  negotiating: 'Em negociação',
-  quoted: 'Cotada',
-  cancelled: 'Cancelada',
-  pending_review: 'Em análise',
-  clarification_requested: 'Aguardando esclarecimento',
-  extension_requested: 'Prorrogação solicitada',
-  released_to_dispatch: 'Liberada pro Disparo',
-}
+// Chaves do namespace requests (locales/<idioma>/requests.json).
+export const STATUS_KEYS = {
+  draft: 'status.draft',
+  open: 'status.open',
+  negotiating: 'status.negotiating',
+  quoted: 'status.quoted',
+  cancelled: 'status.cancelled',
+  pending_review: 'status.pending_review',
+  clarification_requested: 'status.clarification_requested',
+  extension_requested: 'status.extension_requested',
+  released_to_dispatch: 'status.released_to_dispatch',
+} as const satisfies Record<RequestStatus, string>

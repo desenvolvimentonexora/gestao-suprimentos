@@ -28,6 +28,8 @@ import {
   useUpdateRequestNotes,
 } from './queries'
 import type { RequestFormValues, RequestRow } from './types'
+import { useTranslation } from 'react-i18next'
+import { i18n } from '../../core/i18n'
 
 export interface AnaliseSolicitacoesPageProps {
   tenantId: string
@@ -36,18 +38,29 @@ export interface AnaliseSolicitacoesPageProps {
 
 function errorMessage(error: unknown): string | null {
   if (!error) return null
-  return error instanceof Error ? error.message : 'Não foi possível concluir a ação. Tente novamente.'
+  return error instanceof Error
+    ? error.message
+    : i18n.t('shared.genericActionError', { ns: 'requests' })
 }
 
-export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoesPageProps) {
+export function AnaliseSolicitacoesPage({
+  tenantId,
+  userId,
+}: AnaliseSolicitacoesPageProps) {
+  const { t } = useTranslation('requests')
   const [search, setSearch] = useState('')
   const [unitFilter, setUnitFilter] = useState<string | null>(null)
   const [tierFilter, setTierFilter] = useState<UrgencyTier | null>(null)
   const [extensionRequestId, setExtensionRequestId] = useState<string | null>(null)
   const [importOpen, setImportOpen] = useState(false)
   const [importPdfOpen, setImportPdfOpen] = useState(false)
-  const [formState, setFormState] = useState<{ prefill?: RequestFormValues; pendingPdfFile?: File } | null>(null)
-  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(null)
+  const [formState, setFormState] = useState<{
+    prefill?: RequestFormValues
+    pendingPdfFile?: File
+  } | null>(null)
+  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(
+    null,
+  )
 
   const today = new Date()
   const queryClient = useQueryClient()
@@ -58,7 +71,10 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
     return () => clearTimeout(timer)
   }, [toast])
 
-  const settingsQuery = useQuery({ queryKey: ['settings', tenantId], queryFn: () => loadSettings(tenantId) })
+  const settingsQuery = useQuery({
+    queryKey: ['settings', tenantId],
+    queryFn: () => loadSettings(tenantId),
+  })
   const requestLabel = settingsQuery.data?.vocabulary.request ?? 'SOL'
 
   const requestsQuery = useRequests()
@@ -87,7 +103,12 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
   const requests = requestsQuery.data ?? []
   const units = unitsQuery.data ?? []
   const materials = materialsQuery.data ?? []
-  const analysisScoped = filterAnalysisRequests(requests, { search: '', unitId: null, tier: null, today })
+  const analysisScoped = filterAnalysisRequests(requests, {
+    search: '',
+    unitId: null,
+    tier: null,
+    today,
+  })
   const indicators = getAnalysisIndicators(analysisScoped, today)
   const filteredRequests = filterAnalysisRequests(requests, {
     search,
@@ -99,7 +120,11 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
   const extensionRequest = requests.find((request) => request.id === extensionRequestId)
 
   function handleDeleteRequest(request: RequestRow) {
-    if (window.confirm(`Excluir a ${requestLabel} de "${request.unitName}"?`)) {
+    if (
+      window.confirm(
+        t('analysisPage.confirmDelete', { label: requestLabel, unit: request.unitName }),
+      )
+    ) {
       cancelRequest.mutate(request.id)
     }
   }
@@ -118,21 +143,30 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
     <div className="min-h-screen bg-bg">
       {toast && (
         <div className="fixed right-4 top-4 z-50 w-full max-w-sm">
-          <Toast variant={toast.variant} message={toast.message} onDismiss={() => setToast(null)} />
+          <Toast
+            variant={toast.variant}
+            message={toast.message}
+            onDismiss={() => setToast(null)}
+          />
         </div>
       )}
 
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-2xl font-semibold text-on-primary">Análise de Solicitações</h1>
+            <h1 className="text-2xl font-semibold text-on-primary">
+              {t('analiseSolicitacoesPage.analiseDeSolicitacoes')}
+            </h1>
             <div className="flex gap-2">
-              <ComingSoonButton label="Engenheiros" variant="on-primary" />
+              <ComingSoonButton
+                label={t('analiseSolicitacoesPage.engenheiros')}
+                variant="on-primary"
+              />
               <Button variant="on-primary" onClick={() => setImportOpen(true)}>
-                Importar Solicitações do Dia
+                {t('analiseSolicitacoesPage.importarSolicitacoesDoDia')}
               </Button>
               <Button variant="on-primary" onClick={() => setImportPdfOpen(true)}>
-                Importar PDF da Solicitação
+                {t('analiseSolicitacoesPage.importarPdfDaSolicitacao')}
               </Button>
             </div>
           </div>
@@ -151,31 +185,33 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
         <div className="flex flex-wrap gap-2">
           <input
             type="search"
-            placeholder={`Buscar ${requestLabel}, centro ou material...`}
+            placeholder={t('analysisPage.searchPlaceholder', { label: requestLabel })}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           <select
-            aria-label="Filtrar por centro"
+            aria-label={t('analiseSolicitacoesPage.filtrarPorCentro')}
             value={unitFilter ?? ''}
             onChange={(e) => setUnitFilter(e.target.value || null)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todos os centros</option>
+            <option value="">{t('analiseSolicitacoesPage.todosOsCentros')}</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name}
               </option>
             ))}
           </select>
-          <Button onClick={() => setFormState({})}>+ Nova solicitação</Button>
+          <Button onClick={() => setFormState({})}>
+            {t('analiseSolicitacoesPage.novaSolicitacao')}
+          </Button>
         </div>
 
         <div className="mt-4 flex flex-col gap-3">
           {filteredRequests.length === 0 ? (
             <p className="text-sm text-ink-muted">
-              Nenhuma {requestLabel} aguardando análise no momento.
+              {t('analysisPage.empty', { label: requestLabel })}
             </p>
           ) : (
             filteredRequests.map((request) => (
@@ -184,7 +220,9 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
                 request={request}
                 today={today}
                 canAnalyze={canAnalyze}
-                onUpdateNotes={(requestId, notes) => updateRequestNotes.mutate({ requestId, notes })}
+                onUpdateNotes={(requestId, notes) =>
+                  updateRequestNotes.mutate({ requestId, notes })
+                }
                 onDeleteRequest={handleDeleteRequest}
                 onOpenExtensionModal={setExtensionRequestId}
                 onReleaseToDispatch={(requestId) =>
@@ -193,11 +231,14 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
                       setToast({
                         variant: 'success',
                         message: dispatched
-                          ? 'SOL despachada automaticamente — já está em Em Negociação.'
-                          : 'SOL liberada pro Disparo.',
+                          ? t('shared.autoDispatched')
+                          : t('analysisPage.releasedToDispatch'),
                       }),
                     onError: (error) =>
-                      setToast({ variant: 'error', message: errorMessage(error) ?? 'Não foi possível liberar.' }),
+                      setToast({
+                        variant: 'error',
+                        message: errorMessage(error) ?? t('analysisPage.releaseFailed'),
+                      }),
                   })
                 }
               />
@@ -214,17 +255,25 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
           currentNeededBy={extensionRequest.neededBy}
           onSubmit={(values) =>
             requestExtension.mutate(
-              { requestId: extensionRequest.id, newNeededBy: values.newNeededBy, reason: values.reason },
+              {
+                requestId: extensionRequest.id,
+                newNeededBy: values.newNeededBy,
+                reason: values.reason,
+              },
               {
                 onSuccess: () => {
                   setExtensionRequestId(null)
                   setToast({
                     variant: 'success',
-                    message:
-                      'Prorrogação registrada. Abrindo seu e-mail com o texto pronto — se nada abrir, seu navegador não tem um cliente de e-mail padrão configurado; copie o texto e envie manualmente.',
+                    message: t('analysisPage.extensionRegistered'),
                   })
                   openMailto({
-                    subject: `Prorrogação de prazo — ${formatRequestNumber(extensionRequest.externalRef, extensionRequest.sequenceNumber)}`,
+                    subject: t('analysisPage.extensionSubject', {
+                      number: formatRequestNumber(
+                        extensionRequest.externalRef,
+                        extensionRequest.sequenceNumber,
+                      ),
+                    }),
                     body: buildExtensionMessage({
                       currentNeededBy: extensionRequest.neededBy,
                       newNeededBy: values.newNeededBy,
@@ -240,7 +289,11 @@ export function AnaliseSolicitacoesPage({ tenantId, userId }: AnaliseSolicitacoe
         />
       )}
 
-      <ImportRequestsModal isOpen={importOpen} onClose={() => setImportOpen(false)} tenantId={tenantId} />
+      <ImportRequestsModal
+        isOpen={importOpen}
+        onClose={() => setImportOpen(false)}
+        tenantId={tenantId}
+      />
 
       <ImportRequestPdfModal
         isOpen={importPdfOpen}

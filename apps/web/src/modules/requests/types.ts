@@ -130,4 +130,3 @@ export interface ImportParseResult {
   successes: RequestFormValues[]
   errors: ImportRowError[]
 }
-

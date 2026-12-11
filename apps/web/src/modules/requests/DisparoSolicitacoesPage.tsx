@@ -27,6 +27,8 @@ import {
   useViewRequestAttachment,
 } from './queries'
 import type { RequestFormValues, RequestStatus } from './types'
+import { useTranslation } from 'react-i18next'
+import { i18n } from '../../core/i18n'
 
 export interface DisparoSolicitacoesPageProps {
   tenantId: string
@@ -34,10 +36,13 @@ export interface DisparoSolicitacoesPageProps {
 
 function errorMessage(error: unknown): string | null {
   if (!error) return null
-  return error instanceof Error ? error.message : 'Não foi possível concluir a ação. Tente novamente.'
+  return error instanceof Error
+    ? error.message
+    : i18n.t('shared.genericActionError', { ns: 'requests' })
 }
 
 export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPageProps) {
+  const { t } = useTranslation('requests')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<RequestStatus | null>(null)
   const [unitFilter, setUnitFilter] = useState<string | null>(null)
@@ -46,7 +51,9 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
   >(null)
   const [dispatchRequestId, setDispatchRequestId] = useState<string | null>(null)
   const [attachmentsRequestId, setAttachmentsRequestId] = useState<string | null>(null)
-  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(null)
+  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(
+    null,
+  )
 
   useEffect(() => {
     if (!toast) return
@@ -80,19 +87,27 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
   // aparecem no Disparo depois de liberadas — antes disso, ficam só na
   // tela de Análise de Solicitações. Usado pelos indicadores (inclui
   // "Enviadas", que conta quem já foi pra negociação).
-  const dispatchableRequests = requests.filter((request) => !ANALYSIS_STATUSES.includes(request.status))
+  const dispatchableRequests = requests.filter(
+    (request) => !ANALYSIS_STATUSES.includes(request.status),
+  )
   // Uma vez enviada manualmente pra negociação, a SOL sai da lista do
   // Disparo — só continua existindo na tela de Em Negociação.
-  const visibleRequests = dispatchableRequests.filter((request) => request.status !== 'negotiating')
+  const visibleRequests = dispatchableRequests.filter(
+    (request) => request.status !== 'negotiating',
+  )
   const filteredRequests = filterRequests(visibleRequests, {
     search,
     status: statusFilter,
     unitId: unitFilter,
   })
   const editingRequest =
-    formState?.mode === 'edit' ? requests.find((request) => request.id === formState.requestId) : undefined
+    formState?.mode === 'edit'
+      ? requests.find((request) => request.id === formState.requestId)
+      : undefined
   const dispatchingRequest = requests.find((request) => request.id === dispatchRequestId)
-  const attachmentsRequest = requests.find((request) => request.id === attachmentsRequestId)
+  const attachmentsRequest = requests.find(
+    (request) => request.id === attachmentsRequestId,
+  )
 
   function handleSubmit(values: RequestFormValues) {
     if (formState?.mode === 'edit') {
@@ -109,17 +124,29 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
     <div className="min-h-screen bg-bg">
       {toast && (
         <div className="fixed right-4 top-4 z-50 w-full max-w-sm">
-          <Toast variant={toast.variant} message={toast.message} onDismiss={() => setToast(null)} />
+          <Toast
+            variant={toast.variant}
+            message={toast.message}
+            onDismiss={() => setToast(null)}
+          />
         </div>
       )}
 
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-2xl font-semibold text-on-primary">Disparo de Solicitações</h1>
+            <h1 className="text-2xl font-semibold text-on-primary">
+              {t('disparoSolicitacoesPage.disparoDeSolicitacoes')}
+            </h1>
             <div className="flex gap-2">
-              <ComingSoonButton label="Limpar NF" variant="on-primary" />
-              <ComingSoonButton label="Buscar SOL sumida" variant="on-primary" />
+              <ComingSoonButton
+                label={t('disparoSolicitacoesPage.limparNf')}
+                variant="on-primary"
+              />
+              <ComingSoonButton
+                label={t('disparoSolicitacoesPage.buscarSolSumida')}
+                variant="on-primary"
+              />
             </div>
           </div>
 
@@ -146,24 +173,32 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
           onCancelRequest={(requestId) => cancelRequest.mutate(requestId)}
           onNegotiateDirectly={(requestId) =>
             sendToNegotiation.mutate(requestId, {
-              onError: (error) => setToast({ variant: 'error', message: errorMessage(error) ?? '' }),
+              onError: (error) =>
+                setToast({ variant: 'error', message: errorMessage(error) ?? '' }),
             })
           }
-          onUpdateNotes={(requestId, notes) => updateRequestNotes.mutate({ requestId, notes })}
+          onUpdateNotes={(requestId, notes) =>
+            updateRequestNotes.mutate({ requestId, notes })
+          }
           onRetryDispatch={(requestId) =>
             retryDispatch.mutate(requestId, {
               onSuccess: ({ dispatched }) =>
                 setToast({
                   variant: 'success',
                   message: dispatched
-                    ? 'SOL despachada automaticamente — já está em Em Negociação.'
-                    : 'Ainda não deu — o motivo do bloqueio foi atualizado.',
+                    ? t('shared.autoDispatched')
+                    : t('disparoPage.stillBlocked'),
                 }),
               onError: (error) =>
-                setToast({ variant: 'error', message: errorMessage(error) ?? 'Não foi possível tentar de novo.' }),
+                setToast({
+                  variant: 'error',
+                  message: errorMessage(error) ?? t('disparoPage.retryFailed'),
+                }),
             })
           }
-          isRetryingDispatch={(requestId) => retryDispatch.isPending && retryDispatch.variables === requestId}
+          isRetryingDispatch={(requestId) =>
+            retryDispatch.isPending && retryDispatch.variables === requestId
+          }
           onOpenAttachments={setAttachmentsRequestId}
         />
       </div>
@@ -217,13 +252,18 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
         onClose={() => setAttachmentsRequestId(null)}
         requestLabel={
           attachmentsRequest
-            ? formatRequestNumber(attachmentsRequest.externalRef, attachmentsRequest.sequenceNumber)
+            ? formatRequestNumber(
+                attachmentsRequest.externalRef,
+                attachmentsRequest.sequenceNumber,
+              )
             : ''
         }
         attachments={attachmentsQuery.data ?? []}
         isLoading={attachmentsQuery.isLoading}
         onView={(attachment) => viewAttachment.mutate(attachment)}
-        onDiscardQuotation={(quotationId) => discardQuotationAttachment.mutate(quotationId)}
+        onDiscardQuotation={(quotationId) =>
+          discardQuotationAttachment.mutate(quotationId)
+        }
       />
     </div>
   )

@@ -9,7 +9,10 @@ export interface AnalysisIndicators {
   agAprovacao: number
 }
 
-export function getAnalysisIndicators(requests: RequestRow[], today: Date): AnalysisIndicators {
+export function getAnalysisIndicators(
+  requests: RequestRow[],
+  today: Date,
+): AnalysisIndicators {
   let urgentes = 0
   let atencao = 0
   let tranquilas = 0

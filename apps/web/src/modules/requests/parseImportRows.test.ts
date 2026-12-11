@@ -27,9 +27,19 @@ function lookup(units: Record<string, string>, materialsByName: Record<string, s
 describe('parseImportRows', () => {
   it('converte linhas válidas em requisições de um item cada', () => {
     const rows = [
-      { Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10', Prazo: '2026-10-01', SOL: 'SOL-1' },
+      {
+        Obra: 'UP Graça',
+        Insumo: 'Cimento',
+        Qtd: '10',
+        Prazo: '2026-10-01',
+        SOL: 'SOL-1',
+      },
     ]
-    const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const result = parseImportRows(
+      rows,
+      mapping,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.errors).toHaveLength(0)
     expect(result.successes).toEqual([
@@ -47,25 +57,37 @@ describe('parseImportRows', () => {
     const result = parseImportRows(rows, mapping, lookup({}, { cimento: 'm1' }))
 
     expect(result.successes).toHaveLength(0)
-    expect(result.errors).toEqual([{ row: 1, reason: 'Unidade não encontrada: "Obra Inexistente".' }])
+    expect(result.errors).toEqual([
+      { row: 1, reason: 'Unidade não encontrada: "Obra Inexistente".' },
+    ])
   })
 
   it('reporta erro quando o material não é encontrado', () => {
     const rows = [{ Obra: 'UP Graça', Insumo: 'Insumo Inexistente', Qtd: '10' }]
     const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, {}))
 
-    expect(result.errors).toEqual([{ row: 1, reason: 'Material não encontrado: "Insumo Inexistente".' }])
+    expect(result.errors).toEqual([
+      { row: 1, reason: 'Material não encontrado: "Insumo Inexistente".' },
+    ])
   })
 
   it('reporta erro quando a quantidade é inválida', () => {
     const rows = [{ Obra: 'UP Graça', Insumo: 'Cimento', Qtd: 'abc' }]
-    const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const result = parseImportRows(
+      rows,
+      mapping,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.errors).toEqual([{ row: 1, reason: 'Quantidade inválida: "abc".' }])
   })
 
   it('pula silenciosamente linhas cuja situação não é a de SOL aberta, quando mapeada', () => {
-    const mappingComStatus: ImportColumnMapping = { ...mapping, status: 'Sit', openStatusValue: 'AB' }
+    const mappingComStatus: ImportColumnMapping = {
+      ...mapping,
+      status: 'Sit',
+      openStatusValue: 'AB',
+    }
     const rows = [
       { Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10', Sit: 'AB' },
       { Obra: 'UP Graça', Insumo: 'Areia', Qtd: '5', Sit: 'CA' },
@@ -78,12 +100,18 @@ describe('parseImportRows', () => {
 
     expect(result.errors).toHaveLength(0)
     expect(result.successes).toHaveLength(1)
-    expect(result.successes[0]?.items).toEqual([{ materialId: 'm1', quantity: 10, unitOfMeasure: '' }])
+    expect(result.successes[0]?.items).toEqual([
+      { materialId: 'm1', quantity: 10, unitOfMeasure: '' },
+    ])
   })
 
   it('não filtra por situação quando a coluna não está mapeada', () => {
     const rows = [{ Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10', Sit: 'CA' }]
-    const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const result = parseImportRows(
+      rows,
+      mapping,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.successes).toHaveLength(1)
   })
@@ -93,10 +121,16 @@ describe('parseImportRows', () => {
       { Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10' },
       { Obra: 'Obra Inexistente', Insumo: 'Cimento', Qtd: '5' },
     ]
-    const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const result = parseImportRows(
+      rows,
+      mapping,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.successes).toHaveLength(1)
-    expect(result.errors).toEqual([{ row: 2, reason: 'Unidade não encontrada: "Obra Inexistente".' }])
+    expect(result.errors).toEqual([
+      { row: 2, reason: 'Unidade não encontrada: "Obra Inexistente".' },
+    ])
   })
 
   it('repassa o código do insumo da coluna mapeada para o lookup, quando mapeada', () => {
@@ -180,8 +214,19 @@ describe('parseImportRows', () => {
   })
 
   it('formata célula de data (lida com cellDates) como YYYY-MM-DD', () => {
-    const rows = [{ Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10', Prazo: new Date(Date.UTC(2027, 11, 31)) }]
-    const result = parseImportRows(rows, mapping, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const rows = [
+      {
+        Obra: 'UP Graça',
+        Insumo: 'Cimento',
+        Qtd: '10',
+        Prazo: new Date(Date.UTC(2027, 11, 31)),
+      },
+    ]
+    const result = parseImportRows(
+      rows,
+      mapping,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.successes[0]?.neededBy).toBe('2027-12-31')
   })
@@ -189,7 +234,11 @@ describe('parseImportRows', () => {
   it('lê a unidade de medida da coluna mapeada, quando mapeada', () => {
     const mappingWithUnit: ImportColumnMapping = { ...mapping, unitOfMeasure: 'Und' }
     const rows = [{ Obra: 'UP Graça', Insumo: 'Cimento', Qtd: '10', Und: 'sc' }]
-    const result = parseImportRows(rows, mappingWithUnit, lookup({ 'up graça': 'u1' }, { cimento: 'm1' }))
+    const result = parseImportRows(
+      rows,
+      mappingWithUnit,
+      lookup({ 'up graça': 'u1' }, { cimento: 'm1' }),
+    )
 
     expect(result.successes).toEqual([
       {

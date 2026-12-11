@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import type { ImportColumnMapping, ImportParseResult, RequestFormValues } from './types'
 
 export interface ImportLookup {
@@ -44,7 +45,8 @@ export function parseImportRows(
     // não dá pra saber o que conta como aberta, então nada é descartado.
     if (mapping.status && mapping.openStatusValue) {
       const statusValue = readCell(row, mapping.status)
-      if (statusValue.toLowerCase() !== mapping.openStatusValue.trim().toLowerCase()) return
+      if (statusValue.toLowerCase() !== mapping.openStatusValue.trim().toLowerCase())
+        return
     }
 
     const unitName = readCell(row, mapping.unit)
@@ -57,25 +59,36 @@ export function parseImportRows(
 
     const unitId = lookup.findUnitId(unitName)
     if (!unitId) {
-      errors.push({ row: rowNumber, reason: `Unidade não encontrada: "${unitName}".` })
+      errors.push({
+        row: rowNumber,
+        reason: i18n.t('parse.unitNotFound', { ns: 'requests', value: unitName }),
+      })
       return
     }
 
     const materialId = lookup.findMaterialId({ name: materialName, code: materialCode })
     if (!materialId) {
-      errors.push({ row: rowNumber, reason: `Material não encontrado: "${materialName}".` })
+      errors.push({
+        row: rowNumber,
+        reason: i18n.t('parse.materialNotFound', { ns: 'requests', value: materialName }),
+      })
       return
     }
 
     const quantity = Number(quantityRaw.replace(',', '.'))
     if (!Number.isFinite(quantity) || quantity <= 0) {
-      errors.push({ row: rowNumber, reason: `Quantidade inválida: "${quantityRaw}".` })
+      errors.push({
+        row: rowNumber,
+        reason: i18n.t('parse.invalidQuantity', { ns: 'requests', value: quantityRaw }),
+      })
       return
     }
 
     // Sem Nº externo mapeado, cada linha continua virando sua própria
     // requisição — não há como saber que linhas pertencem à mesma SOL.
-    const requestKey = externalRefRaw ? extractRequestKey(externalRefRaw) : `__linha-${rowNumber}`
+    const requestKey = externalRefRaw
+      ? extractRequestKey(externalRefRaw)
+      : `__linha-${rowNumber}`
     const externalRef = externalRefRaw ? requestKey : ''
 
     const existing = groups.get(requestKey)

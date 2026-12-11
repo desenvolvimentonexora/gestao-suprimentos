@@ -1,13 +1,30 @@
+import { useTranslation } from 'react-i18next'
 import type { AnalysisIndicators } from './analysisIndicators'
 import type { UrgencyTier } from './getUrgencyTier'
 
-const CARDS: { key: UrgencyTier | null; label: string; dotClassName: string | null }[] = [
-  { key: null, label: 'Total', dotClassName: null },
-  { key: 'urgente', label: 'Urgentes', dotClassName: 'bg-red-500' },
-  { key: 'atencao', label: 'Atenção', dotClassName: 'bg-orange-500' },
-  { key: 'tranquila', label: 'Tranquilas', dotClassName: 'bg-green-500' },
-  { key: 'ag_aprovacao', label: 'Ag. Aprovação', dotClassName: 'bg-ink-muted' },
-]
+const CARDS = [
+  { key: null, labelKey: 'analysisIndicators.total', dotClassName: null },
+  { key: 'urgente', labelKey: 'analysisIndicators.urgente', dotClassName: 'bg-red-500' },
+  {
+    key: 'atencao',
+    labelKey: 'analysisIndicators.atencao',
+    dotClassName: 'bg-orange-500',
+  },
+  {
+    key: 'tranquila',
+    labelKey: 'analysisIndicators.tranquila',
+    dotClassName: 'bg-green-500',
+  },
+  {
+    key: 'ag_aprovacao',
+    labelKey: 'analysisIndicators.ag_aprovacao',
+    dotClassName: 'bg-ink-muted',
+  },
+] as const satisfies {
+  key: UrgencyTier | null
+  labelKey: string
+  dotClassName: string | null
+}[]
 
 function valueFor(indicators: AnalysisIndicators, key: UrgencyTier | null): number {
   if (key === null) return indicators.total
@@ -28,13 +45,14 @@ export function AnalysisIndicatorCards({
   selectedTier,
   onSelectTier,
 }: AnalysisIndicatorCardsProps) {
+  const { t } = useTranslation('requests')
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-      {CARDS.map(({ key, label, dotClassName }) => {
+      {CARDS.map(({ key, labelKey, dotClassName }) => {
         const isSelected = selectedTier === key
         return (
           <button
-            key={label}
+            key={labelKey}
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelectTier(isSelected ? null : key)}
@@ -44,11 +62,16 @@ export function AnalysisIndicatorCards({
           >
             <span className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-ink-muted">
               {dotClassName && (
-                <span className={`h-2 w-2 rounded-full ${dotClassName}`} aria-hidden="true" />
+                <span
+                  className={`h-2 w-2 rounded-full ${dotClassName}`}
+                  aria-hidden="true"
+                />
               )}
-              {label}
+              {t(labelKey)}
             </span>
-            <span className="text-2xl font-bold text-ink">{valueFor(indicators, key)}</span>
+            <span className="text-2xl font-bold text-ink">
+              {valueFor(indicators, key)}
+            </span>
           </button>
         )
       })}

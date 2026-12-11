@@ -76,7 +76,9 @@ describe('RequestsTable', () => {
   it('mostra o estado vazio quando não há requisições', () => {
     render(<RequestsTable {...baseProps()} requests={[]} />)
     expect(
-      screen.getByText('Nenhuma requisição ainda. Importe uma planilha ou crie a primeira.'),
+      screen.getByText(
+        'Nenhuma requisição ainda. Importe uma planilha ou crie a primeira.',
+      ),
     ).toBeInTheDocument()
   })
 
@@ -110,12 +112,17 @@ describe('RequestsTable', () => {
       <RequestsTable
         {...baseProps()}
         requests={[
-          makeRequest({ status: 'released_to_dispatch', dispatchBlockedReason: 'Sem fornecedor cadastrado para: Cimento' }),
+          makeRequest({
+            status: 'released_to_dispatch',
+            dispatchBlockedReason: 'Sem fornecedor cadastrado para: Cimento',
+          }),
         ]}
         onRetryDispatch={onRetryDispatch}
       />,
     )
-    await user.click(screen.getByRole('button', { name: /tentar disparo automático novamente/i }))
+    await user.click(
+      screen.getByRole('button', { name: /tentar disparo automático novamente/i }),
+    )
     expect(onRetryDispatch).toHaveBeenCalledWith('r1')
   })
 
@@ -123,7 +130,9 @@ describe('RequestsTable', () => {
     render(
       <RequestsTable
         {...baseProps()}
-        requests={[makeRequest({ id: 'r2', neededBy: '2026-09-01', status: 'negotiating' })]}
+        requests={[
+          makeRequest({ id: 'r2', neededBy: '2026-09-01', status: 'negotiating' }),
+        ]}
       />,
     )
     expect(screen.getByTestId('request-card-r2').className).toContain('border-l-red')

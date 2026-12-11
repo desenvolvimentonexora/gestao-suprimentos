@@ -1,41 +1,45 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
+import type { TFunction } from 'i18next'
 import { z } from 'zod'
 import { Button } from '../../components'
 import type { ImportColumnMapping } from './types'
+import { useTranslation } from 'react-i18next'
 
 // Alguns exports de ERP não têm uma coluna de "material genérico" — só
 // código do insumo e descrição específica. Por isso material e código não
 // são cada um obrigatório sozinho, mas pelo menos um dos dois precisa estar
 // mapeado (é o que identifica o insumo no parseImportRows/buildMaterialLookup).
-const mappingSchema = z
-  .object({
-    unit: z.string().min(1, 'Selecione a coluna correspondente.'),
-    material: z.string(),
-    materialCode: z.string(),
-    quantity: z.string().min(1, 'Selecione a coluna correspondente.'),
-    unitOfMeasure: z.string(),
-    neededBy: z.string(),
-    externalRef: z.string(),
-    status: z.string(),
-    openStatusValue: z.string(),
-  })
-  .superRefine((data, ctx) => {
-    if (!data.material && !data.materialCode) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['material'],
-        message: 'Mapeie pelo menos o material ou o código do insumo.',
-      })
-    }
-    if (data.status && !data.openStatusValue) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['openStatusValue'],
-        message: 'Informe qual valor da coluna indica uma SOL aberta.',
-      })
-    }
-  })
+const makeMappingSchema = (t: TFunction<'requests'>) =>
+  z
+    .object({
+      unit: z.string().min(1, t('importMapping.pickColumn')),
+      material: z.string(),
+      materialCode: z.string(),
+      quantity: z.string().min(1, t('importMapping.pickColumn')),
+      unitOfMeasure: z.string(),
+      neededBy: z.string(),
+      externalRef: z.string(),
+      status: z.string(),
+      openStatusValue: z.string(),
+    })
+    .superRefine((data, ctx) => {
+      if (!data.material && !data.materialCode) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['material'],
+          message: t('importMapping.mapMaterialOrCode'),
+        })
+      }
+      if (data.status && !data.openStatusValue) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['openStatusValue'],
+          message: t('importMapping.openStatusValue'),
+        })
+      }
+    })
 
 export interface ImportMappingFormProps {
   columns: string[]
@@ -44,18 +48,29 @@ export interface ImportMappingFormProps {
   onCancel: () => void
 }
 
-const FIELDS: { name: keyof ImportColumnMapping; label: string; required: boolean }[] = [
-  { name: 'unit', label: 'Unidade', required: true },
-  { name: 'material', label: 'Material', required: false },
-  { name: 'materialCode', label: 'Código do insumo', required: false },
-  { name: 'quantity', label: 'Quantidade', required: true },
-  { name: 'unitOfMeasure', label: 'Unidade de medida', required: false },
-  { name: 'neededBy', label: 'Prazo', required: false },
-  { name: 'externalRef', label: 'N° externo', required: false },
-  { name: 'status', label: 'Situação da SOL', required: false },
-]
+const FIELDS = [
+  { name: 'unit', labelKey: 'importMapping.unit', required: true },
+  { name: 'material', labelKey: 'importMapping.material', required: false },
+  { name: 'materialCode', labelKey: 'importMapping.materialCode', required: false },
+  { name: 'quantity', labelKey: 'importMapping.quantity', required: true },
+  { name: 'unitOfMeasure', labelKey: 'importMapping.unitOfMeasure', required: false },
+  { name: 'neededBy', labelKey: 'importMapping.neededBy', required: false },
+  { name: 'externalRef', labelKey: 'importMapping.externalRef', required: false },
+  { name: 'status', labelKey: 'importMapping.status', required: false },
+] as const satisfies {
+  name: keyof ImportColumnMapping
+  labelKey: string
+  required: boolean
+}[]
 
-export function ImportMappingForm({ columns, initialMapping, onConfirm, onCancel }: ImportMappingFormProps) {
+export function ImportMappingForm({
+  columns,
+  initialMapping,
+  onConfirm,
+  onCancel,
+}: ImportMappingFormProps) {
+  const { t } = useTranslation('requests')
+  const mappingSchema = useMemo(() => makeMappingSchema(t), [t])
   const {
     register,
     handleSubmit,
@@ -86,41 +101,51 @@ export function ImportMappingForm({ columns, initialMapping, onConfirm, onCancel
   return (
     <form onSubmit={handleSubmit(submit)} noValidate className="flex flex-col gap-3">
       <p className="text-sm text-ink-muted">
-        Indique qual coluna da planilha corresponde a cada campo do sistema.
+        {t('importMappingForm.indiqueQualColunaDaPlanilha')}
       </p>
       {FIELDS.map((field) => (
         <div key={field.name} className="flex flex-col gap-1">
-          <label htmlFor={`mapping-${field.name}`} className="text-sm font-medium text-ink">
-            {field.label}
+          <label
+            htmlFor={`mapping-${field.name}`}
+            className="text-sm font-medium text-ink"
+          >
+            {t(field.labelKey)}
           </label>
           <select
             id={`mapping-${field.name}`}
             {...register(field.name)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">{field.required ? 'Selecione…' : 'Não mapear'}</option>
+            <option value="">
+              {field.required ? t('importMapping.select') : t('importMapping.doNotMap')}
+            </option>
             {columns.map((column) => (
               <option key={column} value={column}>
                 {column}
               </option>
             ))}
           </select>
-          {errors[field.name] && <p className="text-xs text-accent">{errors[field.name]?.message}</p>}
+          {errors[field.name] && (
+            <p className="text-xs text-accent">{errors[field.name]?.message}</p>
+          )}
 
           {field.name === 'status' && statusColumn && (
             <div className="mt-1 flex flex-col gap-1">
-              <label htmlFor="mapping-openStatusValue" className="text-sm font-medium text-ink">
-                Valor que indica SOL aberta
+              <label
+                htmlFor="mapping-openStatusValue"
+                className="text-sm font-medium text-ink"
+              >
+                {t('importMappingForm.valorQueIndicaSolAberta')}
               </label>
               <input
                 id="mapping-openStatusValue"
                 type="text"
-                placeholder='Ex.: "AB"'
+                placeholder={t('importMappingForm.exAb')}
                 {...register('openStatusValue')}
                 className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
               />
               <p className="text-xs text-ink-muted">
-                Linhas com outro valor nessa coluna são ignoradas na importação.
+                {t('importMappingForm.linhasComOutroValorNessa')}
               </p>
               {errors.openStatusValue && (
                 <p className="text-xs text-accent">{errors.openStatusValue.message}</p>
@@ -132,9 +157,9 @@ export function ImportMappingForm({ columns, initialMapping, onConfirm, onCancel
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="secondary" onClick={onCancel}>
-          Cancelar
+          {t('importMappingForm.cancelar')}
         </Button>
-        <Button type="submit">Confirmar mapeamento</Button>
+        <Button type="submit">{t('importMappingForm.confirmarMapeamento')}</Button>
       </div>
     </form>
   )

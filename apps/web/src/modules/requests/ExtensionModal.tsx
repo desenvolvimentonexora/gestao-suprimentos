@@ -1,14 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Button, Input, Modal } from '../../components'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
+import { formatIsoDateOnly } from '../../lib/formatters'
 
-const extensionSchema = z.object({
-  newNeededBy: z.string().min(1, 'Informe a nova data de entrega proposta.'),
-  reason: z.string().min(1, 'Informe o motivo da prorrogação.'),
-})
+const makeExtensionSchema = (t: TFunction<'requests'>) =>
+  z.object({
+    newNeededBy: z.string().min(1, t('extensionModal.newDateRequired')),
+    reason: z.string().min(1, t('extensionModal.reasonRequired')),
+  })
 
-type FormShape = z.infer<typeof extensionSchema>
+type FormShape = z.infer<ReturnType<typeof makeExtensionSchema>>
 
 export interface ExtensionModalProps {
   isOpen: boolean
@@ -27,6 +32,8 @@ export function ExtensionModal({
   isSubmitting,
   submitError,
 }: ExtensionModalProps) {
+  const { t } = useTranslation('requests')
+  const extensionSchema = useMemo(() => makeExtensionSchema(t), [t])
   const {
     register,
     handleSubmit,
@@ -41,24 +48,26 @@ export function ExtensionModal({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Pedir prorrogação">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('extensionModal.pedirProrrogacao')}>
       <form onSubmit={handleSubmit(submit)} noValidate className="flex flex-col gap-3">
         {currentNeededBy && (
           <p className="text-sm text-ink-muted">
-            Entrega atual: {new Intl.DateTimeFormat('pt-BR').format(new Date(`${currentNeededBy}T00:00:00`))}
+            {t('extensionModal.currentDelivery', {
+              date: formatIsoDateOnly(currentNeededBy),
+            })}
           </p>
         )}
 
         <Input
           type="date"
-          label="Nova data proposta"
+          label={t('extensionModal.novaDataProposta')}
           error={errors.newNeededBy?.message}
           {...register('newNeededBy')}
         />
 
         <div className="flex flex-col gap-1">
           <label htmlFor="extension-reason" className="text-sm font-medium text-ink">
-            Motivo
+            {t('extensionModal.motivo')}
           </label>
           <textarea
             id="extension-reason"
@@ -66,13 +75,15 @@ export function ExtensionModal({
             {...register('reason')}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
-          {errors.reason && <p className="text-xs text-accent">{errors.reason.message}</p>}
+          {errors.reason && (
+            <p className="text-xs text-accent">{errors.reason.message}</p>
+          )}
         </div>
 
         {submitError && <p className="text-sm text-accent">{submitError}</p>}
 
         <Button type="submit" disabled={isSubmitting}>
-          Enviar
+          {t('extensionModal.enviar')}
         </Button>
       </form>
     </Modal>

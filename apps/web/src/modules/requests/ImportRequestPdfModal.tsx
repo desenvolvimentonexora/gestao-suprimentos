@@ -3,6 +3,7 @@ import { Modal, Spinner } from '../../components'
 import { buildMaterialLookup } from './buildMaterialLookup'
 import { useExtractRequestPdf, useMaterialOptions, useUnitOptions } from './queries'
 import type { RequestFormValues } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface ImportRequestPdfModalProps {
   isOpen: boolean
@@ -14,7 +15,12 @@ function normalizeName(value: string): string {
   return value.trim().toLowerCase()
 }
 
-export function ImportRequestPdfModal({ isOpen, onClose, onImported }: ImportRequestPdfModalProps) {
+export function ImportRequestPdfModal({
+  isOpen,
+  onClose,
+  onImported,
+}: ImportRequestPdfModalProps) {
+  const { t } = useTranslation('requests')
   const [error, setError] = useState<string | null>(null)
   const unitsQuery = useUnitOptions()
   const materialsQuery = useMaterialOptions()
@@ -36,7 +42,9 @@ export function ImportRequestPdfModal({ isOpen, onClose, onImported }: ImportReq
 
       const units = unitsQuery.data ?? []
       const materials = materialsQuery.data ?? []
-      const unitsByName = new Map(units.map((unit) => [normalizeName(unit.name), unit.id]))
+      const unitsByName = new Map(
+        units.map((unit) => [normalizeName(unit.name), unit.id]),
+      )
       // item.description vem da IA como o texto completo do insumo (ex.:
       // "ABRAÇADEIRA TIPO "U" 5" X 150 MM") — comparável à descrição da
       // variante, não ao nome genérico do material (que é só a categoria,
@@ -44,7 +52,9 @@ export function ImportRequestPdfModal({ isOpen, onClose, onImported }: ImportReq
       const materialLookup = buildMaterialLookup(materials)
 
       const values: RequestFormValues = {
-        unitId: extracted.unitNameGuess ? (unitsByName.get(normalizeName(extracted.unitNameGuess)) ?? '') : '',
+        unitId: extracted.unitNameGuess
+          ? (unitsByName.get(normalizeName(extracted.unitNameGuess)) ?? '')
+          : '',
         neededBy: extracted.neededBy ?? '',
         externalRef: extracted.requestNumber ?? '',
         items: extracted.items.map((item) => ({
@@ -60,24 +70,25 @@ export function ImportRequestPdfModal({ isOpen, onClose, onImported }: ImportReq
       onImported(values, file)
     } catch (extractError) {
       setError(
-        extractError instanceof Error
-          ? extractError.message
-          : 'Não foi possível ler o PDF. Tente novamente ou cadastre manualmente.',
+        extractError instanceof Error ? extractError.message : t('importPdf.readFailed'),
       )
     }
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Importar PDF da Solicitação">
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t('importRequestPdfModal.importarPdfDaSolicitacao')}
+    >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-ink-muted">
-          Selecione o PDF da Solicitação exportado do ERP. Os dados extraídos abrem no formulário de cadastro
-          pra você revisar e completar antes de salvar — nenhuma requisição é criada automaticamente.
+          {t('importRequestPdfModal.selecioneOPdfDaSolicitacao')}
         </p>
 
         {extractRequestPdf.isPending ? (
           <p className="flex items-center gap-2 text-sm text-ink-muted">
-            <Spinner /> Lendo o PDF...
+            <Spinner /> {t('importRequestPdfModal.lendoOPdf')}
           </p>
         ) : (
           <input type="file" accept=".pdf" onChange={handleFileChange} />

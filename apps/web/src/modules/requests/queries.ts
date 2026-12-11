@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   attachUploadedRequestPdf,
@@ -34,7 +35,10 @@ export function useUnitOptions() {
 }
 
 export function useMaterialOptions() {
-  return useQuery({ queryKey: ['request-material-options'], queryFn: fetchMaterialOptions })
+  return useQuery({
+    queryKey: ['request-material-options'],
+    queryFn: fetchMaterialOptions,
+  })
 }
 
 export function useCreateRequest(tenantId: string) {
@@ -61,8 +65,13 @@ export function useAttachUploadedRequestPdf(tenantId: string) {
 export function useUpdateRequest(tenantId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ requestId, values }: { requestId: string; values: RequestFormValues }) =>
-      updateRequest(tenantId, requestId, values),
+    mutationFn: ({
+      requestId,
+      values,
+    }: {
+      requestId: string
+      values: RequestFormValues
+    }) => updateRequest(tenantId, requestId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['requests'] })
     },
@@ -104,14 +113,22 @@ export function useBulkCreateRequests(tenantId: string) {
 }
 
 export function useMaterialsWithSupplierCount() {
-  return useQuery({ queryKey: ['materials-with-supplier-count'], queryFn: fetchMaterialsWithSupplierCount })
+  return useQuery({
+    queryKey: ['materials-with-supplier-count'],
+    queryFn: fetchMaterialsWithSupplierCount,
+  })
 }
 
 export function useDispatchRequest() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ requestId, values }: { requestId: string; values: DispatchDetailsValues }) =>
-      dispatchRequest(requestId, values),
+    mutationFn: ({
+      requestId,
+      values,
+    }: {
+      requestId: string
+      values: DispatchDetailsValues
+    }) => dispatchRequest(requestId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['requests'] })
     },
@@ -187,16 +204,21 @@ export function useRequestAttachments(requestId: string | null) {
 
 export function useViewRequestAttachment() {
   return useMutation({
-    mutationFn: (attachment: { id: string; kind: 'sol' | 'quotation' }) => fetchRequestAttachmentUrl(attachment),
+    mutationFn: (attachment: { id: string; kind: 'sol' | 'quotation' }) =>
+      fetchRequestAttachmentUrl(attachment),
     onSuccess: (url) => {
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer')
       } else {
-        window.alert('Arquivo não encontrado.')
+        window.alert(i18n.t('shared.fileNotFound', { ns: 'requests' }))
       }
     },
     onError: (error) => {
-      window.alert(error instanceof Error ? error.message : 'Não foi possível abrir o arquivo. Tente novamente.')
+      window.alert(
+        error instanceof Error
+          ? error.message
+          : i18n.t('shared.openFileFailed', { ns: 'requests' }),
+      )
     },
   })
 }

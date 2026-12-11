@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { groupMaterialsByCategory } from './groupMaterialsByCategory'
 import type { MaterialWithSupplierCount } from './types'
 
-function makeMaterial(overrides: Partial<MaterialWithSupplierCount>): MaterialWithSupplierCount {
+function makeMaterial(
+  overrides: Partial<MaterialWithSupplierCount>,
+): MaterialWithSupplierCount {
   return {
     id: 'm1',
     name: 'Aço',
@@ -20,13 +22,20 @@ describe('groupMaterialsByCategory', () => {
   it('agrupa materiais pela categoria', () => {
     const groups = groupMaterialsByCategory([
       makeMaterial({ id: 'm1', categoryId: 'c1', categoryName: 'Ferramentas' }),
-      makeMaterial({ id: 'm2', categoryId: 'c1', categoryName: 'Ferramentas', name: 'Furadeira' }),
+      makeMaterial({
+        id: 'm2',
+        categoryId: 'c1',
+        categoryName: 'Ferramentas',
+        name: 'Furadeira',
+      }),
       makeMaterial({ id: 'm3', categoryId: 'c2', categoryName: 'EPI', name: 'Capacete' }),
     ])
 
     expect(groups).toHaveLength(2)
     expect(groups.map((g) => g.categoryName)).toEqual(['EPI', 'Ferramentas'])
-    expect(groups.find((g) => g.categoryName === 'Ferramentas')?.materials).toHaveLength(2)
+    expect(groups.find((g) => g.categoryName === 'Ferramentas')?.materials).toHaveLength(
+      2,
+    )
   })
 
   it('conta fornecedores distintos por categoria, sem duplicar quem atende mais de um material dela', () => {
