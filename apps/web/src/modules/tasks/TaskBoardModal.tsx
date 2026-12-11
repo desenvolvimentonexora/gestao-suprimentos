@@ -2,6 +2,7 @@ import { Modal } from '../../components'
 import { STATUS_ORDER } from './taskStatus'
 import { TaskBoardColumn } from './TaskBoardColumn'
 import type { TaskCard, TaskCardFormValues, TaskStatus } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface TaskBoardModalProps {
   isOpen: boolean
@@ -30,8 +31,14 @@ export function TaskBoardModal({
   onDeleteCard,
   onValidateCard,
 }: TaskBoardModalProps) {
+  const { t } = useTranslation('tasks')
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Quadro de Funcionalidades" maxWidthClassName="max-w-5xl">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('taskBoardModal.quadroDeFuncionalidades')}
+      maxWidthClassName="max-w-5xl"
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {STATUS_ORDER.map((status, index) => (
           <TaskBoardColumn

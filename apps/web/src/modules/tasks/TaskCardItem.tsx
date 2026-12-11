@@ -1,16 +1,25 @@
 import { useState } from 'react'
-import { CheckCircle2, ChevronLeft, ChevronRight, Paperclip, Pencil, Trash2 } from 'lucide-react'
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Paperclip,
+  Pencil,
+  Trash2,
+} from 'lucide-react'
 import { Button } from '../../components'
 import { formatDateTime } from '../../lib/formatters'
+import { useLocale } from '../../core/i18n'
 import { getNextStatus, getPreviousStatus } from './taskStatus'
 import { TaskCardAttachmentsSection } from './TaskCardAttachmentsSection'
 import type { TaskCard, TaskCardEventType, TaskCardFormValues } from './types'
+import { useTranslation } from 'react-i18next'
 
-const EVENT_LABELS: Record<TaskCardEventType, string> = {
-  moved_em_andamento: 'Movido para Em andamento por',
-  moved_concluido: 'Movido para Concluído por',
-  validated: 'Validado por',
-}
+const EVENT_KEYS = {
+  moved_em_andamento: 'taskCardItem.event_moved_em_andamento',
+  moved_concluido: 'taskCardItem.event_moved_concluido',
+  validated: 'taskCardItem.event_validated',
+} as const satisfies Record<TaskCardEventType, string>
 
 export interface TaskCardItemProps {
   card: TaskCard
@@ -31,6 +40,8 @@ export function TaskCardItem({
   onDelete,
   onValidate,
 }: TaskCardItemProps) {
+  const { t } = useTranslation('tasks')
+  const locale = useLocale()
   const [isEditing, setIsEditing] = useState(false)
   const [showAttachments, setShowAttachments] = useState(false)
   const [title, setTitle] = useState(card.title)
@@ -58,26 +69,30 @@ export function TaskCardItem({
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          aria-label="Título do card"
+          aria-label={t('taskCardItem.tituloDoCard')}
           className="rounded border border-line bg-bg px-2 py-1 text-sm text-ink"
         />
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          aria-label="Descrição do card"
+          aria-label={t('taskCardItem.descricaoDoCard')}
           rows={2}
           className="rounded border border-line bg-bg px-2 py-1 text-sm text-ink"
         />
         <div className="flex gap-2">
           <Button variant="secondary" onClick={handleSave}>
-            Salvar
+            {t('taskCardItem.salvar')}
           </Button>
           <Button variant="ghost" onClick={() => setIsEditing(false)}>
-            Cancelar
+            {t('taskCardItem.cancelar')}
           </Button>
         </div>
         <div className="border-t border-line pt-2">
-          <TaskCardAttachmentsSection taskCardId={card.id} tenantId={tenantId} userId={userId} />
+          <TaskCardAttachmentsSection
+            taskCardId={card.id}
+            tenantId={tenantId}
+            userId={userId}
+          />
         </div>
       </div>
     )
@@ -88,20 +103,28 @@ export function TaskCardItem({
       <p className="text-sm font-medium text-ink">{card.title}</p>
       {card.description && <p className="text-sm text-ink-muted">{card.description}</p>}
       <p className="text-xs text-ink-muted">
-        {card.createdByName ? `Criado por ${card.createdByName} em ` : 'Criado em '}
-        {formatDateTime(new Date(card.createdAt))}
+        {card.createdByName
+          ? t('taskCardItem.createdByOn', {
+              name: card.createdByName,
+              date: formatDateTime(new Date(card.createdAt), locale),
+            })
+          : t('taskCardItem.createdOn', {
+              date: formatDateTime(new Date(card.createdAt), locale),
+            })}
       </p>
       {card.lastMovedEventType && card.lastMovedAt && (
         <p className="text-xs text-ink-muted">
-          {EVENT_LABELS[card.lastMovedEventType]} {card.lastMovedByName ?? 'alguém'} em{' '}
-          {formatDateTime(new Date(card.lastMovedAt))}
+          {t(EVENT_KEYS[card.lastMovedEventType], {
+            name: card.lastMovedByName ?? t('taskCardItem.anyone'),
+            date: formatDateTime(new Date(card.lastMovedAt), locale),
+          })}
         </p>
       )}
       <div className="flex items-center justify-between">
         <div className="flex gap-1">
           <button
             type="button"
-            aria-label="Mover para a coluna anterior"
+            aria-label={t('taskCardItem.moverParaAColunaAnterior')}
             disabled={!previousStatus}
             onClick={() => previousStatus && onMove(card.id, previousStatus)}
             className="rounded p-1 text-ink-muted hover:bg-bg hover:text-ink disabled:cursor-not-allowed disabled:opacity-30"
@@ -110,7 +133,7 @@ export function TaskCardItem({
           </button>
           <button
             type="button"
-            aria-label="Mover para a próxima coluna"
+            aria-label={t('taskCardItem.moverParaAProximaColuna')}
             disabled={!nextStatus}
             onClick={() => nextStatus && onMove(card.id, nextStatus)}
             className="rounded p-1 text-ink-muted hover:bg-bg hover:text-ink disabled:cursor-not-allowed disabled:opacity-30"
@@ -121,7 +144,7 @@ export function TaskCardItem({
         <div className="flex gap-1">
           <button
             type="button"
-            aria-label={`Anexos de ${card.title}`}
+            aria-label={t('taskCardItem.attachmentsOf', { title: card.title })}
             onClick={() => setShowAttachments((current) => !current)}
             className={`rounded p-1 hover:bg-bg ${
               showAttachments ? 'text-primary' : 'text-ink-muted hover:text-ink'
@@ -131,7 +154,7 @@ export function TaskCardItem({
           </button>
           <button
             type="button"
-            aria-label={`Editar ${card.title}`}
+            aria-label={t('taskCardItem.editTitle', { title: card.title })}
             onClick={startEditing}
             className="rounded p-1 text-amber-600 hover:bg-bg hover:text-amber-700"
           >
@@ -139,7 +162,7 @@ export function TaskCardItem({
           </button>
           <button
             type="button"
-            aria-label={`Excluir ${card.title}`}
+            aria-label={t('taskCardItem.deleteTitle', { title: card.title })}
             onClick={() => onDelete(card.id)}
             className="rounded p-1 text-ink-muted hover:bg-bg hover:text-red-600"
           >
@@ -150,12 +173,16 @@ export function TaskCardItem({
       {card.status === 'feito' && card.lastMovedEventType !== 'validated' && (
         <Button variant="success" className="w-full" onClick={() => onValidate(card.id)}>
           <CheckCircle2 size={14} className="mr-1 inline" aria-hidden="true" />
-          Validar
+          {t('taskCardItem.validar')}
         </Button>
       )}
       {showAttachments && (
         <div className="border-t border-line pt-2">
-          <TaskCardAttachmentsSection taskCardId={card.id} tenantId={tenantId} userId={userId} />
+          <TaskCardAttachmentsSection
+            taskCardId={card.id}
+            tenantId={tenantId}
+            userId={userId}
+          />
         </div>
       )}
     </div>

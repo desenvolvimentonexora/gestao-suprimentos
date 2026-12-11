@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { groupByStatus } from './groupByStatus'
 import type { TaskCard } from './types'
 
-function card(id: string, status: TaskCard['status'], lastMovedAt: string | null): TaskCard {
+function card(
+  id: string,
+  status: TaskCard['status'],
+  lastMovedAt: string | null,
+): TaskCard {
   return {
     id,
     title: id,

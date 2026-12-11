@@ -16,7 +16,12 @@ export interface TaskBoardContainerProps {
   userId: string
 }
 
-export function TaskBoardContainer({ isOpen, onClose, tenantId, userId }: TaskBoardContainerProps) {
+export function TaskBoardContainer({
+  isOpen,
+  onClose,
+  tenantId,
+  userId,
+}: TaskBoardContainerProps) {
   const cardsQuery = useTaskCards()
   const createCard = useCreateTaskCard(tenantId, userId)
   const updateStatus = useUpdateTaskCardStatus(userId)

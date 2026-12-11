@@ -23,7 +23,12 @@ function renderSection() {
 describe('TaskCardAttachmentsSection', () => {
   it('lista os anexos existentes com link para abrir', async () => {
     vi.mocked(api.fetchTaskCardAttachments).mockResolvedValue([
-      { id: 'a1', fileName: 'foto.png', filePath: 'tenant-1/c1/foto.png', url: 'https://x/foto.png' },
+      {
+        id: 'a1',
+        fileName: 'foto.png',
+        filePath: 'tenant-1/c1/foto.png',
+        url: 'https://x/foto.png',
+      },
     ])
     renderSection()
 
@@ -47,13 +52,23 @@ describe('TaskCardAttachmentsSection', () => {
     await userEvent.upload(input, file)
 
     await waitFor(() =>
-      expect(api.uploadTaskCardAttachment).toHaveBeenCalledWith('tenant-1', 'c1', 'user-1', file),
+      expect(api.uploadTaskCardAttachment).toHaveBeenCalledWith(
+        'tenant-1',
+        'c1',
+        'user-1',
+        file,
+      ),
     )
   })
 
   it('exclui um anexo ao clicar na lixeira', async () => {
     vi.mocked(api.fetchTaskCardAttachments).mockResolvedValue([
-      { id: 'a1', fileName: 'foto.png', filePath: 'tenant-1/c1/foto.png', url: 'https://x/foto.png' },
+      {
+        id: 'a1',
+        fileName: 'foto.png',
+        filePath: 'tenant-1/c1/foto.png',
+        url: 'https://x/foto.png',
+      },
     ])
     vi.mocked(api.deleteTaskCardAttachment).mockResolvedValue(undefined)
     renderSection()
@@ -61,7 +76,10 @@ describe('TaskCardAttachmentsSection', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Excluir foto.png' }))
 
     await waitFor(() =>
-      expect(api.deleteTaskCardAttachment).toHaveBeenCalledWith('a1', 'tenant-1/c1/foto.png'),
+      expect(api.deleteTaskCardAttachment).toHaveBeenCalledWith(
+        'a1',
+        'tenant-1/c1/foto.png',
+      ),
     )
   })
 })

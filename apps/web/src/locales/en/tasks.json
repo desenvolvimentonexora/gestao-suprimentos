@@ -1,1 +1,39 @@
-{}
+{
+  "status": {
+    "a_fazer": "Backlog",
+    "fazendo": "In progress",
+    "feito": "Done"
+  },
+  "taskCardItem": {
+    "createdByOn": "Created by {{name}} on {{date}}",
+    "createdOn": "Created on {{date}}",
+    "anyone": "someone",
+    "event_moved_em_andamento": "Moved to In progress by {{name}} on {{date}}",
+    "event_moved_concluido": "Moved to Done by {{name}} on {{date}}",
+    "event_validated": "Validated by {{name}} on {{date}}",
+    "attachmentsOf": "Attachments of {{title}}",
+    "editTitle": "Edit {{title}}",
+    "deleteTitle": "Delete {{title}}",
+    "tituloDoCard": "Card title",
+    "descricaoDoCard": "Card description",
+    "salvar": "Save",
+    "cancelar": "Cancel",
+    "moverParaAColunaAnterior": "Move to previous column",
+    "moverParaAProximaColuna": "Move to next column",
+    "validar": "Validate"
+  },
+  "taskCardAttachmentsSection": {
+    "deleteFile": "Delete {{name}}",
+    "anexos": "Attachments",
+    "carregandoAnexos": "Loading attachments...",
+    "anexarImagemOuArquivo": "Attach an image or file"
+  },
+  "taskBoardColumn": {
+    "adicionarCard": "+ Add card",
+    "tituloDoNovoCard": "New card title",
+    "adicionar": "Add"
+  },
+  "taskBoardModal": {
+    "quadroDeFuncionalidades": "Feature board"
+  }
+}

@@ -96,8 +96,13 @@ export function useUploadTaskCardAttachment(tenantId: string, userId: string) {
 export function useDeleteTaskCardAttachment(taskCardId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ attachmentId, filePath }: { attachmentId: string; filePath: string }) =>
-      deleteTaskCardAttachment(attachmentId, filePath),
+    mutationFn: ({
+      attachmentId,
+      filePath,
+    }: {
+      attachmentId: string
+      filePath: string
+    }) => deleteTaskCardAttachment(attachmentId, filePath),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: attachmentsKey(taskCardId) })
     },

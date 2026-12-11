@@ -76,14 +76,18 @@ describe('TaskCardItem', () => {
   it('chama onMove com a coluna anterior ao clicar em voltar', async () => {
     const onMove = vi.fn()
     renderCard({ onMove })
-    await userEvent.click(screen.getByRole('button', { name: 'Mover para a coluna anterior' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Mover para a coluna anterior' }),
+    )
     expect(onMove).toHaveBeenCalledWith('c1', 'a_fazer')
   })
 
   it('chama onMove com a próxima coluna ao clicar em avançar', async () => {
     const onMove = vi.fn()
     renderCard({ onMove })
-    await userEvent.click(screen.getByRole('button', { name: 'Mover para a próxima coluna' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Mover para a próxima coluna' }),
+    )
     expect(onMove).toHaveBeenCalledWith('c1', 'feito')
   })
 
@@ -93,14 +97,18 @@ describe('TaskCardItem', () => {
         <TaskCardItem {...baseProps()} card={{ ...card, status: 'a_fazer' }} />
       </QueryClientProvider>,
     )
-    expect(screen.getByRole('button', { name: 'Mover para a coluna anterior' })).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Mover para a coluna anterior' }),
+    ).toBeDisabled()
 
     rerender(
       <QueryClientProvider client={new QueryClient()}>
         <TaskCardItem {...baseProps()} card={{ ...card, status: 'feito' }} />
       </QueryClientProvider>,
     )
-    expect(screen.getByRole('button', { name: 'Mover para a próxima coluna' })).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Mover para a próxima coluna' }),
+    ).toBeDisabled()
   })
 
   it('entra em modo de edição e salva título e descrição novos', async () => {
@@ -144,11 +152,15 @@ describe('TaskCardItem', () => {
 
     expect(screen.queryByText('Anexos')).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Anexos de Configurar tema' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Anexos de Configurar tema' }),
+    )
     expect(screen.getByText('Anexos')).toBeInTheDocument()
     expect(screen.queryByLabelText('Título do card')).not.toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: 'Anexos de Configurar tema' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Anexos de Configurar tema' }),
+    )
     expect(screen.queryByText('Anexos')).not.toBeInTheDocument()
   })
 
@@ -199,7 +211,11 @@ describe('TaskCardItem', () => {
       },
     })
 
-    expect(screen.getByRole('button', { name: 'Mover para a coluna anterior' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Mover para a próxima coluna' })).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Mover para a coluna anterior' }),
+    ).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Mover para a próxima coluna' }),
+    ).toBeDisabled()
   })
 })

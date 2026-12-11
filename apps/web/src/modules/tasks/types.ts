@@ -25,4 +25,3 @@ export interface TaskCardAttachment {
   filePath: string
   url: string
 }
-
