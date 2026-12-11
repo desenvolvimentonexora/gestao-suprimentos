@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Modal } from '../../../components'
 import type { CertificateRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface CertificatesPopupProps {
   isOpen: boolean
@@ -20,13 +21,16 @@ export function CertificatesPopup({
   onDelete,
   isUploading,
 }: CertificatesPopupProps) {
+  const { t } = useTranslation('suppliers')
   const uploadInputId = useId()
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Certificados">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('certificatesPopup.certificados')}>
       <div className="flex flex-col gap-2">
         {certificates.length === 0 ? (
-          <p className="text-sm text-ink-muted">Nenhum certificado enviado ainda.</p>
+          <p className="text-sm text-ink-muted">
+            {t('certificatesPopup.nenhumCertificadoEnviadoAinda')}
+          </p>
         ) : (
           certificates.map((certificate) => (
             <div key={certificate.id} className="flex items-center justify-between">
@@ -40,7 +44,7 @@ export function CertificatesPopup({
               </a>
               <button
                 type="button"
-                aria-label={`Excluir ${certificate.fileName}`}
+                aria-label={t('certificatesPopup.delete', { name: certificate.fileName })}
                 onClick={() => onDelete(certificate.id)}
                 className="text-ink-muted hover:text-accent"
               >
@@ -53,7 +57,7 @@ export function CertificatesPopup({
 
       <div className="border-t border-line pt-3">
         <label htmlFor={uploadInputId} className="text-sm font-medium text-ink">
-          Enviar certificado (PDF)
+          {t('certificatesPopup.enviarCertificadoPdf')}
         </label>
         <input
           id={uploadInputId}

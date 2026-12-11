@@ -25,7 +25,14 @@ const allMaterials: MaterialRow[] = [
 ]
 
 const allMaterialVariants: MaterialVariantRow[] = [
-  { id: 'v1', materialId: 'm1', materialName: 'Cimento', code: null, description: null, unitOfMeasure: null },
+  {
+    id: 'v1',
+    materialId: 'm1',
+    materialName: 'Cimento',
+    code: null,
+    description: null,
+    unitOfMeasure: null,
+  },
   {
     id: 'v2',
     materialId: 'm2',
@@ -42,7 +49,14 @@ const allMaterialVariants: MaterialVariantRow[] = [
     description: 'Vergalhão 10mm',
     unitOfMeasure: 'un',
   },
-  { id: 'v4', materialId: 'm3', materialName: 'Aço', code: 'CA-60', description: null, unitOfMeasure: null },
+  {
+    id: 'v4',
+    materialId: 'm3',
+    materialName: 'Aço',
+    code: 'CA-60',
+    description: null,
+    unitOfMeasure: null,
+  },
 ]
 
 function baseProps() {
@@ -78,7 +92,10 @@ describe('MaterialsPopup', () => {
     const onAddLink = vi.fn()
     render(<MaterialsPopup {...baseProps()} onAddLink={onAddLink} />)
 
-    await userEvent.type(screen.getByPlaceholderText('Buscar por código ou descrição'), 'are-1')
+    await userEvent.type(
+      screen.getByPlaceholderText('Buscar por código ou descrição'),
+      'are-1',
+    )
     await userEvent.click(screen.getByRole('button', { name: /Adicionar Areia/ }))
 
     expect(onAddLink).toHaveBeenCalledWith('v2')
@@ -109,7 +126,10 @@ describe('MaterialsPopup', () => {
     const onAddLink = vi.fn()
     render(<MaterialsPopup {...baseProps()} onAddLink={onAddLink} />)
 
-    await userEvent.type(screen.getByPlaceholderText('Buscar por código ou descrição'), 'CA-')
+    await userEvent.type(
+      screen.getByPlaceholderText('Buscar por código ou descrição'),
+      'CA-',
+    )
 
     await userEvent.click(screen.getByRole('button', { name: /Adicionar Aço.*CA-60/ }))
     expect(onAddLink).toHaveBeenCalledWith('v4')
@@ -119,7 +139,10 @@ describe('MaterialsPopup', () => {
     const onAddLink = vi.fn()
     render(<MaterialsPopup {...baseProps()} onAddLink={onAddLink} />)
 
-    await userEvent.type(screen.getByPlaceholderText('Buscar por código ou descrição'), 'vergalhão')
+    await userEvent.type(
+      screen.getByPlaceholderText('Buscar por código ou descrição'),
+      'vergalhão',
+    )
     await userEvent.click(screen.getByRole('button', { name: /Adicionar Aço.*CA-50/ }))
     expect(onAddLink).toHaveBeenCalledWith('v3')
   })
@@ -146,7 +169,13 @@ describe('MaterialsPopup', () => {
       unitOfMeasure: 'un',
     })
     const onAddLink = vi.fn()
-    render(<MaterialsPopup {...baseProps()} onCreateVariant={onCreateVariant} onAddLink={onAddLink} />)
+    render(
+      <MaterialsPopup
+        {...baseProps()}
+        onCreateVariant={onCreateVariant}
+        onAddLink={onAddLink}
+      />,
+    )
 
     await userEvent.click(screen.getByRole('button', { name: '+ Nova variação' }))
     await userEvent.selectOptions(screen.getByLabelText('Material'), 'm3')
@@ -162,7 +191,10 @@ describe('MaterialsPopup', () => {
   it('pré-preenche o código no formulário com o que já foi digitado na busca', async () => {
     render(<MaterialsPopup {...baseProps()} />)
 
-    await userEvent.type(screen.getByPlaceholderText('Buscar por código ou descrição'), 'CA-25')
+    await userEvent.type(
+      screen.getByPlaceholderText('Buscar por código ou descrição'),
+      'CA-25',
+    )
     await userEvent.click(screen.getByRole('button', { name: '+ Nova variação' }))
 
     expect(screen.getByLabelText('Código')).toHaveValue('CA-25')
@@ -239,10 +271,16 @@ describe('MaterialsPopup', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
 
     await userEvent.click(toggle)
-    expect(screen.getByRole('button', { name: /Ver menos Aço — CA-50/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: /Ver menos Aço — CA-50/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
 
     await userEvent.click(screen.getByRole('button', { name: /Ver menos Aço — CA-50/ }))
-    expect(screen.getByRole('button', { name: /Ver mais Aço — CA-50/ })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: /Ver mais Aço — CA-50/ })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
   })
 
   it('chama onUpdateLeadTimes com os 3 valores ao editar um campo de prazo', async () => {

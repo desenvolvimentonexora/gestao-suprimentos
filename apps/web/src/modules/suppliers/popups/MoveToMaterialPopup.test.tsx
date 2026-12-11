@@ -11,11 +11,24 @@ const categories: CategoryRow[] = [
 
 const materials: MaterialRow[] = [
   { id: 'm1', name: 'Cabo CCI', categoryId: 'c2', supplierCount: 1, icon: 'cable' },
-  { id: 'm2', name: 'Abraçadeira Tipo U', categoryId: 'c1', supplierCount: 2, icon: 'wrench' },
+  {
+    id: 'm2',
+    name: 'Abraçadeira Tipo U',
+    categoryId: 'c1',
+    supplierCount: 2,
+    icon: 'wrench',
+  },
 ]
 
 const materialVariants: MaterialVariantRow[] = [
-  { id: 'v1', materialId: 'm1', materialName: 'Cabo CCI', code: '001', description: null, unitOfMeasure: null },
+  {
+    id: 'v1',
+    materialId: 'm1',
+    materialName: 'Cabo CCI',
+    code: '001',
+    description: null,
+    unitOfMeasure: null,
+  },
   {
     id: 'v2',
     materialId: 'm2',

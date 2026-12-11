@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import {
   createMaterial,
   createMaterialVariant,
@@ -72,7 +77,10 @@ export function useDeleteMaterialVariant() {
   })
 }
 
-export function useSuppliersByMaterial(materialId: string | null, filter: SupplierFilter) {
+export function useSuppliersByMaterial(
+  materialId: string | null,
+  filter: SupplierFilter,
+) {
   return useQuery({
     queryKey: ['suppliers-by-material', materialId, filter],
     queryFn: () => fetchSuppliersByMaterial(materialId!, filter),
@@ -123,8 +131,13 @@ export function useCreateSupplier(tenantId: string) {
 export function useUpdateSupplier(tenantId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ supplierId, values }: { supplierId: string; values: SupplierFormValues }) =>
-      updateSupplier(tenantId, supplierId, values),
+    mutationFn: ({
+      supplierId,
+      values,
+    }: {
+      supplierId: string
+      values: SupplierFormValues
+    }) => updateSupplier(tenantId, supplierId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers-by-material'] })
       queryClient.invalidateQueries({ queryKey: ['materials'] })
@@ -224,7 +237,8 @@ export function useResolveSupplierCnae() {
 
 export function useDiscoverSimilarSuppliers() {
   return useMutation({
-    mutationFn: ({ cnae, uf }: { cnae: string; uf: string }) => discoverSimilarSuppliers(cnae, uf),
+    mutationFn: ({ cnae, uf }: { cnae: string; uf: string }) =>
+      discoverSimilarSuppliers(cnae, uf),
   })
 }
 

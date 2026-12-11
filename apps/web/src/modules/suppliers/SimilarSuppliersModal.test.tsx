@@ -39,7 +39,14 @@ function baseProps() {
 
 describe('SimilarSuppliersModal', () => {
   it('mostra estado de carregamento dos CNPJs', () => {
-    render(<SimilarSuppliersModal {...baseProps()} isLoadingCnpjs cnpjs={[]} selectedCnpj={null} />)
+    render(
+      <SimilarSuppliersModal
+        {...baseProps()}
+        isLoadingCnpjs
+        cnpjs={[]}
+        selectedCnpj={null}
+      />,
+    )
     expect(screen.getByText(/carregando cnpjs/i)).toBeInTheDocument()
   })
 
@@ -51,7 +58,9 @@ describe('SimilarSuppliersModal', () => {
   it('não mostra o seletor de CNPJ quando só existe um', () => {
     render(<SimilarSuppliersModal {...baseProps()} />)
     expect(screen.queryByText(/mais de um cnpj/i)).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /buscar fornecedores semelhantes/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /buscar fornecedores semelhantes/i }),
+    ).toBeInTheDocument()
   })
 
   it('mostra o seletor de CNPJ quando há mais de um, e chama onSelectCnpj ao escolher', async () => {
@@ -72,14 +81,18 @@ describe('SimilarSuppliersModal', () => {
 
   it('desabilita o botão de busca até um CNPJ ser selecionado', () => {
     render(<SimilarSuppliersModal {...baseProps()} selectedCnpj={null} />)
-    expect(screen.getByRole('button', { name: /buscar fornecedores semelhantes/i })).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: /buscar fornecedores semelhantes/i }),
+    ).toBeDisabled()
   })
 
   it('chama onSearch ao clicar em buscar', async () => {
     const user = userEvent.setup()
     const onSearch = vi.fn()
     render(<SimilarSuppliersModal {...baseProps()} onSearch={onSearch} />)
-    await user.click(screen.getByRole('button', { name: /buscar fornecedores semelhantes/i }))
+    await user.click(
+      screen.getByRole('button', { name: /buscar fornecedores semelhantes/i }),
+    )
     expect(onSearch).toHaveBeenCalled()
   })
 
@@ -89,8 +102,15 @@ describe('SimilarSuppliersModal', () => {
   })
 
   it('mostra a mensagem de erro da busca', () => {
-    render(<SimilarSuppliersModal {...baseProps()} searchError="CNPJ não encontrado na Receita Federal." />)
-    expect(screen.getByText('CNPJ não encontrado na Receita Federal.')).toBeInTheDocument()
+    render(
+      <SimilarSuppliersModal
+        {...baseProps()}
+        searchError="CNPJ não encontrado na Receita Federal."
+      />,
+    )
+    expect(
+      screen.getByText('CNPJ não encontrado na Receita Federal.'),
+    ).toBeInTheDocument()
   })
 
   it('mostra mensagem de nenhum resultado', () => {
@@ -112,16 +132,29 @@ describe('SimilarSuppliersModal', () => {
     const user = userEvent.setup()
     const onLookupContact = vi.fn()
     const candidate = makeCandidate()
-    render(<SimilarSuppliersModal {...baseProps()} results={[candidate]} onLookupContact={onLookupContact} />)
+    render(
+      <SimilarSuppliersModal
+        {...baseProps()}
+        results={[candidate]}
+        onLookupContact={onLookupContact}
+      />,
+    )
     await user.click(screen.getByRole('button', { name: 'Cadastrar' }))
     expect(onLookupContact).toHaveBeenCalledWith(candidate)
   })
 
   it('mostra o botão de cadastrar em carregamento só pro item sendo verificado', () => {
     const candidateA = makeCandidate({ cnpj: '11222333000181' })
-    const candidateB = makeCandidate({ cnpj: '99888777000166', razaoSocial: 'Outra Empresa Ltda' })
+    const candidateB = makeCandidate({
+      cnpj: '99888777000166',
+      razaoSocial: 'Outra Empresa Ltda',
+    })
     render(
-      <SimilarSuppliersModal {...baseProps()} results={[candidateA, candidateB]} checkingCnpj="11222333000181" />,
+      <SimilarSuppliersModal
+        {...baseProps()}
+        results={[candidateA, candidateB]}
+        checkingCnpj="11222333000181"
+      />,
     )
     const buttons = screen.getAllByRole('button', { name: /cadastrar/i })
     expect(buttons[0]).toBeDisabled()

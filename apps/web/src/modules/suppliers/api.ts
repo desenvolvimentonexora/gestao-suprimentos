@@ -198,9 +198,12 @@ export async function fetchSuppliersByMaterial(
 
   let query = supabase
     .from('suppliers')
-    .select('id, name, city, type, status, created_by, supplier_contacts(name, phone, email)', {
-      count: 'exact',
-    })
+    .select(
+      'id, name, city, type, status, created_by, supplier_contacts(name, phone, email)',
+      {
+        count: 'exact',
+      },
+    )
     .in('id', supplierIds)
     .is('deleted_at', null)
     .order('name')
@@ -212,7 +215,9 @@ export async function fetchSuppliersByMaterial(
   const { data, error, count } = await query
   if (error) throw error
 
-  const createdByIds = [...new Set(data.map((row) => row.created_by).filter(Boolean))] as string[]
+  const createdByIds = [
+    ...new Set(data.map((row) => row.created_by).filter(Boolean)),
+  ] as string[]
   const namesByUserId = new Map<string, string>()
   if (createdByIds.length > 0) {
     const { data: users, error: usersError } = await supabase
@@ -242,7 +247,9 @@ export async function fetchSuppliersByMaterial(
   return { rows, total: count ?? 0 }
 }
 
-export async function fetchFavoriteSupplierIds(supplierIds: string[]): Promise<Set<string>> {
+export async function fetchFavoriteSupplierIds(
+  supplierIds: string[],
+): Promise<Set<string>> {
   if (supplierIds.length === 0) return new Set()
 
   const { data, error } = await supabase
@@ -344,11 +351,19 @@ export async function fetchSupplierEmailsByMaterial(
   if (error) throw error
 
   return data
-    .map((row) => ({ id: row.id, name: row.name, email: row.supplier_contacts[0]?.email ?? null }))
-    .filter((row): row is { id: string; name: string; email: string } => Boolean(row.email))
+    .map((row) => ({
+      id: row.id,
+      name: row.name,
+      email: row.supplier_contacts[0]?.email ?? null,
+    }))
+    .filter((row): row is { id: string; name: string; email: string } =>
+      Boolean(row.email),
+    )
 }
 
-export async function fetchSupplierDetail(supplierId: string): Promise<SupplierFormValues> {
+export async function fetchSupplierDetail(
+  supplierId: string,
+): Promise<SupplierFormValues> {
   const { data, error } = await supabase
     .from('suppliers')
     .select(
@@ -445,7 +460,11 @@ async function writeSupplierRelations(
   for (const materialVariantId of values.materialVariantIds) {
     const { error } = await supabase
       .from('supplier_materials')
-      .insert({ tenant_id: tenantId, supplier_id: supplierId, material_variant_id: materialVariantId })
+      .insert({
+        tenant_id: tenantId,
+        supplier_id: supplierId,
+        material_variant_id: materialVariantId,
+      })
     if (error) throw error
   }
 }
@@ -490,19 +509,28 @@ export async function fetchSupplierCnpjs(supplierId: string): Promise<string[]> 
 }
 
 export async function resolveSupplierCnae(cnpj: string): Promise<ResolvedCnae> {
-  const { data, error } = await supabase.functions.invoke('resolve-supplier-cnae', { body: { cnpj } })
+  const { data, error } = await supabase.functions.invoke('resolve-supplier-cnae', {
+    body: { cnpj },
+  })
   if (error) throw new Error(await edgeFunctionErrorMessage(error))
   return data
 }
 
-export async function discoverSimilarSuppliers(cnae: string, uf: string): Promise<CompanyCandidate[]> {
-  const { data, error } = await supabase.functions.invoke('discover-suppliers-by-cnae', { body: { cnae, uf } })
+export async function discoverSimilarSuppliers(
+  cnae: string,
+  uf: string,
+): Promise<CompanyCandidate[]> {
+  const { data, error } = await supabase.functions.invoke('discover-suppliers-by-cnae', {
+    body: { cnae, uf },
+  })
   if (error) throw new Error(await edgeFunctionErrorMessage(error))
   return data
 }
 
 export async function lookupSupplierContact(cnpj: string): Promise<ContactInfo | null> {
-  const { data, error } = await supabase.functions.invoke('lookup-supplier-contact', { body: { cnpj } })
+  const { data, error } = await supabase.functions.invoke('lookup-supplier-contact', {
+    body: { cnpj },
+  })
   if (error) throw new Error(await edgeFunctionErrorMessage(error))
   return data
 }

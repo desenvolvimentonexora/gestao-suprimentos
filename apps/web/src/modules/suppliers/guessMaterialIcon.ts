@@ -16,10 +16,7 @@ const RULES: { keywords: string[]; icon: string }[] = [
 const DEFAULT_ICON = 'package'
 
 function normalize(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
+  return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
 export function guessMaterialIcon(name: string): string {

@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import { useState } from 'react'
 import { SimilarSuppliersModal } from './SimilarSuppliersModal'
 import type { SupplierFormValues } from './SupplierFormModal'
@@ -32,7 +33,9 @@ export function SimilarSuppliersContainer({
 
   const [selectedCnpj, setSelectedCnpj] = useState<string | null>(null)
   const [checkingCnpj, setCheckingCnpj] = useState<string | null>(null)
-  const [contactByCnpj, setContactByCnpj] = useState<Record<string, ContactInfo | null>>({})
+  const [contactByCnpj, setContactByCnpj] = useState<Record<string, ContactInfo | null>>(
+    {},
+  )
 
   const cnpjs = manualCnpj ? [manualCnpj] : (cnpjsQuery.data ?? [])
   // Só existe um CNPJ pra escolher (ou porque foi digitado à mão, ou porque o
@@ -84,7 +87,7 @@ export function SimilarSuppliersContainer({
   const searchError = searchErrorSource
     ? searchErrorSource instanceof Error
       ? searchErrorSource.message
-      : 'Não foi possível concluir a busca.'
+      : i18n.t('similarSuppliers.searchFailed', { ns: 'suppliers' })
     : null
 
   return (

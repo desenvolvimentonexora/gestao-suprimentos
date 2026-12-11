@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import { useEffect, useState } from 'react'
 import { Button, Toast, type ToastVariant } from '../../components'
 import { useSettings } from '../../core/config'
@@ -30,12 +31,15 @@ import {
   useUnits,
   useUpdateMaterial,
 } from './queries'
+import { useTranslation } from 'react-i18next'
 
 const PAGE_SIZE = 20
 
 function errorMessage(error: unknown): string | null {
   if (!error) return null
-  return error instanceof Error ? error.message : 'Não foi possível concluir a ação. Tente novamente.'
+  return error instanceof Error
+    ? error.message
+    : i18n.t('shared.genericActionError', { ns: 'suppliers' })
 }
 
 export interface AgendaFornecedoresPageProps {
@@ -43,7 +47,11 @@ export interface AgendaFornecedoresPageProps {
   userId: string
 }
 
-export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresPageProps) {
+export function AgendaFornecedoresPage({
+  tenantId,
+  userId,
+}: AgendaFornecedoresPageProps) {
+  const { t } = useTranslation('suppliers')
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null)
   const [selectedMaterialId, setSelectedMaterialId] = useState<string | null>(null)
   const [materialSearch, setMaterialSearch] = useState('')
@@ -59,7 +67,9 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
   const [manualCnpjSearch, setManualCnpjSearch] = useState<string | null>(null)
   const [movingSupplierId, setMovingSupplierId] = useState<string | null>(null)
   const [insumosOpen, setInsumosOpen] = useState(false)
-  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(null)
+  const [toast, setToast] = useState<{ variant: ToastVariant; message: string } | null>(
+    null,
+  )
 
   useEffect(() => {
     if (!toast) return
@@ -82,7 +92,8 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
   const deleteSupplier = useDeleteSupplier()
   const toggleFavorite = useToggleFavoriteSupplier(tenantId, userId)
 
-  const selectedMaterial = materialsQuery.data?.find((m) => m.id === selectedMaterialId) ?? null
+  const selectedMaterial =
+    materialsQuery.data?.find((m) => m.id === selectedMaterialId) ?? null
 
   const suppliersQuery = useSuppliersByMaterial(selectedMaterialId, {
     search: supplierSearch,
@@ -96,7 +107,10 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
 
   const reportQuery = useSupplierReport(reportOpen)
   const unitsQuery = useUnits()
-  const supplierEmailsQuery = useSupplierEmailsByMaterial(selectedMaterialId, quoteRequestOpen)
+  const supplierEmailsQuery = useSupplierEmailsByMaterial(
+    selectedMaterialId,
+    quoteRequestOpen,
+  )
 
   function selectMaterial(materialId: string) {
     setSelectedMaterialId(materialId)
@@ -107,109 +121,122 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
     <div className="min-h-screen bg-bg">
       {toast && (
         <div className="fixed right-4 top-4 z-[60] w-full max-w-sm">
-          <Toast variant={toast.variant} message={toast.message} onDismiss={() => setToast(null)} />
+          <Toast
+            variant={toast.variant}
+            message={toast.message}
+            onDismiss={() => setToast(null)}
+          />
         </div>
       )}
 
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-7xl">
-          <h1 className="text-2xl font-semibold text-on-primary">Agenda de Fornecedores</h1>
+          <h1 className="text-2xl font-semibold text-on-primary">
+            {t('agendaFornecedoresPage.agendaDeFornecedores')}
+          </h1>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl pl-4 pr-6 py-8">
-      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-4">
-        <Button onClick={() => setShowNewMaterialForm(true)}>+ Novo</Button>
-        <input
-          type="search"
-          placeholder={`Buscar ${materialLabel ?? 'material'}`}
-          value={materialSearch}
-          onChange={(e) => setMaterialSearch(e.target.value)}
-          className="min-w-[140px] flex-1 rounded border border-line bg-bg px-3 py-2 text-sm text-ink"
-        />
-        <input
-          type="search"
-          placeholder="Buscar fornecedor"
-          value={supplierSearch}
-          onChange={(e) => {
-            setSupplierSearch(e.target.value)
-            setPage(0)
-          }}
-          className="min-w-[140px] flex-1 rounded border border-line bg-bg px-3 py-2 text-sm text-ink"
-        />
-        <Button variant="secondary" onClick={() => setInsumosOpen(true)}>
-          Insumos
-        </Button>
-      </div>
-      <div className="grid grid-cols-1 items-start gap-6 lg:h-[calc(100vh-14rem)] lg:grid-cols-[200px_320px_1fr]">
-        <div className="flex flex-col lg:h-full">
-          <div className="lg:flex-1 lg:overflow-y-auto">
-            <CategoryColumn
+        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface p-4">
+          <Button onClick={() => setShowNewMaterialForm(true)}>
+            {t('agendaFornecedoresPage.novo')}
+          </Button>
+          <input
+            type="search"
+            placeholder={t('agendaPage.searchMaterial', {
+              label: materialLabel ?? t('agendaPage.materialFallback'),
+            })}
+            value={materialSearch}
+            onChange={(e) => setMaterialSearch(e.target.value)}
+            className="min-w-[140px] flex-1 rounded border border-line bg-bg px-3 py-2 text-sm text-ink"
+          />
+          <input
+            type="search"
+            placeholder={t('agendaFornecedoresPage.buscarFornecedor')}
+            value={supplierSearch}
+            onChange={(e) => {
+              setSupplierSearch(e.target.value)
+              setPage(0)
+            }}
+            className="min-w-[140px] flex-1 rounded border border-line bg-bg px-3 py-2 text-sm text-ink"
+          />
+          <Button variant="secondary" onClick={() => setInsumosOpen(true)}>
+            {t('agendaFornecedoresPage.insumos')}
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 items-start gap-6 lg:h-[calc(100vh-14rem)] lg:grid-cols-[200px_320px_1fr]">
+          <div className="flex flex-col lg:h-full">
+            <div className="lg:flex-1 lg:overflow-y-auto">
+              <CategoryColumn
+                categories={categoriesQuery.data ?? []}
+                selectedCategoryId={selectedCategoryId}
+                onSelect={setSelectedCategoryId}
+              />
+            </div>
+            <CnpjLookupBlock onSearch={(cnpj) => setManualCnpjSearch(cnpj)} />
+          </div>
+
+          <div className="lg:h-full lg:overflow-y-auto">
+            <MaterialColumn
+              materials={materialsQuery.data ?? []}
               categories={categoriesQuery.data ?? []}
               selectedCategoryId={selectedCategoryId}
-              onSelect={setSelectedCategoryId}
+              selectedMaterialId={selectedMaterialId}
+              onSelectMaterial={selectMaterial}
+              onCreateMaterial={(name, categoryId, icon) =>
+                createMaterial.mutate({ name, categoryId, icon })
+              }
+              onUpdateMaterial={(materialId, name, categoryId, icon) =>
+                updateMaterial.mutate({ materialId, values: { name, categoryId, icon } })
+              }
+              onDeleteMaterial={(materialId) => deleteMaterial.mutate(materialId)}
+              materialSearch={materialSearch}
+              showNewForm={showNewMaterialForm}
+              onCloseNewForm={() => setShowNewMaterialForm(false)}
+              onOpenReport={() => setReportOpen(true)}
             />
           </div>
-          <CnpjLookupBlock onSearch={(cnpj) => setManualCnpjSearch(cnpj)} />
-        </div>
 
-        <div className="lg:h-full lg:overflow-y-auto">
-          <MaterialColumn
-            materials={materialsQuery.data ?? []}
-            categories={categoriesQuery.data ?? []}
-            selectedCategoryId={selectedCategoryId}
-            selectedMaterialId={selectedMaterialId}
-            onSelectMaterial={selectMaterial}
-            onCreateMaterial={(name, categoryId, icon) =>
-              createMaterial.mutate({ name, categoryId, icon })
-            }
-            onUpdateMaterial={(materialId, name, categoryId, icon) =>
-              updateMaterial.mutate({ materialId, values: { name, categoryId, icon } })
-            }
-            onDeleteMaterial={(materialId) => deleteMaterial.mutate(materialId)}
-            materialSearch={materialSearch}
-            showNewForm={showNewMaterialForm}
-            onCloseNewForm={() => setShowNewMaterialForm(false)}
-            onOpenReport={() => setReportOpen(true)}
-          />
+          <div className="lg:h-full lg:overflow-y-auto">
+            <SupplierColumn
+              materialName={selectedMaterial?.name ?? null}
+              supplierLabel={supplierLabel}
+              suppliers={supplierRows}
+              totalCount={suppliersQuery.data?.total ?? 0}
+              page={page}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+              search={supplierSearch}
+              onSearchChange={(value) => {
+                setSupplierSearch(value)
+                setPage(0)
+              }}
+              typeFilter={typeFilter}
+              onTypeFilterChange={(value) => {
+                setTypeFilter(value)
+                setPage(0)
+              }}
+              availableTypes={[]}
+              onRequestQuote={() => setQuoteRequestOpen(true)}
+              onAddSupplier={() => setFormState({ mode: 'create' })}
+              favoriteIds={favoriteIds.data ?? new Set()}
+              onToggleFavorite={(supplierId) =>
+                toggleFavorite.mutate({
+                  supplierId,
+                  favorite: !favoriteIds.data?.has(supplierId),
+                })
+              }
+              onOpenPopup={(kind: SupplierPopupKind, supplierId) =>
+                setActivePopup({ kind, supplierId })
+              }
+              onEditSupplier={(supplierId) => setFormState({ mode: 'edit', supplierId })}
+              onDeleteSupplier={(supplierId) => deleteSupplier.mutate(supplierId)}
+              onFindSimilarSuppliers={(supplierId) => setSimilarSuppliersFor(supplierId)}
+              onMoveToOtherMaterial={(supplierId) => setMovingSupplierId(supplierId)}
+            />
+          </div>
         </div>
-
-        <div className="lg:h-full lg:overflow-y-auto">
-          <SupplierColumn
-            materialName={selectedMaterial?.name ?? null}
-            supplierLabel={supplierLabel}
-            suppliers={supplierRows}
-            totalCount={suppliersQuery.data?.total ?? 0}
-            page={page}
-            pageSize={PAGE_SIZE}
-            onPageChange={setPage}
-            search={supplierSearch}
-            onSearchChange={(value) => {
-              setSupplierSearch(value)
-              setPage(0)
-            }}
-            typeFilter={typeFilter}
-            onTypeFilterChange={(value) => {
-              setTypeFilter(value)
-              setPage(0)
-            }}
-            availableTypes={[]}
-            onRequestQuote={() => setQuoteRequestOpen(true)}
-            onAddSupplier={() => setFormState({ mode: 'create' })}
-            favoriteIds={favoriteIds.data ?? new Set()}
-            onToggleFavorite={(supplierId) =>
-              toggleFavorite.mutate({ supplierId, favorite: !favoriteIds.data?.has(supplierId) })
-            }
-            onOpenPopup={(kind: SupplierPopupKind, supplierId) =>
-              setActivePopup({ kind, supplierId })
-            }
-            onEditSupplier={(supplierId) => setFormState({ mode: 'edit', supplierId })}
-            onDeleteSupplier={(supplierId) => deleteSupplier.mutate(supplierId)}
-            onFindSimilarSuppliers={(supplierId) => setSimilarSuppliersFor(supplierId)}
-            onMoveToOtherMaterial={(supplierId) => setMovingSupplierId(supplierId)}
-          />
-        </div>
-      </div>
       </div>
 
       <SupplierPopups
@@ -219,7 +246,12 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
         allMaterials={materialsQuery.data ?? []}
         allMaterialVariants={materialVariantsQuery.data ?? []}
         onCreateMaterialVariant={(materialId, code, description, unitOfMeasure) =>
-          createMaterialVariant.mutateAsync({ materialId, code, description, unitOfMeasure })
+          createMaterialVariant.mutateAsync({
+            materialId,
+            code,
+            description,
+            unitOfMeasure,
+          })
         }
       />
 
@@ -270,7 +302,8 @@ export function AgendaFornecedoresPage({ tenantId, userId }: AgendaFornecedoresP
         isCreating={createMaterialVariant.isPending}
         onDeleteVariant={(variantId) =>
           deleteMaterialVariant.mutate(variantId, {
-            onError: (error) => setToast({ variant: 'error', message: errorMessage(error) ?? '' }),
+            onError: (error) =>
+              setToast({ variant: 'error', message: errorMessage(error) ?? '' }),
           })
         }
         isDeleting={deleteMaterialVariant.isPending}

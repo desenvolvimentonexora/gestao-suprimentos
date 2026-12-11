@@ -1,23 +1,26 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import type { TFunction } from 'i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import { Trash2 } from 'lucide-react'
 import { z } from 'zod'
 import { Button, Input, Modal } from '../../components'
 import type { MaterialVariantRow } from './types'
+import { useTranslation } from 'react-i18next'
 
-const supplierFormSchema = z.object({
-  name: z.string().min(1, 'Informe o nome.'),
-  type: z.string(),
-  city: z.string(),
-  status: z.enum(['active', 'inactive']),
-  notes: z.string(),
-  cnpjs: z.array(z.object({ value: z.string() })),
-  contactName: z.string(),
-  contactPhone: z.string(),
-  contactEmail: z.string(),
-  materialVariantIds: z.array(z.string()),
-})
+const makeSupplierFormSchema = (t: TFunction<'suppliers'>) =>
+  z.object({
+    name: z.string().min(1, t('supplierFormModal.nameRequired')),
+    type: z.string(),
+    city: z.string(),
+    status: z.enum(['active', 'inactive']),
+    notes: z.string(),
+    cnpjs: z.array(z.object({ value: z.string() })),
+    contactName: z.string(),
+    contactPhone: z.string(),
+    contactEmail: z.string(),
+    materialVariantIds: z.array(z.string()),
+  })
 
 export interface SupplierFormValues {
   name: string
@@ -32,7 +35,7 @@ export interface SupplierFormValues {
   materialVariantIds: string[]
 }
 
-type FormShape = z.infer<typeof supplierFormSchema>
+type FormShape = z.infer<ReturnType<typeof makeSupplierFormSchema>>
 
 export interface SupplierFormModalProps {
   isOpen: boolean
@@ -60,7 +63,9 @@ function toFormShape(values?: SupplierFormValues): FormShape {
 }
 
 function variantLabel(variant: MaterialVariantRow) {
-  return [variant.materialName, variant.code, variant.description].filter(Boolean).join(' — ')
+  return [variant.materialName, variant.code, variant.description]
+    .filter(Boolean)
+    .join(' — ')
 }
 
 export function SupplierFormModal({
@@ -72,6 +77,8 @@ export function SupplierFormModal({
   onSubmit,
   isSubmitting,
 }: SupplierFormModalProps) {
+  const { t } = useTranslation('suppliers')
+  const supplierFormSchema = useMemo(() => makeSupplierFormSchema(t), [t])
   const [materialSearch, setMaterialSearch] = useState('')
 
   const {
@@ -104,29 +111,39 @@ export function SupplierFormModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={mode === 'create' ? 'Novo fornecedor' : 'Editar fornecedor'}
+      title={
+        mode === 'create'
+          ? t('supplierFormModal.newSupplier')
+          : t('supplierFormModal.editSupplier')
+      }
     >
       <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-3">
-        <Input label="Nome" error={errors.name?.message} {...register('name')} />
-        <Input label="Tipo" {...register('type')} />
-        <Input label="Cidade" {...register('city')} />
+        <Input
+          label={t('supplierFormModal.nome')}
+          error={errors.name?.message}
+          {...register('name')}
+        />
+        <Input label={t('supplierFormModal.tipo')} {...register('type')} />
+        <Input label={t('supplierFormModal.cidade')} {...register('city')} />
 
         <div className="flex flex-col gap-1">
           <label htmlFor="supplier-status" className="text-sm font-medium text-ink">
-            Status
+            {t('supplierFormModal.status')}
           </label>
           <select
             id="supplier-status"
             {...register('status')}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="active">Ativo</option>
-            <option value="inactive">Inativo</option>
+            <option value="active">{t('supplierFormModal.ativo')}</option>
+            <option value="inactive">{t('supplierFormModal.inativo')}</option>
           </select>
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-ink">CNPJ</span>
+          <span className="text-sm font-medium text-ink">
+            {t('supplierFormModal.cnpj')}
+          </span>
           {fields.map((field, index) => (
             <div key={field.id} className="flex items-center gap-2">
               <input
@@ -137,7 +154,7 @@ export function SupplierFormModal({
               {fields.length > 1 && (
                 <button
                   type="button"
-                  aria-label={`Remover CNPJ ${index + 1}`}
+                  aria-label={t('supplierFormModal.removeCnpj', { n: index + 1 })}
                   onClick={() => remove(index)}
                   className="text-ink-muted hover:text-accent"
                 >
@@ -147,12 +164,12 @@ export function SupplierFormModal({
             </div>
           ))}
           <Button type="button" variant="secondary" onClick={() => append({ value: '' })}>
-            + Adicionar CNPJ
+            {t('supplierFormModal.adicionarCnpj')}
           </Button>
         </div>
 
         <label htmlFor="supplier-notes" className="text-sm font-medium text-ink">
-          Observações internas
+          {t('supplierFormModal.observacoesInternas')}
         </label>
         <textarea
           id="supplier-notes"
@@ -161,17 +178,28 @@ export function SupplierFormModal({
         />
 
         <div className="border-t border-line pt-3">
-          <p className="text-sm font-medium text-ink">Contato principal</p>
-          <Input label="Nome do contato" {...register('contactName')} />
-          <Input label="Telefone" {...register('contactPhone')} />
-          <Input label="E-mail" type="email" {...register('contactEmail')} />
+          <p className="text-sm font-medium text-ink">
+            {t('supplierFormModal.contatoPrincipal')}
+          </p>
+          <Input
+            label={t('supplierFormModal.nomeDoContato')}
+            {...register('contactName')}
+          />
+          <Input label={t('supplierFormModal.telefone')} {...register('contactPhone')} />
+          <Input
+            label={t('supplierFormModal.eMail')}
+            type="email"
+            {...register('contactEmail')}
+          />
         </div>
 
         <div className="border-t border-line pt-3">
-          <p className="text-sm font-medium text-ink">Materiais fornecidos</p>
+          <p className="text-sm font-medium text-ink">
+            {t('supplierFormModal.materiaisFornecidos')}
+          </p>
           <input
             type="search"
-            placeholder="Buscar por código ou descrição"
+            placeholder={t('supplierFormModal.buscarPorCodigoOuDescricao')}
             value={materialSearch}
             onChange={(e) => setMaterialSearch(e.target.value)}
             className="mt-1 w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
@@ -182,7 +210,10 @@ export function SupplierFormModal({
             render={({ field }) => (
               <div className="mt-2 flex max-h-40 flex-col gap-1 overflow-y-auto">
                 {visibleVariants.map((variant) => (
-                  <label key={variant.id} className="flex items-center gap-2 text-sm text-ink">
+                  <label
+                    key={variant.id}
+                    className="flex items-center gap-2 text-sm text-ink"
+                  >
                     <input
                       type="checkbox"
                       checked={field.value.includes(variant.id)}
@@ -203,7 +234,9 @@ export function SupplierFormModal({
         </div>
 
         <Button type="submit" disabled={isSubmitting}>
-          {mode === 'create' ? 'Cadastrar fornecedor' : 'Salvar alterações'}
+          {mode === 'create'
+            ? t('supplierFormModal.createSupplier')
+            : t('supplierFormModal.saveChanges')}
         </Button>
       </form>
     </Modal>

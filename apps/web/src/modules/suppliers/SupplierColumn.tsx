@@ -1,6 +1,7 @@
 import { Button } from '../../components'
 import { SupplierCard, type SupplierPopupKind } from './SupplierCard'
 import type { SupplierRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface SupplierColumnProps {
   materialName: string | null
@@ -48,12 +49,13 @@ export function SupplierColumn({
   onDeleteSupplier,
   onFindSimilarSuppliers,
   onMoveToOtherMaterial,
-  supplierLabel = 'Fornecedor',
+  supplierLabel,
 }: SupplierColumnProps) {
+  const { t } = useTranslation('suppliers')
   if (!materialName) {
     return (
       <div className="flex h-full items-center justify-center text-sm text-ink-muted">
-        Selecione um material para ver os fornecedores.
+        {t('supplierColumn.selecioneUmMaterialParaVer')}
       </div>
     )
   }
@@ -71,27 +73,31 @@ export function SupplierColumn({
         </div>
         <div className="flex gap-2">
           <Button variant="accent" onClick={onRequestQuote}>
-            📋 Pedir Orçamento
+            {t('supplierColumn.pedirOrcamento')}
           </Button>
-          <Button onClick={onAddSupplier}>+ Adicionar {supplierLabel}</Button>
+          <Button onClick={onAddSupplier}>
+            {t('supplierColumn.add', {
+              label: supplierLabel ?? t('supplierColumn.supplierFallback'),
+            })}
+          </Button>
         </div>
       </div>
 
       <div className="flex gap-2">
         <input
           type="search"
-          placeholder="Buscar fornecedor"
+          placeholder={t('supplierColumn.buscarFornecedor')}
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
         />
         <select
-          aria-label="Filtrar por tipo"
+          aria-label={t('supplierColumn.filtrarPorTipo')}
           value={typeFilter ?? ''}
           onChange={(e) => onTypeFilterChange(e.target.value || null)}
           className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
         >
-          <option value="">Todos os tipos</option>
+          <option value="">{t('supplierColumn.todosOsTipos')}</option>
           {availableTypes.map((type) => (
             <option key={type} value={type}>
               {type}
@@ -102,7 +108,7 @@ export function SupplierColumn({
 
       {suppliers.length === 0 ? (
         <p className="text-sm text-ink-muted">
-          Nenhum fornecedor cadastrado para este material ainda. Adicione o primeiro.
+          {t('supplierColumn.nenhumFornecedorCadastradoParaEste')}
         </p>
       ) : (
         <>
@@ -128,17 +134,17 @@ export function SupplierColumn({
               disabled={page === 0}
               onClick={() => onPageChange(page - 1)}
             >
-              Anterior
+              {t('supplierColumn.anterior')}
             </Button>
             <span className="text-sm text-ink-muted">
-              Página {page + 1} de {totalPages}
+              {t('supplierColumn.pageOf', { page: page + 1, total: totalPages })}
             </span>
             <Button
               variant="secondary"
               disabled={page + 1 >= totalPages}
               onClick={() => onPageChange(page + 1)}
             >
-              Próxima
+              {t('supplierColumn.proxima')}
             </Button>
           </div>
         </>

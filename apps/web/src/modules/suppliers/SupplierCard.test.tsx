@@ -106,7 +106,9 @@ describe('SupplierCard', () => {
   })
 
   it('mostra um indicador de status com bolinha cinza quando inativo', () => {
-    render(<SupplierCard {...baseProps()} supplier={{ ...supplier, status: 'inactive' }} />)
+    render(
+      <SupplierCard {...baseProps()} supplier={{ ...supplier, status: 'inactive' }} />,
+    )
     expect(screen.getByText('Inativo')).toBeInTheDocument()
     expect(screen.getByTestId('status-dot').className).not.toContain('bg-emerald')
   })
@@ -141,6 +143,8 @@ describe('SupplierCard', () => {
   it('mostra a seção de contatos da empresa com estado vazio', () => {
     render(<SupplierCard {...baseProps()} />)
     expect(screen.getByText('Contatos da empresa')).toBeInTheDocument()
-    expect(screen.getByText('Nenhum contato extra. Clique em + Adicionar.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Nenhum contato extra. Clique em + Adicionar.'),
+    ).toBeInTheDocument()
   })
 })

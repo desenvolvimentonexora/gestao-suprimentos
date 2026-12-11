@@ -1,5 +1,9 @@
 import { MoveToMaterialPopup } from './popups/MoveToMaterialPopup'
-import { useAddSupplierMaterialLink, useRemoveSupplierMaterialLink, useSupplierMaterialLinks } from './popups/queries'
+import {
+  useAddSupplierMaterialLink,
+  useRemoveSupplierMaterialLink,
+  useSupplierMaterialLinks,
+} from './popups/queries'
 import type { CategoryRow, MaterialRow, MaterialVariantRow } from './types'
 
 export interface MoveSupplierMaterialContainerProps {
@@ -29,7 +33,9 @@ export function MoveSupplierMaterialContainer({
   const removeLink = useRemoveSupplierMaterialLink()
 
   const currentMaterialVariantIds = new Set(
-    materialVariants.filter((variant) => variant.materialId === currentMaterialId).map((variant) => variant.id),
+    materialVariants
+      .filter((variant) => variant.materialId === currentMaterialId)
+      .map((variant) => variant.id),
   )
   // O fornecedor pode estar ligado a mais de uma variante do material atual
   // (ex.: duas variações de Abraçadeira) — todas saem quando ele é movido.

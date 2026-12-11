@@ -43,7 +43,14 @@ function baseProps() {
 
 describe('SupplierColumn', () => {
   it('convida a selecionar um material quando nenhum está selecionado', () => {
-    render(<SupplierColumn {...baseProps()} materialName={null} suppliers={[]} totalCount={0} />)
+    render(
+      <SupplierColumn
+        {...baseProps()}
+        materialName={null}
+        suppliers={[]}
+        totalCount={0}
+      />,
+    )
     expect(screen.getByText(/selecione um material/i)).toBeInTheDocument()
   })
 
@@ -56,7 +63,9 @@ describe('SupplierColumn', () => {
   it('mostra o estado vazio quando o material não tem fornecedores', () => {
     render(<SupplierColumn {...baseProps()} suppliers={[]} totalCount={0} />)
     expect(
-      screen.getByText('Nenhum fornecedor cadastrado para este material ainda. Adicione o primeiro.'),
+      screen.getByText(
+        'Nenhum fornecedor cadastrado para este material ainda. Adicione o primeiro.',
+      ),
     ).toBeInTheDocument()
   })
 
@@ -87,8 +96,12 @@ describe('SupplierColumn', () => {
 
   it('usa uma cor de destaque em Pedir Orçamento e a cor da marca em Adicionar Fornecedor', () => {
     render(<SupplierColumn {...baseProps()} />)
-    expect(screen.getByRole('button', { name: /Pedir Orçamento/ }).className).toContain('bg-accent')
-    expect(screen.getByRole('button', { name: /Adicionar Fornecedor/ }).className).toContain('bg-primary')
+    expect(screen.getByRole('button', { name: /Pedir Orçamento/ }).className).toContain(
+      'bg-accent',
+    )
+    expect(
+      screen.getByRole('button', { name: /Adicionar Fornecedor/ }).className,
+    ).toContain('bg-primary')
   })
 
   it('usa o rótulo de vocabulário do cliente para fornecedor, quando informado', () => {

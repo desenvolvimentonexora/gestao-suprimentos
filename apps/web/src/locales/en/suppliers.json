@@ -1,1 +1,197 @@
-{}
+{
+  "shared": {
+    "genericActionError": "Could not complete the action. Please try again.",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "agendaPage": {
+    "searchMaterial": "Search {{label}}",
+    "materialFallback": "material"
+  },
+  "supplierCard": {
+    "certificates": "Certificates",
+    "materials": "Materials",
+    "evaluations": "Ratings",
+    "removeFavorite": "Remove from favorites",
+    "markFavorite": "Mark as favorite",
+    "createdBy": "Registered by {{name}}",
+    "contatosDaEmpresa": "Company contacts",
+    "adicionar": "+ Add",
+    "nenhumContatoExtraCliqueEm": "No extra contacts. Click + Add.",
+    "editar": "Edit",
+    "avaliar": "Rate",
+    "semelhantes": "Similar",
+    "copiar": "Copy",
+    "mover": "Move",
+    "excluir": "Delete"
+  },
+  "supplierColumn": {
+    "add": "+ Add {{label}}",
+    "supplierFallback": "Supplier",
+    "pageOf": "Page {{page}} of {{total}}",
+    "selecioneUmMaterialParaVer": "Select a material to see its suppliers.",
+    "pedirOrcamento": "📋 Request quote",
+    "buscarFornecedor": "Search supplier",
+    "filtrarPorTipo": "Filter by type",
+    "todosOsTipos": "All types",
+    "nenhumFornecedorCadastradoParaEste": "No supplier registered for this material yet. Add the first one.",
+    "anterior": "Previous",
+    "proxima": "Next"
+  },
+  "materialsPopup": {
+    "seeLess": "See less",
+    "seeMore": "See more",
+    "seeLessInline": "see less",
+    "seeMoreInline": "see more",
+    "toggleLabel": "{{action}} {{label}}",
+    "purchase": "Purchase {{name}}",
+    "picking": "Picking {{name}}",
+    "delivery": "Delivery {{name}}",
+    "remove": "Remove {{name}}",
+    "add": "Add {{name}}",
+    "materiais": "Materials",
+    "codigo": "Code",
+    "descricao": "Description",
+    "unidade": "Unit",
+    "compra": "Purchase",
+    "entrega": "Delivery",
+    "total": "Total",
+    "buscarPorCodigoOuDescricao": "Search by code or description",
+    "novaVariacao": "+ New variant",
+    "link": "Link",
+    "cadastrarNovaVariacao": "Register a new variant:",
+    "material": "Material",
+    "adicionarVariante": "+ Add variant",
+    "cancelar": "Cancel"
+  },
+  "insumosModal": {
+    "deleteItem": "Delete {{name}}",
+    "insumos": "Supplies",
+    "buscarPorMaterialCodigoOu": "Search by material, code or description",
+    "novoInsumo": "+ New supply",
+    "material": "Material",
+    "codigo": "Code",
+    "descricao": "Description",
+    "unidade": "Unit",
+    "adicionarInsumo": "Add supply",
+    "cancelar": "Cancel",
+    "nenhumInsumoEncontrado": "No supplies found."
+  },
+  "materialColumn": {
+    "edit": "Edit {{name}}",
+    "delete": "Delete {{name}}",
+    "nomeDoMaterial": "Material name",
+    "categoria": "Category",
+    "cancelar": "Cancel",
+    "criarMaterial": "Create material",
+    "relatorioDeFornecedores": "📋 Supplier report",
+    "salvar": "Save"
+  },
+  "certificatesPopup": {
+    "delete": "Delete {{name}}",
+    "certificados": "Certificates",
+    "nenhumCertificadoEnviadoAinda": "No certificate uploaded yet.",
+    "enviarCertificadoPdf": "Upload certificate (PDF)"
+  },
+  "quoteRequest": {
+    "subject": "Quote request — {{material}}",
+    "bodyUnit": "Site: {{unit}}",
+    "bodyMaterial": "Material: {{material}}",
+    "bodySol": "SOL no.: {{sol}}"
+  },
+  "report": {
+    "sheet": "Suppliers",
+    "name": "Name",
+    "materials": "Materials",
+    "city": "City",
+    "contact": "Contact"
+  },
+  "similarSuppliers": {
+    "searchFailed": "Could not complete the search.",
+    "search": "Search similar suppliers",
+    "phoneFound": "Phone found: {{phone}}",
+    "noPhone": "No public phone found — you can fill it in manually in the registration.",
+    "register": "Register"
+  },
+  "supplierFormModal": {
+    "nameRequired": "Enter the name.",
+    "newSupplier": "New supplier",
+    "editSupplier": "Edit supplier",
+    "removeCnpj": "Remove tax ID {{n}}",
+    "createSupplier": "Register supplier",
+    "saveChanges": "Save changes",
+    "nome": "Name",
+    "tipo": "Type",
+    "cidade": "City",
+    "status": "Status",
+    "ativo": "Active",
+    "inativo": "Inactive",
+    "cnpj": "CNPJ (tax ID)",
+    "adicionarCnpj": "+ Add CNPJ",
+    "observacoesInternas": "Internal notes",
+    "contatoPrincipal": "Main contact",
+    "nomeDoContato": "Contact name",
+    "telefone": "Phone",
+    "eMail": "Email",
+    "materiaisFornecidos": "Materials supplied",
+    "buscarPorCodigoOuDescricao": "Search by code or description"
+  },
+  "agendaFornecedoresPage": {
+    "agendaDeFornecedores": "Supplier Directory",
+    "novo": "+ New",
+    "buscarFornecedor": "Search supplier",
+    "insumos": "Supplies"
+  },
+  "categoryColumn": {
+    "todos": "All"
+  },
+  "cnpjLookupBlock": {
+    "empresasDoMesmoRamo": "Companies in the same industry",
+    "sugestoesAPartirDoCnae": "Suggestions based on the CNAE of a known CNPJ",
+    "cnpjConhecido": "Known CNPJ",
+    "buscar": "Search"
+  },
+  "moveToMaterialPopup": {
+    "moverParaOutroMaterial": "Move to another material",
+    "oFornecedorDeixaraDeAparecer": "The supplier will no longer appear under",
+    "ePassaraAAparecerNo": "and will appear under the material chosen below.",
+    "materialDeDestino": "Destination material",
+    "variacao": "Variant",
+    "cancelar": "Cancel",
+    "mover": "Move"
+  },
+  "quoteRequestModal": {
+    "pedirOrcamento": "Request quote",
+    "fornecedores": "Suppliers",
+    "vaoViaCopiaOcultaBcc": "Sent via blind copy (BCC).",
+    "obra": "Site",
+    "material": "Material",
+    "nDaSol": "SOL no.",
+    "cancelar": "Cancel",
+    "abrirNoOutlook": "Open in Outlook"
+  },
+  "reviewsPopup": {
+    "avaliacoes": "Ratings",
+    "nenhumaAvaliacaoAinda": "No ratings yet.",
+    "comentario": "Comment",
+    "enviarAvaliacao": "Submit rating"
+  },
+  "reportModal": {
+    "relatorioDeFornecedores": "Supplier report",
+    "nome": "Name",
+    "materiais": "Materials",
+    "cidade": "City",
+    "contato": "Contact",
+    "exportarExcel": "Export Excel"
+  },
+  "similarSuppliersModal": {
+    "fornecedoresSemelhantes": "Similar suppliers",
+    "carregandoCnpjsDoFornecedor": "Loading the supplier's CNPJs...",
+    "esteFornecedorNaoTemCnpj": "This supplier has no CNPJ registered. Edit the record and add a CNPJ to use the similar-supplier search.",
+    "esteFornecedorTemMaisDe": "This supplier has more than one CNPJ. Which one should be used as the reference?",
+    "buscando": "Searching...",
+    "nenhumaEmpresaAtivaEncontradaPara": "No active company found for this line of business.",
+    "continuarCadastro": "Continue registration",
+    "cadastrar": "Register"
+  }
+}

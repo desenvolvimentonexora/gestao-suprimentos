@@ -3,6 +3,7 @@ import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../../components'
 import type { MaterialRow, MaterialVariantRow } from '../types'
 import type { SupplierMaterialLinkRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface LeadTimes {
   purchaseDays: number | null
@@ -27,7 +28,11 @@ export interface MaterialsPopupProps {
   onUpdateLeadTimes: (materialVariantId: string, leadTimes: LeadTimes) => void
 }
 
-function variantLabel(variant: { materialName: string; code: string | null; description: string | null }) {
+function variantLabel(variant: {
+  materialName: string
+  code: string | null
+  description: string | null
+}) {
   const parts = [variant.materialName, variant.code, variant.description].filter(Boolean)
   return parts.join(' — ')
 }
@@ -45,6 +50,7 @@ function DescriptionCell({
   isExpanded: boolean
   onToggle: () => void
 }) {
+  const { t } = useTranslation('suppliers')
   const isLong = text.length > DESCRIPTION_CLAMP_THRESHOLD
   return (
     <>
@@ -53,11 +59,18 @@ function DescriptionCell({
         <button
           type="button"
           aria-expanded={isExpanded}
-          aria-label={`${isExpanded ? 'Ver menos' : 'Ver mais'} ${label}`}
+          aria-label={t('materialsPopup.toggleLabel', {
+            action: isExpanded
+              ? t('materialsPopup.seeLess')
+              : t('materialsPopup.seeMore'),
+            label,
+          })}
           onClick={onToggle}
           className="text-xs font-medium text-primary hover:underline"
         >
-          {isExpanded ? 'ver menos' : 'ver mais'}
+          {isExpanded
+            ? t('materialsPopup.seeLessInline')
+            : t('materialsPopup.seeMoreInline')}
         </button>
       )}
     </>
@@ -87,6 +100,7 @@ export function MaterialsPopup({
   onCreateVariant,
   onUpdateLeadTimes,
 }: MaterialsPopupProps) {
+  const { t } = useTranslation('suppliers')
   const [search, setSearch] = useState('')
   const [showNewVariantForm, setShowNewVariantForm] = useState(false)
   const [newMaterialId, setNewMaterialId] = useState(allMaterials[0]?.id ?? '')
@@ -132,7 +146,11 @@ export function MaterialsPopup({
     closeNewVariantForm()
   }
 
-  function handleLeadTimeBlur(link: SupplierMaterialLinkRow, field: keyof LeadTimes, value: string) {
+  function handleLeadTimeBlur(
+    link: SupplierMaterialLinkRow,
+    field: keyof LeadTimes,
+    value: string,
+  ) {
     onUpdateLeadTimes(link.materialVariantId, {
       purchaseDays: link.purchaseDays,
       pickingDays: link.pickingDays,
@@ -142,20 +160,35 @@ export function MaterialsPopup({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Materiais" maxWidthClassName="max-w-2xl">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('materialsPopup.materiais')}
+      maxWidthClassName="max-w-2xl"
+    >
       <div className="flex flex-col gap-3">
         {links.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-xs text-ink-muted">
-                  <th className="pb-1 pr-2 font-medium">Código</th>
-                  <th className="pb-1 pr-2 font-medium">Descrição</th>
-                  <th className="pb-1 pr-2 font-medium">Unidade</th>
-                  <th className="pb-1 pr-2 text-right font-medium">Compra</th>
-                  <th className="pb-1 pr-2 text-right font-medium">Picking</th>
-                  <th className="pb-1 pr-2 text-right font-medium">Entrega</th>
-                  <th className="pb-1 pr-2 text-right font-medium">Total</th>
+                  <th className="pb-1 pr-2 font-medium">{t('materialsPopup.codigo')}</th>
+                  <th className="pb-1 pr-2 font-medium">
+                    {t('materialsPopup.descricao')}
+                  </th>
+                  <th className="pb-1 pr-2 font-medium">{t('materialsPopup.unidade')}</th>
+                  <th className="pb-1 pr-2 text-right font-medium">
+                    {t('materialsPopup.compra')}
+                  </th>
+                  <th className="pb-1 pr-2 text-right font-medium">
+                    {t('materialsPopup.picking')}
+                  </th>
+                  <th className="pb-1 pr-2 text-right font-medium">
+                    {t('materialsPopup.entrega')}
+                  </th>
+                  <th className="pb-1 pr-2 text-right font-medium">
+                    {t('materialsPopup.total')}
+                  </th>
                   <th className="pb-1" />
                 </tr>
               </thead>
@@ -173,7 +206,9 @@ export function MaterialsPopup({
                         <DescriptionCell
                           text={link.description ?? link.materialName}
                           label={variantLabel(link)}
-                          isExpanded={expandedDescriptionIds.includes(link.materialVariantId)}
+                          isExpanded={expandedDescriptionIds.includes(
+                            link.materialVariantId,
+                          )}
                           onToggle={() =>
                             setExpandedDescriptionIds((current) =>
                               current.includes(link.materialVariantId)
@@ -183,14 +218,20 @@ export function MaterialsPopup({
                           }
                         />
                       </td>
-                      <td className="py-1.5 pr-2 text-ink-muted">{link.unitOfMeasure ?? '—'}</td>
+                      <td className="py-1.5 pr-2 text-ink-muted">
+                        {link.unitOfMeasure ?? '—'}
+                      </td>
                       <td className="py-1.5 pr-2">
                         <input
                           type="number"
                           min={0}
                           defaultValue={link.purchaseDays ?? ''}
-                          aria-label={`Compra ${variantLabel(link)}`}
-                          onBlur={(e) => handleLeadTimeBlur(link, 'purchaseDays', e.target.value)}
+                          aria-label={t('materialsPopup.purchase', {
+                            name: variantLabel(link),
+                          })}
+                          onBlur={(e) =>
+                            handleLeadTimeBlur(link, 'purchaseDays', e.target.value)
+                          }
                           className="w-14 rounded border border-line bg-surface px-1.5 py-1 text-right text-sm text-ink"
                         />
                       </td>
@@ -199,8 +240,12 @@ export function MaterialsPopup({
                           type="number"
                           min={0}
                           defaultValue={link.pickingDays ?? ''}
-                          aria-label={`Picking ${variantLabel(link)}`}
-                          onBlur={(e) => handleLeadTimeBlur(link, 'pickingDays', e.target.value)}
+                          aria-label={t('materialsPopup.picking', {
+                            name: variantLabel(link),
+                          })}
+                          onBlur={(e) =>
+                            handleLeadTimeBlur(link, 'pickingDays', e.target.value)
+                          }
                           className="w-14 rounded border border-line bg-surface px-1.5 py-1 text-right text-sm text-ink"
                         />
                       </td>
@@ -209,16 +254,24 @@ export function MaterialsPopup({
                           type="number"
                           min={0}
                           defaultValue={link.deliveryDays ?? ''}
-                          aria-label={`Entrega ${variantLabel(link)}`}
-                          onBlur={(e) => handleLeadTimeBlur(link, 'deliveryDays', e.target.value)}
+                          aria-label={t('materialsPopup.delivery', {
+                            name: variantLabel(link),
+                          })}
+                          onBlur={(e) =>
+                            handleLeadTimeBlur(link, 'deliveryDays', e.target.value)
+                          }
                           className="w-14 rounded border border-line bg-surface px-1.5 py-1 text-right text-sm text-ink"
                         />
                       </td>
-                      <td className="py-1.5 pr-2 text-right font-medium text-ink">{total ?? '—'}</td>
+                      <td className="py-1.5 pr-2 text-right font-medium text-ink">
+                        {total ?? '—'}
+                      </td>
                       <td className="py-1.5">
                         <button
                           type="button"
-                          aria-label={`Remover ${variantLabel(link)}`}
+                          aria-label={t('materialsPopup.remove', {
+                            name: variantLabel(link),
+                          })}
                           onClick={() => onRemoveLink(link.materialVariantId)}
                           className="text-ink-muted hover:text-accent"
                         >
@@ -237,7 +290,7 @@ export function MaterialsPopup({
           <div className="flex gap-2">
             <input
               type="search"
-              placeholder="Buscar por código ou descrição"
+              placeholder={t('materialsPopup.buscarPorCodigoOuDescricao')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
@@ -245,10 +298,10 @@ export function MaterialsPopup({
             {!showNewVariantForm && (
               <>
                 <Button type="button" variant="secondary" onClick={openNewVariantForm}>
-                  + Nova variação
+                  {t('materialsPopup.novaVariacao')}
                 </Button>
                 <Button type="button" variant="secondary">
-                  Link
+                  {t('materialsPopup.link')}
                 </Button>
               </>
             )}
@@ -260,7 +313,7 @@ export function MaterialsPopup({
                 <button
                   key={variant.id}
                   type="button"
-                  aria-label={`Adicionar ${variantLabel(variant)}`}
+                  aria-label={t('materialsPopup.add', { name: variantLabel(variant) })}
                   onClick={() => {
                     onAddLink(variant.id)
                     setSearch('')
@@ -275,10 +328,15 @@ export function MaterialsPopup({
 
           {showNewVariantForm && (
             <div className="mt-3 flex flex-col gap-2 rounded border border-line p-3">
-              <p className="text-xs text-ink-muted">Cadastrar nova variação:</p>
+              <p className="text-xs text-ink-muted">
+                {t('materialsPopup.cadastrarNovaVariacao')}
+              </p>
               <div className="flex flex-col gap-1">
-                <label htmlFor="new-variant-material" className="text-sm font-medium text-ink">
-                  Material
+                <label
+                  htmlFor="new-variant-material"
+                  className="text-sm font-medium text-ink"
+                >
+                  {t('materialsPopup.material')}
                 </label>
                 <select
                   id="new-variant-material"
@@ -293,19 +351,31 @@ export function MaterialsPopup({
                   ))}
                 </select>
               </div>
-              <Input label="Código" value={newCode} onChange={(e) => setNewCode(e.target.value)} />
               <Input
-                label="Descrição"
+                label={t('materialsPopup.codigo')}
+                value={newCode}
+                onChange={(e) => setNewCode(e.target.value)}
+              />
+              <Input
+                label={t('materialsPopup.descricao')}
                 value={newDescription}
                 onChange={(e) => setNewDescription(e.target.value)}
               />
-              <Input label="Unidade" value={newUnit} onChange={(e) => setNewUnit(e.target.value)} />
+              <Input
+                label={t('materialsPopup.unidade')}
+                value={newUnit}
+                onChange={(e) => setNewUnit(e.target.value)}
+              />
               <div className="flex gap-2">
-                <Button type="button" onClick={handleCreateVariant} disabled={!newMaterialId || !newCode.trim()}>
-                  + Adicionar variante
+                <Button
+                  type="button"
+                  onClick={handleCreateVariant}
+                  disabled={!newMaterialId || !newCode.trim()}
+                >
+                  {t('materialsPopup.adicionarVariante')}
                 </Button>
                 <Button type="button" variant="ghost" onClick={closeNewVariantForm}>
-                  Cancelar
+                  {t('materialsPopup.cancelar')}
                 </Button>
               </div>
             </div>

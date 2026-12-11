@@ -5,7 +5,12 @@ import { CertificatesPopup } from './CertificatesPopup'
 import type { CertificateRow } from './types'
 
 const certificates: CertificateRow[] = [
-  { id: 'cert1', fileName: 'iso9001.pdf', filePath: 't1/s1/iso9001.pdf', url: 'https://signed.example/iso9001.pdf' },
+  {
+    id: 'cert1',
+    fileName: 'iso9001.pdf',
+    filePath: 't1/s1/iso9001.pdf',
+    url: 'https://signed.example/iso9001.pdf',
+  },
 ]
 
 describe('CertificatesPopup', () => {

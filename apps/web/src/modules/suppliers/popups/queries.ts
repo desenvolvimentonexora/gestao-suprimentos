@@ -21,7 +21,11 @@ export function useUpdateSupplierMaterialLeadTimes() {
     }: {
       supplierId: string
       materialVariantId: string
-      leadTimes: { purchaseDays: number | null; pickingDays: number | null; deliveryDays: number | null }
+      leadTimes: {
+        purchaseDays: number | null
+        pickingDays: number | null
+        deliveryDays: number | null
+      }
     }) => updateSupplierMaterialLeadTimes(supplierId, materialVariantId, leadTimes),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
@@ -52,7 +56,9 @@ export function useCreateReview(tenantId: string) {
       comment: string
     }) => createReview(tenantId, supplierId, rating, comment),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['supplier-reviews', variables.supplierId] })
+      queryClient.invalidateQueries({
+        queryKey: ['supplier-reviews', variables.supplierId],
+      })
     },
   })
 }
@@ -119,7 +125,9 @@ export function useUploadCertificate(tenantId: string) {
     mutationFn: ({ supplierId, file }: { supplierId: string; file: File }) =>
       uploadCertificate(tenantId, supplierId, file),
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['supplier-certificates', variables.supplierId] })
+      queryClient.invalidateQueries({
+        queryKey: ['supplier-certificates', variables.supplierId],
+      })
     },
   })
 }
@@ -127,8 +135,13 @@ export function useUploadCertificate(tenantId: string) {
 export function useDeleteCertificate(supplierId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ certificateId, filePath }: { certificateId: string; filePath: string }) =>
-      deleteCertificate(certificateId, filePath),
+    mutationFn: ({
+      certificateId,
+      filePath,
+    }: {
+      certificateId: string
+      filePath: string
+    }) => deleteCertificate(certificateId, filePath),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['supplier-certificates', supplierId] })
     },
