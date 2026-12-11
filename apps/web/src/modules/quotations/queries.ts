@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { i18n } from '../../core/i18n'
 import {
   discardQuotation,
   fetchNegotiatingAttachments,
@@ -12,7 +13,10 @@ import {
 } from './api'
 
 export function useNegotiatingRequests() {
-  return useQuery({ queryKey: ['negotiating-requests'], queryFn: fetchNegotiatingRequests })
+  return useQuery({
+    queryKey: ['negotiating-requests'],
+    queryFn: fetchNegotiatingRequests,
+  })
 }
 
 export function useNegotiatorOptions() {
@@ -32,8 +36,13 @@ export function useDiscardQuotation() {
 export function useUpdateNegotiator() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ requestId, negotiatorId }: { requestId: string; negotiatorId: string | null }) =>
-      updateNegotiator(requestId, negotiatorId),
+    mutationFn: ({
+      requestId,
+      negotiatorId,
+    }: {
+      requestId: string
+      negotiatorId: string | null
+    }) => updateNegotiator(requestId, negotiatorId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['negotiating-requests'] })
     },
@@ -69,11 +78,15 @@ export function useViewQuotationPdf() {
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer')
       } else {
-        window.alert('Nenhum PDF encontrado para esta cotação.')
+        window.alert(i18n.t('errors.noPdf', { ns: 'quotations' }))
       }
     },
     onError: (error) => {
-      window.alert(error instanceof Error ? error.message : 'Não foi possível abrir o PDF. Tente novamente.')
+      window.alert(
+        error instanceof Error
+          ? error.message
+          : i18n.t('errors.openPdfFailed', { ns: 'quotations' }),
+      )
     },
   })
 }
@@ -88,16 +101,21 @@ export function useNegotiatingAttachments(requestId: string | null) {
 
 export function useViewNegotiatingAttachment() {
   return useMutation({
-    mutationFn: (attachment: { id: string; kind: 'sol' | 'quotation' }) => fetchNegotiatingAttachmentUrl(attachment),
+    mutationFn: (attachment: { id: string; kind: 'sol' | 'quotation' }) =>
+      fetchNegotiatingAttachmentUrl(attachment),
     onSuccess: (url) => {
       if (url) {
         window.open(url, '_blank', 'noopener,noreferrer')
       } else {
-        window.alert('Arquivo não encontrado.')
+        window.alert(i18n.t('errors.fileNotFound', { ns: 'quotations' }))
       }
     },
     onError: (error) => {
-      window.alert(error instanceof Error ? error.message : 'Não foi possível abrir o arquivo. Tente novamente.')
+      window.alert(
+        error instanceof Error
+          ? error.message
+          : i18n.t('errors.openFileFailed', { ns: 'quotations' }),
+      )
     },
   })
 }

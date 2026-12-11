@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import type { NegotiatingRequestRow, NegotiatorOption } from './types'
 
 export interface NegotiatorCount {
@@ -18,5 +19,12 @@ export function getNegotiatorCounts(
 
   const unassignedCount = requests.filter((request) => !request.negotiatorId).length
 
-  return [...counts, { id: 'unassigned', name: 'Sem resp.', count: unassignedCount }]
+  return [
+    ...counts,
+    {
+      id: 'unassigned',
+      name: i18n.t('negotiatorCounts.unassigned', { ns: 'quotations' }),
+      count: unassignedCount,
+    },
+  ]
 }

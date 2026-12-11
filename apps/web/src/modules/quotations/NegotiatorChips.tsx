@@ -22,7 +22,9 @@ export function NegotiatorChips({ counts, selected, onSelect }: NegotiatorChipsP
               isSelected ? color.chipSelected : color.chipUnselected
             }`}
           >
-            <span className="text-[11px] font-semibold uppercase tracking-wide">{entry.name}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide">
+              {entry.name}
+            </span>
             <span className="text-xl font-bold">{entry.count}</span>
           </button>
         )

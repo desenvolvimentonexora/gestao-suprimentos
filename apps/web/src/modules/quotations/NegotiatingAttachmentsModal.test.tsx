@@ -40,7 +40,13 @@ describe('NegotiatingAttachmentsModal', () => {
         {...baseProps()}
         onView={onView}
         attachments={[
-          { id: 'att-1', fileName: 'SOL_1026.pdf', kind: 'sol', supplierName: null, quotationId: null },
+          {
+            id: 'att-1',
+            fileName: 'SOL_1026.pdf',
+            kind: 'sol',
+            supplierName: null,
+            quotationId: null,
+          },
         ]}
       />,
     )
@@ -57,8 +63,20 @@ describe('NegotiatingAttachmentsModal', () => {
         {...baseProps()}
         onView={onView}
         attachments={[
-          { id: 'att-2', fileName: 'cotacao.pdf', kind: 'quotation', supplierName: 'Fornecedor A', quotationId: 'q1' },
-          { id: 'att-3', fileName: 'cotacao2.pdf', kind: 'quotation', supplierName: 'Fornecedor B', quotationId: 'q2' },
+          {
+            id: 'att-2',
+            fileName: 'cotacao.pdf',
+            kind: 'quotation',
+            supplierName: 'Fornecedor A',
+            quotationId: 'q1',
+          },
+          {
+            id: 'att-3',
+            fileName: 'cotacao2.pdf',
+            kind: 'quotation',
+            supplierName: 'Fornecedor B',
+            quotationId: 'q2',
+          },
         ]}
       />,
     )
@@ -78,11 +96,19 @@ describe('NegotiatingAttachmentsModal', () => {
         {...baseProps()}
         onDiscardQuotation={onDiscardQuotation}
         attachments={[
-          { id: 'att-2', fileName: 'cotacao.pdf', kind: 'quotation', supplierName: 'Fornecedor A', quotationId: 'q1' },
+          {
+            id: 'att-2',
+            fileName: 'cotacao.pdf',
+            kind: 'quotation',
+            supplierName: 'Fornecedor A',
+            quotationId: 'q1',
+          },
         ]}
       />,
     )
-    await user.click(screen.getByRole('button', { name: /descartar cotação de fornecedor a/i }))
+    await user.click(
+      screen.getByRole('button', { name: /descartar cotação de fornecedor a/i }),
+    )
     expect(onDiscardQuotation).toHaveBeenCalledWith('q1')
   })
 

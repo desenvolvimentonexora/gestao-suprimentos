@@ -45,7 +45,13 @@ const request: NegotiatingRequestRow = {
     },
   ],
   quotations: [
-    { id: 'q1', supplierId: 's1', supplierName: 'Fornecedor Alfa', status: 'received', submittedAt: null },
+    {
+      id: 'q1',
+      supplierId: 's1',
+      supplierName: 'Fornecedor Alfa',
+      status: 'received',
+      submittedAt: null,
+    },
   ],
 }
 
@@ -75,7 +81,12 @@ describe('NegotiatingRequestCard', () => {
   })
 
   it('nunca exibe o uuid da requisição — usa "SOL {sequência}" quando não há número externo', () => {
-    render(<NegotiatingRequestCard {...baseProps()} request={{ ...request, externalRef: null }} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        request={{ ...request, externalRef: null }}
+      />,
+    )
     expect(screen.getByText('SOL 647')).toBeInTheDocument()
     expect(screen.queryByText('r1')).not.toBeInTheDocument()
   })
@@ -88,7 +99,9 @@ describe('NegotiatingRequestCard', () => {
   it('chama onOpenAttachments ao clicar no ícone de pasta, sem expandir o card', async () => {
     const user = userEvent.setup()
     const onOpenAttachments = vi.fn()
-    render(<NegotiatingRequestCard {...baseProps()} onOpenAttachments={onOpenAttachments} />)
+    render(
+      <NegotiatingRequestCard {...baseProps()} onOpenAttachments={onOpenAttachments} />,
+    )
 
     await user.click(screen.getByRole('button', { name: /ver arquivos de sol-1/i }))
 
@@ -106,7 +119,9 @@ describe('NegotiatingRequestCard', () => {
   it('mostra o negociador atribuído e permite reatribuir', async () => {
     const user = userEvent.setup()
     const onAssignNegotiator = vi.fn()
-    render(<NegotiatingRequestCard {...baseProps()} onAssignNegotiator={onAssignNegotiator} />)
+    render(
+      <NegotiatingRequestCard {...baseProps()} onAssignNegotiator={onAssignNegotiator} />,
+    )
 
     const select = screen.getByLabelText(/negociador/i)
     expect(select).toHaveValue('n1')
@@ -116,11 +131,34 @@ describe('NegotiatingRequestCard', () => {
 
   it('mostra o badge "Só falta equalizar" em estilo contorno, com ícone, quando há 3 cotações recebidas', () => {
     const threeQuotations: NegotiatingRequestRow['quotations'] = [
-      { id: 'q1', supplierId: 's1', supplierName: 'Fornecedor Alfa', status: 'received', submittedAt: null },
-      { id: 'q2', supplierId: 's2', supplierName: 'Fornecedor Beta', status: 'received', submittedAt: null },
-      { id: 'q3', supplierId: 's3', supplierName: 'Fornecedor Gama', status: 'received', submittedAt: null },
+      {
+        id: 'q1',
+        supplierId: 's1',
+        supplierName: 'Fornecedor Alfa',
+        status: 'received',
+        submittedAt: null,
+      },
+      {
+        id: 'q2',
+        supplierId: 's2',
+        supplierName: 'Fornecedor Beta',
+        status: 'received',
+        submittedAt: null,
+      },
+      {
+        id: 'q3',
+        supplierId: 's3',
+        supplierName: 'Fornecedor Gama',
+        status: 'received',
+        submittedAt: null,
+      },
     ]
-    render(<NegotiatingRequestCard {...baseProps()} request={{ ...request, quotations: threeQuotations }} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        request={{ ...request, quotations: threeQuotations }}
+      />,
+    )
     const badge = screen.getByText('Só falta equalizar')
     expect(badge.closest('span')?.querySelector('svg')).toBeInTheDocument()
     expect(badge.closest('span')?.className).not.toContain('bg-amber')
@@ -152,7 +190,12 @@ describe('NegotiatingRequestCard', () => {
   })
 
   it('mostra o badge "N dias restantes" (âmbar claro) quando o prazo ainda não venceu', () => {
-    render(<NegotiatingRequestCard {...baseProps()} request={{ ...request, neededBy: '2026-09-20' }} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        request={{ ...request, neededBy: '2026-09-20' }}
+      />,
+    )
     expect(screen.getByText('9 dias restantes')).toBeInTheDocument()
   })
 
@@ -162,13 +205,25 @@ describe('NegotiatingRequestCard', () => {
   })
 
   it('marca a borda lateral em âmbar quando o prazo ainda não venceu', () => {
-    render(<NegotiatingRequestCard {...baseProps()} request={{ ...request, neededBy: '2026-09-20' }} />)
-    expect(screen.getByTestId('negotiating-card-r1').className).toContain('border-l-amber')
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        request={{ ...request, neededBy: '2026-09-20' }}
+      />,
+    )
+    expect(screen.getByTestId('negotiating-card-r1').className).toContain(
+      'border-l-amber',
+    )
     expect(screen.queryByText(/atrasada/i)).not.toBeInTheDocument()
   })
 
   it('mostra a tag "data alterada" quando needed_by_changed é true', () => {
-    render(<NegotiatingRequestCard {...baseProps()} request={{ ...request, neededByChanged: true }} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        request={{ ...request, neededByChanged: true }}
+      />,
+    )
     expect(screen.getByText(/data alterada/i)).toBeInTheDocument()
   })
 
@@ -187,14 +242,22 @@ describe('NegotiatingRequestCard', () => {
     const user = userEvent.setup()
     render(<NegotiatingRequestCard {...baseProps()} />)
 
-    expect(screen.queryByRole('button', { name: /voltar pro disparo/i })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /voltar pro disparo/i }),
+    ).not.toBeInTheDocument()
     await expandCard(user)
 
     expect(screen.getByLabelText(/observaç/i)).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Insumo-Sub' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /voltar pro disparo/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /finalizar negociação/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /liberar sem equalizar/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /voltar pro disparo/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /finalizar negociação/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /liberar sem equalizar/i }),
+    ).toBeInTheDocument()
   })
 
   describe('tabela de itens da requisição (10 colunas)', () => {
@@ -263,7 +326,12 @@ describe('NegotiatingRequestCard', () => {
   it('chama onSendBackToDispatch ao clicar em voltar pro disparo', async () => {
     const user = userEvent.setup()
     const onSendBackToDispatch = vi.fn()
-    render(<NegotiatingRequestCard {...baseProps()} onSendBackToDispatch={onSendBackToDispatch} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        onSendBackToDispatch={onSendBackToDispatch}
+      />,
+    )
     await expandCard(user)
     await user.click(screen.getByRole('button', { name: /voltar pro disparo/i }))
     expect(onSendBackToDispatch).toHaveBeenCalledWith('r1')
@@ -293,7 +361,12 @@ describe('NegotiatingRequestCard', () => {
   it('chama onFinalizeNegotiation ao clicar em finalizar negociação', async () => {
     const user = userEvent.setup()
     const onFinalizeNegotiation = vi.fn()
-    render(<NegotiatingRequestCard {...baseProps()} onFinalizeNegotiation={onFinalizeNegotiation} />)
+    render(
+      <NegotiatingRequestCard
+        {...baseProps()}
+        onFinalizeNegotiation={onFinalizeNegotiation}
+      />,
+    )
     await expandCard(user)
     await user.click(screen.getByRole('button', { name: /finalizar negociação/i }))
     expect(onFinalizeNegotiation).toHaveBeenCalledWith('r1')
@@ -306,5 +379,4 @@ describe('NegotiatingRequestCard', () => {
     await user.click(screen.getByRole('button', { name: /liberar sem equalizar/i }))
     expect(screen.getByText('Em breve')).toBeInTheDocument()
   })
-
 })

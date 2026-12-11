@@ -13,7 +13,10 @@ export function isReadyToEqualize(request: NegotiatingRequestRow): boolean {
   return countReceivedQuotations(request) >= MINIMUM_QUOTATIONS_TO_EQUALIZE
 }
 
-export function getDaysInNegotiation(negotiatingStartedAt: string | null, today: Date): number | null {
+export function getDaysInNegotiation(
+  negotiatingStartedAt: string | null,
+  today: Date,
+): number | null {
   if (!negotiatingStartedAt) return null
   const diff = today.getTime() - new Date(negotiatingStartedAt).getTime()
   return Math.floor(diff / (1000 * 60 * 60 * 24))
