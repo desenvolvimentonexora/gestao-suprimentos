@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { UserMenu } from '../components'
+import { useChangeLocale } from '../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../modules/tasks/TaskBoardContainer'
 
 export interface AppShellProps {
@@ -29,6 +30,7 @@ export function AppShell({
   onSignOut,
   children,
 }: AppShellProps) {
+  const changeLocale = useChangeLocale()
   const searchRef = useRef<HTMLInputElement>(null)
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
   const location = useLocation()
@@ -89,7 +91,7 @@ export function AppShell({
           )}
         </div>
 
-        <UserMenu userName={userName} onSignOut={onSignOut}>
+        <UserMenu onLocaleChange={(next) => changeLocale.mutate(next)} userName={userName} onSignOut={onSignOut}>
           {(closeMenu) => (
             <>
               {isAdmin && (

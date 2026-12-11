@@ -6,6 +6,7 @@ import { Spinner } from '../components'
 import { fetchCurrentUserProfile, getSession, onAuthStateChange, signOut } from '../core/auth'
 import { useSettings, type Brand } from '../core/config'
 import { applyTheme } from '../core/theme'
+import { resolveLocale, setLocale } from '../core/i18n'
 import { getTenant } from '../core/tenant'
 import { useUserPermissions } from '../core/permissions'
 import { HomePage } from '../modules/home/HomePage'
@@ -184,6 +185,16 @@ export function AppRoot() {
     queryFn: () => fetchCurrentUserProfile(session!.user.id),
     enabled: Boolean(session),
   })
+
+  // Idioma: escolha do usuário → padrão do tenant → navegador → pt-BR.
+  // Sem sessão (tela de login) vale o padrão do tenant.
+  const userLocale = profileQuery.data?.locale
+  const tenantDefaultLocale = settingsQuery.data?.default_locale
+  useEffect(() => {
+    void setLocale(
+      resolveLocale({ userLocale, tenantDefault: tenantDefaultLocale, browserLocale: navigator.language }),
+    )
+  }, [userLocale, tenantDefaultLocale])
 
   const permissionsQuery = useUserPermissions(session?.user.id ?? null)
   const isAdmin = (permissionsQuery.data ?? []).includes('admin.full_access')

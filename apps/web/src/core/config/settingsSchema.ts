@@ -52,6 +52,8 @@ export const settingsSchema = z.object({
   brand: brandSchema,
   vocabulary: vocabularySchema,
   currency: z.string().length(3),
+  // Idioma padrão do tenant (usuários sem escolha própria e tela de login).
+  default_locale: z.enum(['pt-BR', 'en', 'es']).default('pt-BR'),
   modules: z.array(z.string()).default([]),
 })
 

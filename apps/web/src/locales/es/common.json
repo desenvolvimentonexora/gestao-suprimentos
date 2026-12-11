@@ -13,5 +13,8 @@
     "request": "Solicitud",
     "supplier": "Proveedor",
     "material": "Material"
+  },
+  "userMenu": {
+    "label": "Menú de {{name}}"
   }
 }

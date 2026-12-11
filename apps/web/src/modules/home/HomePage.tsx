@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Paperclip } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { sectorRegistry } from '../registry'
 import { getGreeting } from './getGreeting'
@@ -26,6 +27,7 @@ export function HomePage({
   now = new Date(),
   pendingWork,
 }: HomePageProps) {
+  const changeLocale = useChangeLocale()
   const pendingWorkSegments = pendingWork ? getPendingWorkMessage(pendingWork) : null
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
 
@@ -47,7 +49,7 @@ export function HomePage({
             <Paperclip size={16} aria-hidden="true" />
             Suporte
           </button>
-          <UserMenu
+          <UserMenu onLocaleChange={(next) => changeLocale.mutate(next)}
             userName={fullName}
             onSignOut={onSignOut}
             triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/20 text-on-primary hover:bg-black/30"

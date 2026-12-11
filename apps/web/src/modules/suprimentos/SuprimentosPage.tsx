@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { useSettings } from '../../core/config'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { getGreeting } from '../home/getGreeting'
@@ -25,6 +26,7 @@ export function SuprimentosPage({
   isAdmin = false,
   now = new Date(),
 }: SuprimentosPageProps) {
+  const changeLocale = useChangeLocale()
   const settingsQuery = useSettings(tenantId)
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
   const requestLabel = settingsQuery.data?.vocabulary.request ?? 'SOL'
@@ -68,7 +70,7 @@ export function SuprimentosPage({
           >
             ← Setores
           </Link>
-          <UserMenu
+          <UserMenu onLocaleChange={(next) => changeLocale.mutate(next)}
             userName={fullName}
             onSignOut={onSignOut}
             triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/20 text-on-primary hover:bg-black/30"
