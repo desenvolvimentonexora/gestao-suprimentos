@@ -1,1 +1,64 @@
-{}
+{
+  "validation": {
+    "nameRequired": "Ingrese el nombre.",
+    "stateLength": "El estado debe tener 2 letras.",
+    "emailInvalid": "Correo inválido."
+  },
+  "unitFormModal": {
+    "newUnit": "Nueva unidad",
+    "editUnit": "Editar unidad",
+    "createUnit": "Registrar unidad",
+    "saveChanges": "Guardar cambios",
+    "nome": "Nombre",
+    "tipo": "Tipo",
+    "obra": "Obra",
+    "escritorio": "Oficina",
+    "deposito": "Depósito",
+    "status": "Estado",
+    "ativa": "Activa",
+    "concluida": "Concluida",
+    "inativa": "Inactiva",
+    "cnpj": "CNPJ (identificación fiscal)",
+    "endereco": "Dirección",
+    "cep": "Código postal",
+    "uf": "Estado",
+    "logradouro": "Calle",
+    "numero": "Número",
+    "bairro": "Barrio",
+    "cidade": "Ciudad",
+    "datas": "Fechas",
+    "inicioPrevisto": "Inicio previsto",
+    "terminoPrevisto": "Fin previsto",
+    "responsavelTecnico": "Responsable técnico",
+    "nomeDoEngenheiro": "Nombre del ingeniero",
+    "telefoneDoEngenheiro": "Teléfono del ingeniero",
+    "eMailDoEngenheiro": "Correo del ingeniero",
+    "responsavelAdministrativo": "Responsable administrativo",
+    "nomeDoAdministrativo": "Nombre del administrativo",
+    "telefoneDoAdministrativo": "Teléfono del administrativo",
+    "eMailDoAdministrativo": "Correo del administrativo"
+  },
+  "unitsTable": {
+    "confirmDelete": "¿Eliminar la unidad \"{{name}}\"?",
+    "editNamed": "Editar {{name}}",
+    "deleteNamed": "Eliminar {{name}}",
+    "buscarUnidade": "Buscar unidad",
+    "filtrarPorStatus": "Filtrar por estado",
+    "todosOsStatus": "Todos los estados",
+    "filtrarPorTipo": "Filtrar por tipo",
+    "todosOsTipos": "Todos los tipos",
+    "novaUnidade": "+ Nueva unidad",
+    "nenhumaUnidadeCadastradaAindaCadastre": "Aún no hay unidades registradas. Registre la primera.",
+    "nome": "Nombre",
+    "cidadeUf": "Ciudad/Estado",
+    "tipo": "Tipo",
+    "status": "Estado",
+    "responsavelTecnico": "Responsable técnico",
+    "acoes": "Acciones",
+    "editar": "Editar",
+    "excluir": "Eliminar"
+  },
+  "unitsPage": {
+    "unidades": "Unidades"
+  }
+}

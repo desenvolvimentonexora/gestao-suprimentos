@@ -1,1 +1,64 @@
-{}
+{
+  "validation": {
+    "nameRequired": "Enter the name.",
+    "stateLength": "State must be 2 letters.",
+    "emailInvalid": "Invalid email."
+  },
+  "unitFormModal": {
+    "newUnit": "New unit",
+    "editUnit": "Edit unit",
+    "createUnit": "Register unit",
+    "saveChanges": "Save changes",
+    "nome": "Name",
+    "tipo": "Type",
+    "obra": "Construction site",
+    "escritorio": "Office",
+    "deposito": "Warehouse",
+    "status": "Status",
+    "ativa": "Active",
+    "concluida": "Completed",
+    "inativa": "Inactive",
+    "cnpj": "CNPJ (tax ID)",
+    "endereco": "Address",
+    "cep": "ZIP code",
+    "uf": "State",
+    "logradouro": "Street",
+    "numero": "Number",
+    "bairro": "Neighborhood",
+    "cidade": "City",
+    "datas": "Dates",
+    "inicioPrevisto": "Planned start",
+    "terminoPrevisto": "Planned end",
+    "responsavelTecnico": "Technical manager",
+    "nomeDoEngenheiro": "Engineer's name",
+    "telefoneDoEngenheiro": "Engineer's phone",
+    "eMailDoEngenheiro": "Engineer's email",
+    "responsavelAdministrativo": "Administrative manager",
+    "nomeDoAdministrativo": "Administrator's name",
+    "telefoneDoAdministrativo": "Administrator's phone",
+    "eMailDoAdministrativo": "Administrator's email"
+  },
+  "unitsTable": {
+    "confirmDelete": "Delete the unit \"{{name}}\"?",
+    "editNamed": "Edit {{name}}",
+    "deleteNamed": "Delete {{name}}",
+    "buscarUnidade": "Search unit",
+    "filtrarPorStatus": "Filter by status",
+    "todosOsStatus": "All statuses",
+    "filtrarPorTipo": "Filter by type",
+    "todosOsTipos": "All types",
+    "novaUnidade": "+ New unit",
+    "nenhumaUnidadeCadastradaAindaCadastre": "No units registered yet. Register the first one.",
+    "nome": "Name",
+    "cidadeUf": "City/State",
+    "tipo": "Type",
+    "status": "Status",
+    "responsavelTecnico": "Technical manager",
+    "acoes": "Actions",
+    "editar": "Edit",
+    "excluir": "Delete"
+  },
+  "unitsPage": {
+    "unidades": "Units"
+  }
+}

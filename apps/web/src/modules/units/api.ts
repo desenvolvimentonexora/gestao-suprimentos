@@ -62,7 +62,10 @@ export async function fetchUnitsList(): Promise<UnitRow[]> {
   return data.map(toUnitRow)
 }
 
-export async function createUnit(tenantId: string, values: UnitFormValues): Promise<void> {
+export async function createUnit(
+  tenantId: string,
+  values: UnitFormValues,
+): Promise<void> {
   const { error } = await supabase
     .from('units')
     .insert({ tenant_id: tenantId, ...toUnitPayload(values) })
@@ -70,7 +73,10 @@ export async function createUnit(tenantId: string, values: UnitFormValues): Prom
 }
 
 export async function updateUnit(unitId: string, values: UnitFormValues): Promise<void> {
-  const { error } = await supabase.from('units').update(toUnitPayload(values)).eq('id', unitId)
+  const { error } = await supabase
+    .from('units')
+    .update(toUnitPayload(values))
+    .eq('id', unitId)
   if (error) throw error
 }
 

@@ -1,17 +1,18 @@
 import { Badge, Button } from '../../components'
 import type { UnitRow, UnitStatus, UnitType } from './types'
+import { useTranslation } from 'react-i18next'
 
-const STATUS_LABELS: Record<UnitStatus, string> = {
-  active: 'Ativa',
-  completed: 'Concluída',
-  inactive: 'Inativa',
-}
+const STATUS_KEYS = {
+  active: 'unitFormModal.ativa',
+  completed: 'unitFormModal.concluida',
+  inactive: 'unitFormModal.inativa',
+} as const satisfies Record<UnitStatus, string>
 
-const TYPE_LABELS: Record<UnitType, string> = {
-  obra: 'Obra',
-  escritorio: 'Escritório',
-  deposito: 'Depósito',
-}
+const TYPE_KEYS = {
+  obra: 'unitFormModal.obra',
+  escritorio: 'unitFormModal.escritorio',
+  deposito: 'unitFormModal.deposito',
+} as const satisfies Record<UnitType, string>
 
 export interface UnitsTableProps {
   units: UnitRow[]
@@ -38,8 +39,9 @@ export function UnitsTable({
   onEditUnit,
   onDeleteUnit,
 }: UnitsTableProps) {
+  const { t } = useTranslation('units')
   function handleDelete(unit: UnitRow) {
-    if (window.confirm(`Excluir a unidade "${unit.name}"?`)) {
+    if (window.confirm(t('unitsTable.confirmDelete', { name: unit.name }))) {
       onDeleteUnit(unit.id)
     }
   }
@@ -50,55 +52,59 @@ export function UnitsTable({
         <div className="flex flex-1 flex-wrap gap-2">
           <input
             type="search"
-            placeholder="Buscar unidade"
+            placeholder={t('unitsTable.buscarUnidade')}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           <select
-            aria-label="Filtrar por status"
+            aria-label={t('unitsTable.filtrarPorStatus')}
             value={statusFilter ?? ''}
-            onChange={(e) => onStatusFilterChange((e.target.value || null) as UnitStatus | null)}
+            onChange={(e) =>
+              onStatusFilterChange((e.target.value || null) as UnitStatus | null)
+            }
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todos os status</option>
-            {(Object.keys(STATUS_LABELS) as UnitStatus[]).map((status) => (
+            <option value="">{t('unitsTable.todosOsStatus')}</option>
+            {(Object.keys(STATUS_KEYS) as UnitStatus[]).map((status) => (
               <option key={status} value={status}>
-                {STATUS_LABELS[status]}
+                {t(STATUS_KEYS[status])}
               </option>
             ))}
           </select>
           <select
-            aria-label="Filtrar por tipo"
+            aria-label={t('unitsTable.filtrarPorTipo')}
             value={typeFilter ?? ''}
-            onChange={(e) => onTypeFilterChange((e.target.value || null) as UnitType | null)}
+            onChange={(e) =>
+              onTypeFilterChange((e.target.value || null) as UnitType | null)
+            }
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todos os tipos</option>
-            {(Object.keys(TYPE_LABELS) as UnitType[]).map((type) => (
+            <option value="">{t('unitsTable.todosOsTipos')}</option>
+            {(Object.keys(TYPE_KEYS) as UnitType[]).map((type) => (
               <option key={type} value={type}>
-                {TYPE_LABELS[type]}
+                {t(TYPE_KEYS[type])}
               </option>
             ))}
           </select>
         </div>
-        <Button onClick={onAddUnit}>+ Nova unidade</Button>
+        <Button onClick={onAddUnit}>{t('unitsTable.novaUnidade')}</Button>
       </div>
 
       {units.length === 0 ? (
         <p className="text-sm text-ink-muted">
-          Nenhuma unidade cadastrada ainda. Cadastre a primeira.
+          {t('unitsTable.nenhumaUnidadeCadastradaAindaCadastre')}
         </p>
       ) : (
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-line text-ink-muted">
-              <th className="py-2 font-medium">Nome</th>
-              <th className="py-2 font-medium">Cidade/UF</th>
-              <th className="py-2 font-medium">Tipo</th>
-              <th className="py-2 font-medium">Status</th>
-              <th className="py-2 font-medium">Responsável técnico</th>
-              <th className="py-2 font-medium">Ações</th>
+              <th className="py-2 font-medium">{t('unitsTable.nome')}</th>
+              <th className="py-2 font-medium">{t('unitsTable.cidadeUf')}</th>
+              <th className="py-2 font-medium">{t('unitsTable.tipo')}</th>
+              <th className="py-2 font-medium">{t('unitsTable.status')}</th>
+              <th className="py-2 font-medium">{t('unitsTable.responsavelTecnico')}</th>
+              <th className="py-2 font-medium">{t('unitsTable.acoes')}</th>
             </tr>
           </thead>
           <tbody>
@@ -108,28 +114,28 @@ export function UnitsTable({
                 <td className="py-2 text-ink-muted">
                   {unit.city && unit.state ? `${unit.city}/${unit.state}` : '—'}
                 </td>
-                <td className="py-2 text-ink-muted">{TYPE_LABELS[unit.type]}</td>
+                <td className="py-2 text-ink-muted">{t(TYPE_KEYS[unit.type])}</td>
                 <td className="py-2">
-                  <Badge>{STATUS_LABELS[unit.status]}</Badge>
+                  <Badge>{t(STATUS_KEYS[unit.status])}</Badge>
                 </td>
                 <td className="py-2 text-ink-muted">{unit.engineerName ?? '—'}</td>
                 <td className="py-2">
                   <div className="flex gap-2">
                     <button
                       type="button"
-                      aria-label={`Editar ${unit.name}`}
+                      aria-label={t('unitsTable.editNamed', { name: unit.name })}
                       onClick={() => onEditUnit(unit.id)}
                       className="text-ink-muted hover:text-ink"
                     >
-                      Editar
+                      {t('unitsTable.editar')}
                     </button>
                     <button
                       type="button"
-                      aria-label={`Excluir ${unit.name}`}
+                      aria-label={t('unitsTable.deleteNamed', { name: unit.name })}
                       onClick={() => handleDelete(unit)}
                       className="text-ink-muted hover:text-accent"
                     >
-                      Excluir
+                      {t('unitsTable.excluir')}
                     </button>
                   </div>
                 </td>

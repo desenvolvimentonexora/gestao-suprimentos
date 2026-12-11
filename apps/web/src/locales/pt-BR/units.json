@@ -1,1 +1,64 @@
-{}
+{
+  "unitFormModal": {
+    "nome": "Nome",
+    "tipo": "Tipo",
+    "obra": "Obra",
+    "escritorio": "Escritório",
+    "deposito": "Depósito",
+    "status": "Status",
+    "ativa": "Ativa",
+    "concluida": "Concluída",
+    "inativa": "Inativa",
+    "cnpj": "CNPJ",
+    "endereco": "Endereço",
+    "cep": "CEP",
+    "uf": "UF",
+    "logradouro": "Logradouro",
+    "numero": "Número",
+    "bairro": "Bairro",
+    "cidade": "Cidade",
+    "datas": "Datas",
+    "inicioPrevisto": "Início previsto",
+    "terminoPrevisto": "Término previsto",
+    "responsavelTecnico": "Responsável técnico",
+    "nomeDoEngenheiro": "Nome do engenheiro",
+    "telefoneDoEngenheiro": "Telefone do engenheiro",
+    "eMailDoEngenheiro": "E-mail do engenheiro",
+    "responsavelAdministrativo": "Responsável administrativo",
+    "nomeDoAdministrativo": "Nome do administrativo",
+    "telefoneDoAdministrativo": "Telefone do administrativo",
+    "eMailDoAdministrativo": "E-mail do administrativo",
+    "newUnit": "Nova unidade",
+    "editUnit": "Editar unidade",
+    "createUnit": "Cadastrar unidade",
+    "saveChanges": "Salvar alterações"
+  },
+  "unitsPage": {
+    "unidades": "Unidades"
+  },
+  "unitsTable": {
+    "buscarUnidade": "Buscar unidade",
+    "filtrarPorStatus": "Filtrar por status",
+    "todosOsStatus": "Todos os status",
+    "filtrarPorTipo": "Filtrar por tipo",
+    "todosOsTipos": "Todos os tipos",
+    "novaUnidade": "+ Nova unidade",
+    "nenhumaUnidadeCadastradaAindaCadastre": "Nenhuma unidade cadastrada ainda. Cadastre a primeira.",
+    "nome": "Nome",
+    "cidadeUf": "Cidade/UF",
+    "tipo": "Tipo",
+    "status": "Status",
+    "responsavelTecnico": "Responsável técnico",
+    "acoes": "Ações",
+    "editar": "Editar",
+    "excluir": "Excluir",
+    "confirmDelete": "Excluir a unidade \"{{name}}\"?",
+    "editNamed": "Editar {{name}}",
+    "deleteNamed": "Excluir {{name}}"
+  },
+  "validation": {
+    "nameRequired": "Informe o nome.",
+    "stateLength": "UF deve ter 2 letras.",
+    "emailInvalid": "E-mail inválido."
+  }
+}

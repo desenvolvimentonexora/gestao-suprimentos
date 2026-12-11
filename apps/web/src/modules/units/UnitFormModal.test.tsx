@@ -36,50 +36,60 @@ describe('UnitFormModal', () => {
   })
 
   it('não mostra campos de data quando o tipo não é obra', () => {
-    render(<UnitFormModal {...baseProps()} initialValues={{
-      name: 'Escritório Central',
-      cnpj: '',
-      zipCode: '',
-      street: '',
-      number: '',
-      neighborhood: '',
-      city: '',
-      state: '',
-      type: 'escritorio',
-      status: 'active',
-      startDate: '',
-      endDate: '',
-      engineerName: '',
-      engineerPhone: '',
-      engineerEmail: '',
-      adminName: '',
-      adminPhone: '',
-      adminEmail: '',
-    }} />)
+    render(
+      <UnitFormModal
+        {...baseProps()}
+        initialValues={{
+          name: 'Escritório Central',
+          cnpj: '',
+          zipCode: '',
+          street: '',
+          number: '',
+          neighborhood: '',
+          city: '',
+          state: '',
+          type: 'escritorio',
+          status: 'active',
+          startDate: '',
+          endDate: '',
+          engineerName: '',
+          engineerPhone: '',
+          engineerEmail: '',
+          adminName: '',
+          adminPhone: '',
+          adminEmail: '',
+        }}
+      />,
+    )
     expect(screen.queryByLabelText(/início previsto/i)).not.toBeInTheDocument()
   })
 
   it('mostra campos de data quando o tipo é obra (padrão)', () => {
-    render(<UnitFormModal {...baseProps()} initialValues={{
-      name: 'UP Graça',
-      cnpj: '',
-      zipCode: '',
-      street: '',
-      number: '',
-      neighborhood: '',
-      city: '',
-      state: '',
-      type: 'obra',
-      status: 'active',
-      startDate: '',
-      endDate: '',
-      engineerName: '',
-      engineerPhone: '',
-      engineerEmail: '',
-      adminName: '',
-      adminPhone: '',
-      adminEmail: '',
-    }} />)
+    render(
+      <UnitFormModal
+        {...baseProps()}
+        initialValues={{
+          name: 'UP Graça',
+          cnpj: '',
+          zipCode: '',
+          street: '',
+          number: '',
+          neighborhood: '',
+          city: '',
+          state: '',
+          type: 'obra',
+          status: 'active',
+          startDate: '',
+          endDate: '',
+          engineerName: '',
+          engineerPhone: '',
+          engineerEmail: '',
+          adminName: '',
+          adminPhone: '',
+          adminEmail: '',
+        }}
+      />,
+    )
     expect(screen.getByLabelText(/início previsto/i)).toBeInTheDocument()
   })
 

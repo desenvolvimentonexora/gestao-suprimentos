@@ -4,18 +4,20 @@ import { UnitFormModal } from './UnitFormModal'
 import { UnitsTable } from './UnitsTable'
 import { useCreateUnit, useDeleteUnit, useUnitsList, useUpdateUnit } from './queries'
 import type { UnitFormValues, UnitStatus, UnitType } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface UnitsPageProps {
   tenantId: string
 }
 
 export function UnitsPage({ tenantId }: UnitsPageProps) {
+  const { t } = useTranslation('units')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<UnitStatus | null>(null)
   const [typeFilter, setTypeFilter] = useState<UnitType | null>(null)
-  const [formState, setFormState] = useState<{ mode: 'create' } | { mode: 'edit'; unitId: string } | null>(
-    null,
-  )
+  const [formState, setFormState] = useState<
+    { mode: 'create' } | { mode: 'edit'; unitId: string } | null
+  >(null)
 
   const unitsQuery = useUnitsList()
   const createUnit = useCreateUnit(tenantId)
@@ -23,9 +25,15 @@ export function UnitsPage({ tenantId }: UnitsPageProps) {
   const deleteUnit = useDeleteUnit()
 
   const units = unitsQuery.data ?? []
-  const filteredUnits = filterUnits(units, { search, status: statusFilter, type: typeFilter })
+  const filteredUnits = filterUnits(units, {
+    search,
+    status: statusFilter,
+    type: typeFilter,
+  })
   const editingUnit =
-    formState?.mode === 'edit' ? units.find((unit) => unit.id === formState.unitId) : undefined
+    formState?.mode === 'edit'
+      ? units.find((unit) => unit.id === formState.unitId)
+      : undefined
 
   function handleSubmit(values: UnitFormValues) {
     if (formState?.mode === 'edit') {
@@ -42,7 +50,9 @@ export function UnitsPage({ tenantId }: UnitsPageProps) {
     <div className="min-h-screen bg-bg">
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-2xl font-semibold text-on-primary">Unidades</h1>
+          <h1 className="text-2xl font-semibold text-on-primary">
+            {t('unitsPage.unidades')}
+          </h1>
         </div>
       </div>
 
