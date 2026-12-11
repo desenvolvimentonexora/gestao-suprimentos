@@ -1,0 +1,17 @@
+{
+  "actions": {
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "signOut": "Salir"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "vocabulary": {
+    "unit": "Unidad",
+    "request": "Solicitud",
+    "supplier": "Proveedor",
+    "material": "Material"
+  }
+}
