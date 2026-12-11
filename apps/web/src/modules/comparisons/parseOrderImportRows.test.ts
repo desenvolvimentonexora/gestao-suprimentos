@@ -17,7 +17,9 @@ const mapping: OrderImportColumnMapping = {
 function baseLookup(overrides: Partial<OrderImportLookup> = {}): OrderImportLookup {
   return {
     findComparisonByExternalRef: (ref) =>
-      ref === 'SOL-1' ? { comparisonId: 'c1', requestId: 'r1', unitId: 'u1', hasOrder: false } : null,
+      ref === 'SOL-1'
+        ? { comparisonId: 'c1', requestId: 'r1', unitId: 'u1', hasOrder: false }
+        : null,
     findUnitId: (name) => (name === 'UP Graça' ? 'u2' : null),
     findSupplierId: (name) => (name === 'Sika' ? 's1' : null),
     findMaterialId: () => 'm1',
@@ -29,8 +31,24 @@ function baseLookup(overrides: Partial<OrderImportLookup> = {}): OrderImportLook
 describe('parseOrderImportRows', () => {
   it('agrupa linhas da mesma SOL em um único pedido com vários itens', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '2026-10-01' },
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Tintas', Qtd: '5', Preço: '100', Entrega: '2026-10-01' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '2026-10-01',
+      },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Tintas',
+        Qtd: '5',
+        Preço: '100',
+        Entrega: '2026-10-01',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
@@ -80,7 +98,14 @@ describe('parseOrderImportRows', () => {
         orderNumber: 'PC-200',
         expectedDeliveryDate: null,
         items: [
-          { supplierId: 's1', materialId: 'm1', materialNameRaw: 'Argamassa', requestItemId: null, quantity: 10, unitPrice: 30 },
+          {
+            supplierId: 's1',
+            materialId: 'm1',
+            materialNameRaw: 'Argamassa',
+            requestItemId: null,
+            quantity: 10,
+            unitPrice: 30,
+          },
         ],
       },
     ])
@@ -88,8 +113,24 @@ describe('parseOrderImportRows', () => {
 
   it('agrupa pedido avulso pelo número do pedido antes da barra (mesmo padrão do ERP: "368 / 001")', () => {
     const rows = [
-      { Pedido: '368 / 001', Unidade: 'UP Graça', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
-      { Pedido: '368 / 002', Unidade: 'UP Graça', Fornecedor: 'Sika', Material: 'Tintas', Qtd: '5', Preço: '100', Entrega: '' },
+      {
+        Pedido: '368 / 001',
+        Unidade: 'UP Graça',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
+      {
+        Pedido: '368 / 002',
+        Unidade: 'UP Graça',
+        Fornecedor: 'Sika',
+        Material: 'Tintas',
+        Qtd: '5',
+        Preço: '100',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
@@ -102,41 +143,84 @@ describe('parseOrderImportRows', () => {
 
   it('reporta erro quando o pedido avulso não tem unidade encontrada', () => {
     const rows = [
-      { Pedido: 'PC-200', Unidade: 'Obra Inexistente', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        Pedido: 'PC-200',
+        Unidade: 'Obra Inexistente',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
 
     expect(result.successes).toEqual([])
-    expect(result.errors).toEqual([{ row: 1, reason: 'Unidade não encontrada: "Obra Inexistente".' }])
+    expect(result.errors).toEqual([
+      { row: 1, reason: 'Unidade não encontrada: "Obra Inexistente".' },
+    ])
   })
 
   it('reporta erro quando a comparação já tem um pedido importado', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
     const lookup = baseLookup({
-      findComparisonByExternalRef: () => ({ comparisonId: 'c1', requestId: 'r1', unitId: 'u1', hasOrder: true }),
+      findComparisonByExternalRef: () => ({
+        comparisonId: 'c1',
+        requestId: 'r1',
+        unitId: 'u1',
+        hasOrder: true,
+      }),
     })
 
     const result = parseOrderImportRows(rows, mapping, lookup)
 
-    expect(result.errors).toEqual([{ row: 1, reason: 'Pedido já importado para a SOL "SOL-1".' }])
+    expect(result.errors).toEqual([
+      { row: 1, reason: 'Pedido já importado para a SOL "SOL-1".' },
+    ])
   })
 
   it('reporta erro quando o fornecedor não é encontrado', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Desconhecida', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Desconhecida',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
 
-    expect(result.errors).toEqual([{ row: 1, reason: 'Fornecedor não encontrado: "Desconhecida".' }])
+    expect(result.errors).toEqual([
+      { row: 1, reason: 'Fornecedor não encontrado: "Desconhecida".' },
+    ])
   })
 
   it('reporta erro quando o número do pedido está vazio', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: '', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: '',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
@@ -146,8 +230,24 @@ describe('parseOrderImportRows', () => {
 
   it('reporta erro de quantidade e de preço unitário inválidos', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '0', Preço: '30', Entrega: '' },
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: 'abc', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '0',
+        Preço: '30',
+        Entrega: '',
+      },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: 'abc',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())
@@ -160,9 +260,20 @@ describe('parseOrderImportRows', () => {
 
   it('não gera erro quando o material não é encontrado — fica sem material vinculado, mas com o nome bruto da planilha preservado', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Item fora do catálogo', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Item fora do catálogo',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
-    const lookup = baseLookup({ findMaterialId: () => null, findRequestItemId: () => null })
+    const lookup = baseLookup({
+      findMaterialId: () => null,
+      findRequestItemId: () => null,
+    })
 
     const result = parseOrderImportRows(rows, mapping, lookup)
 
@@ -176,7 +287,15 @@ describe('parseOrderImportRows', () => {
 
   it('trata data de entrega em branco como null', () => {
     const rows = [
-      { SOL: 'SOL-1', Pedido: 'PC-100', Fornecedor: 'Sika', Material: 'Argamassa', Qtd: '10', Preço: '30', Entrega: '' },
+      {
+        SOL: 'SOL-1',
+        Pedido: 'PC-100',
+        Fornecedor: 'Sika',
+        Material: 'Argamassa',
+        Qtd: '10',
+        Preço: '30',
+        Entrega: '',
+      },
     ]
 
     const result = parseOrderImportRows(rows, mapping, baseLookup())

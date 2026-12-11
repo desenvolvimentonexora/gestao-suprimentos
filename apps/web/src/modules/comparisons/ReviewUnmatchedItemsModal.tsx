@@ -2,6 +2,7 @@ import { Modal, Spinner } from '../../components'
 import { ExtractedItemsReview } from './ExtractedItemsReview'
 import { useResolveUnmatchedQuotationItems, useUnmatchedQuotationItems } from './queries'
 import type { ComparisonRequestItemRow, ExtractedItemReview } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface ReviewUnmatchedItemsModalProps {
   isOpen: boolean
@@ -22,6 +23,7 @@ export function ReviewUnmatchedItemsModal({
   supplierName,
   requestItems,
 }: ReviewUnmatchedItemsModalProps) {
+  const { t } = useTranslation('comparisons')
   const unmatchedQuery = useUnmatchedQuotationItems(quotationId, isOpen)
   const resolveItems = useResolveUnmatchedQuotationItems(tenantId)
   const unmatchedItems = unmatchedQuery.data ?? []
@@ -45,18 +47,23 @@ export function ReviewUnmatchedItemsModal({
   }))
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={`Itens não identificados — ${supplierName}`}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('reviewUnmatchedItemsModal.title', { supplier: supplierName })}
+    >
       {unmatchedQuery.isLoading ? (
         <div className="flex justify-center py-6">
           <Spinner />
         </div>
       ) : unmatchedItems.length === 0 ? (
-        <p className="text-sm text-ink-muted">Nenhum item pendente de revisão.</p>
+        <p className="text-sm text-ink-muted">
+          {t('reviewUnmatchedItemsModal.nenhumItemPendenteDeRevisao')}
+        </p>
       ) : (
         <>
           <p className="mb-3 text-sm text-ink-muted">
-            A captura automática não conseguiu identificar estes itens com confiança suficiente. Selecione a que
-            item da SOL cada um corresponde antes de confirmar.
+            {t('reviewUnmatchedItemsModal.aCapturaAutomaticaNaoConseguiu')}
           </p>
           <ExtractedItemsReview
             items={reviewItems}

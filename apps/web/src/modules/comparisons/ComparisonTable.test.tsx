@@ -5,8 +5,20 @@ import { ComparisonTable } from './ComparisonTable'
 import type { ComparisonQuotationRow, ComparisonRequestItemRow } from './types'
 
 const requestItems: ComparisonRequestItemRow[] = [
-  { id: 'ri1', materialName: 'Argamassa', materialDescription: null, quantity: 20, unitOfMeasure: 'sc' },
-  { id: 'ri2', materialName: 'Tintas', materialDescription: null, quantity: 5, unitOfMeasure: 'lt' },
+  {
+    id: 'ri1',
+    materialName: 'Argamassa',
+    materialDescription: null,
+    quantity: 20,
+    unitOfMeasure: 'sc',
+  },
+  {
+    id: 'ri2',
+    materialName: 'Tintas',
+    materialDescription: null,
+    quantity: 5,
+    unitOfMeasure: 'lt',
+  },
 ]
 
 const sika: ComparisonQuotationRow = {
@@ -166,7 +178,9 @@ describe('ComparisonTable', () => {
     const { container } = render(<ComparisonTable {...baseProps()} />)
     const footerLabels = [...container.querySelectorAll('tbody tr td:first-child')]
       .map((cell) => cell.textContent)
-      .filter((text) => ['Frete', 'Total', 'Pagamento', 'Entrega (dias)'].includes(text ?? ''))
+      .filter((text) =>
+        ['Frete', 'Total', 'Pagamento', 'Entrega (dias)'].includes(text ?? ''),
+      )
     expect(footerLabels).toEqual(['Frete', 'Total', 'Pagamento', 'Entrega (dias)'])
   })
 
@@ -186,7 +200,9 @@ describe('ComparisonTable', () => {
       paymentTerms: null,
       deliveryDays: null,
       unmatchedItemsCount: 0,
-      prices: [{ requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 }],
+      prices: [
+        { requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 },
+      ],
     }
     render(<ComparisonTable {...baseProps()} quotations={[partial]} />)
     expect(screen.getByTestId('total-q3')).toHaveTextContent('—')
@@ -242,7 +258,9 @@ describe('ComparisonTable', () => {
       paymentTerms: null,
       deliveryDays: null,
       unmatchedItemsCount: 0,
-      prices: [{ requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 }],
+      prices: [
+        { requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 },
+      ],
     }
     render(<ComparisonTable {...baseProps()} quotations={[partial]} />)
     expect(screen.queryByText(/melhor preço combinado/i)).not.toBeInTheDocument()
@@ -251,7 +269,12 @@ describe('ComparisonTable', () => {
   it('chama onUpdateQuotationTerms ao editar o frete de um fornecedor', async () => {
     const user = userEvent.setup()
     const onUpdateQuotationTerms = vi.fn()
-    render(<ComparisonTable {...baseProps()} onUpdateQuotationTerms={onUpdateQuotationTerms} />)
+    render(
+      <ComparisonTable
+        {...baseProps()}
+        onUpdateQuotationTerms={onUpdateQuotationTerms}
+      />,
+    )
 
     const freightInput = screen.getByLabelText(/frete sika/i)
     await user.clear(freightInput)
@@ -267,7 +290,9 @@ describe('ComparisonTable', () => {
 
   it('mostra Frete, Pagamento e Entrega como texto (sem input) quando isEditable é false', () => {
     const withValues = { ...sika, freight: 50, paymentTerms: '30 dias', deliveryDays: 5 }
-    render(<ComparisonTable {...baseProps()} quotations={[withValues]} isEditable={false} />)
+    render(
+      <ComparisonTable {...baseProps()} quotations={[withValues]} isEditable={false} />,
+    )
 
     expect(screen.queryByLabelText(/frete sika/i)).not.toBeInTheDocument()
     expect(screen.queryByLabelText(/pagamento sika/i)).not.toBeInTheDocument()
@@ -301,7 +326,11 @@ describe('ComparisonTable', () => {
     const onReviewUnmatchedItems = vi.fn()
     const withUnmatched = { ...sika, unmatchedItemsCount: 2 }
     render(
-      <ComparisonTable {...baseProps()} quotations={[withUnmatched, votorantim]} onReviewUnmatchedItems={onReviewUnmatchedItems} />,
+      <ComparisonTable
+        {...baseProps()}
+        quotations={[withUnmatched, votorantim]}
+        onReviewUnmatchedItems={onReviewUnmatchedItems}
+      />,
     )
 
     const warning = screen.getByText('2 itens não identificados')

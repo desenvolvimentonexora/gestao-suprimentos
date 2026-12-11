@@ -20,7 +20,11 @@ export function PendingReleaseSection() {
         releaseComparison.mutate({ comparisonId, decision: 'released' })
       }}
       onReject={(comparisonId, reason) => {
-        releaseComparison.mutate({ comparisonId, decision: 'rejected', rejectionReason: reason })
+        releaseComparison.mutate({
+          comparisonId,
+          decision: 'rejected',
+          rejectionReason: reason,
+        })
       }}
       onRequestFinancialCharge={(comparisonId) =>
         setFinancialChargeRequested.mutate({ comparisonId, value: true })

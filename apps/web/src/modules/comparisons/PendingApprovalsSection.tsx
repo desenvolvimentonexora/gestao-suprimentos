@@ -12,7 +12,11 @@ export function PendingApprovalsSection() {
         decideComparison.mutate({ comparisonId, decision: 'approved' })
       }}
       onReject={(comparisonId, reason) => {
-        decideComparison.mutate({ comparisonId, decision: 'rejected', rejectionReason: reason })
+        decideComparison.mutate({
+          comparisonId,
+          decision: 'rejected',
+          rejectionReason: reason,
+        })
       }}
       isSubmitting={decideComparison.isPending}
     />

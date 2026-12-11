@@ -3,8 +3,20 @@ import { getCheapestQuotationId, getQuotationTotal } from './combinedPrice'
 import type { ComparisonQuotationRow, ComparisonRequestItemRow } from './types'
 
 const requestItems: ComparisonRequestItemRow[] = [
-  { id: 'ri1', materialName: 'Argamassa', materialDescription: null, quantity: 20, unitOfMeasure: 'sc' },
-  { id: 'ri2', materialName: 'Tintas', materialDescription: null, quantity: 5, unitOfMeasure: 'lt' },
+  {
+    id: 'ri1',
+    materialName: 'Argamassa',
+    materialDescription: null,
+    quantity: 20,
+    unitOfMeasure: 'sc',
+  },
+  {
+    id: 'ri2',
+    materialName: 'Tintas',
+    materialDescription: null,
+    quantity: 5,
+    unitOfMeasure: 'lt',
+  },
 ]
 
 const sika: ComparisonQuotationRow = {
@@ -40,7 +52,9 @@ const partial: ComparisonQuotationRow = {
   paymentTerms: null,
   deliveryDays: null,
   unmatchedItemsCount: 0,
-  prices: [{ requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 }],
+  prices: [
+    { requestItemId: 'ri1', quotationItemId: 'qi5', unitPrice: 10, leadTimeDays: 5 },
+  ],
 }
 
 describe('getQuotationTotal', () => {
@@ -74,6 +88,8 @@ describe('getCheapestQuotationId', () => {
 
   it('retorna null quando nenhum fornecedor cotou todos os itens ou todos estão excluídos', () => {
     expect(getCheapestQuotationId(requestItems, [partial], [])).toBeNull()
-    expect(getCheapestQuotationId(requestItems, [sika, votorantim], ['q1', 'q2'])).toBeNull()
+    expect(
+      getCheapestQuotationId(requestItems, [sika, votorantim], ['q1', 'q2']),
+    ).toBeNull()
   })
 })

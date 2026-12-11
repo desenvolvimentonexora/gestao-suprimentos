@@ -10,6 +10,7 @@ import {
   useUploadQuotationAttachment,
 } from './queries'
 import type { ComparisonRequestItemRow, ExtractedItemReview } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface ImportQuotationPdfModalProps {
   isOpen: boolean
@@ -40,6 +41,7 @@ export function ImportQuotationPdfModal({
   comparisonId,
   requestItems,
 }: ImportQuotationPdfModalProps) {
+  const { t } = useTranslation('comparisons')
   const [step, setStep] = useState<Step>({ name: 'pick-supplier' })
   const [supplierId, setSupplierId] = useState('')
 
@@ -75,7 +77,8 @@ export function ImportQuotationPdfModal({
     } catch (error) {
       setStep({
         name: 'error',
-        message: error instanceof Error ? error.message : 'Falha ao processar o PDF.',
+        message:
+          error instanceof Error ? error.message : t('importQuotationPdfModal.failed'),
       })
     }
   }
@@ -92,12 +95,16 @@ export function ImportQuotationPdfModal({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Adicionar cotação por PDF">
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t('importQuotationPdfModal.adicionarCotacaoPorPdf')}
+    >
       {step.name === 'pick-supplier' && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
             <label htmlFor="pdf-supplier" className="text-sm font-medium text-ink">
-              Fornecedor
+              {t('importQuotationPdfModal.fornecedor')}
             </label>
             <select
               id="pdf-supplier"
@@ -105,7 +112,7 @@ export function ImportQuotationPdfModal({
               onChange={(e) => setSupplierId(e.target.value)}
               className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
             >
-              <option value="">Selecione…</option>
+              <option value="">{t('importQuotationPdfModal.selecione')}</option>
               {(suppliersQuery.data ?? []).map((supplier) => (
                 <option key={supplier.id} value={supplier.id}>
                   {supplier.name}
@@ -115,7 +122,7 @@ export function ImportQuotationPdfModal({
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="pdf-file" className="text-sm font-medium text-ink">
-              PDF do orçamento
+              {t('importQuotationPdfModal.pdfDoOrcamento')}
             </label>
             <input
               id="pdf-file"
@@ -131,7 +138,9 @@ export function ImportQuotationPdfModal({
       {step.name === 'extracting' && (
         <div className="flex flex-col items-center gap-3 py-6">
           <Spinner />
-          <p className="text-sm text-ink-muted">Extraindo dados do PDF…</p>
+          <p className="text-sm text-ink-muted">
+            {t('importQuotationPdfModal.extraindoDadosDoPdf')}
+          </p>
         </div>
       )}
 
@@ -151,7 +160,7 @@ export function ImportQuotationPdfModal({
         <div className="flex flex-col gap-3">
           <p className="text-sm text-accent">{step.message}</p>
           <Button variant="secondary" onClick={() => setStep({ name: 'pick-supplier' })}>
-            Tentar novamente
+            {t('importQuotationPdfModal.tentarNovamente')}
           </Button>
         </div>
       )}

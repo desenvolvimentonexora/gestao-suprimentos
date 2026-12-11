@@ -3,11 +3,23 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { OrderImportMappingForm } from './OrderImportMappingForm'
 
-const columns = ['SOL', 'Pedido', 'Unidade', 'Fornecedor', 'Material', 'Código', 'Qtd', 'Preço', 'Entrega']
+const columns = [
+  'SOL',
+  'Pedido',
+  'Unidade',
+  'Fornecedor',
+  'Material',
+  'Código',
+  'Qtd',
+  'Preço',
+  'Entrega',
+]
 
 describe('OrderImportMappingForm', () => {
   it('lista as colunas encontradas em cada campo obrigatório', () => {
-    render(<OrderImportMappingForm columns={columns} onConfirm={vi.fn()} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm columns={columns} onConfirm={vi.fn()} onCancel={vi.fn()} />,
+    )
     expect(screen.getByLabelText('N° da SOL')).toBeInTheDocument()
     expect(screen.getByLabelText('N° do pedido')).toBeInTheDocument()
     expect(screen.getByLabelText('Fornecedor')).toBeInTheDocument()
@@ -17,7 +29,9 @@ describe('OrderImportMappingForm', () => {
   })
 
   it('mostra os campos opcionais de código do insumo, unidade e data de entrega', () => {
-    render(<OrderImportMappingForm columns={columns} onConfirm={vi.fn()} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm columns={columns} onConfirm={vi.fn()} onCancel={vi.fn()} />,
+    )
     expect(screen.getByLabelText('Código do insumo')).toBeInTheDocument()
     expect(screen.getByLabelText('Unidade')).toBeInTheDocument()
     expect(screen.getByLabelText('Data prevista de entrega')).toBeInTheDocument()
@@ -50,19 +64,35 @@ describe('OrderImportMappingForm', () => {
   it('exige que os campos obrigatórios sejam mapeados (SOL e Unidade ficam de fora — nenhum dos dois é obrigatório sozinho)', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<OrderImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm
+        columns={columns}
+        onConfirm={onConfirm}
+        onCancel={vi.fn()}
+      />,
+    )
 
     await user.click(screen.getByRole('button', { name: /confirmar mapeamento/i }))
 
-    expect(await screen.findAllByText('Selecione a coluna correspondente.')).toHaveLength(4)
-    expect(screen.getByText('Mapeie pelo menos o material ou o código do insumo.')).toBeInTheDocument()
+    expect(await screen.findAllByText('Selecione a coluna correspondente.')).toHaveLength(
+      4,
+    )
+    expect(
+      screen.getByText('Mapeie pelo menos o material ou o código do insumo.'),
+    ).toBeInTheDocument()
     expect(onConfirm).not.toHaveBeenCalled()
   })
 
   it('aceita mapear só o código do insumo quando não há coluna de material genérico', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<OrderImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm
+        columns={columns}
+        onConfirm={onConfirm}
+        onCancel={vi.fn()}
+      />,
+    )
 
     await user.selectOptions(screen.getByLabelText('N° do pedido'), 'Pedido')
     await user.selectOptions(screen.getByLabelText('Fornecedor'), 'Fornecedor')
@@ -87,7 +117,13 @@ describe('OrderImportMappingForm', () => {
   it('confirma o mapeamento preenchido', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<OrderImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm
+        columns={columns}
+        onConfirm={onConfirm}
+        onCancel={vi.fn()}
+      />,
+    )
 
     await user.selectOptions(screen.getByLabelText('N° da SOL'), 'SOL')
     await user.selectOptions(screen.getByLabelText('N° do pedido'), 'Pedido')
@@ -113,7 +149,13 @@ describe('OrderImportMappingForm', () => {
   it('confirma pedido avulso sem SOL, mapeando a unidade da própria planilha', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<OrderImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <OrderImportMappingForm
+        columns={columns}
+        onConfirm={onConfirm}
+        onCancel={vi.fn()}
+      />,
+    )
 
     await user.selectOptions(screen.getByLabelText('N° do pedido'), 'Pedido')
     await user.selectOptions(screen.getByLabelText('Unidade'), 'Unidade')

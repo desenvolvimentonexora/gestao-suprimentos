@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export interface ComparisonNotesProps {
   notes: string | null
@@ -6,12 +7,16 @@ export interface ComparisonNotesProps {
 }
 
 export function ComparisonNotes({ notes, onUpdateNotes }: ComparisonNotesProps) {
+  const { t } = useTranslation('comparisons')
   const [draft, setDraft] = useState(notes ?? '')
 
   return (
     <div className="flex flex-col gap-1 rounded-md border border-line bg-surface p-4">
-      <label htmlFor="comparison-notes" className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-        Observações
+      <label
+        htmlFor="comparison-notes"
+        className="text-xs font-medium uppercase tracking-wide text-ink-muted"
+      >
+        {t('comparisonNotes.observacoes')}
       </label>
       <textarea
         id="comparison-notes"
