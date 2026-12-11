@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { LanguageSwitcher, ModuleCard, ModuleGrid, UserMenu } from '../../components'
 import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { useSettings } from '../../core/config'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
@@ -59,6 +59,10 @@ export function SuprimentosPage({
         </h1>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
             aria-label={t('nav.openSupport')}
@@ -75,7 +79,6 @@ export function SuprimentosPage({
             {t('nav.backToSectors')}
           </Link>
           <UserMenu
-            onLocaleChange={(next) => changeLocale.mutate(next)}
             userName={fullName}
             onSignOut={onSignOut}
             triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/20 text-on-primary hover:bg-black/30"

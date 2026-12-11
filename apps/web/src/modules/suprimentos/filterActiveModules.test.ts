@@ -29,6 +29,10 @@ describe('filterActiveModules', () => {
 
   it('mostra todos os módulos com rota quando todos estão na lista ativa', () => {
     const result = filterActiveModules(items, ['agenda-fornecedores', 'documentos'])
-    expect(result.map((item) => item.id)).toEqual(['agenda-fornecedores', 'documentos', 'gerador-fretes'])
+    expect(result.map((item) => item.id)).toEqual([
+      'agenda-fornecedores',
+      'documentos',
+      'gerador-fretes',
+    ])
   })
 })

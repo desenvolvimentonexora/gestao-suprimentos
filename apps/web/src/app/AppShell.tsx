@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { UserMenu } from '../components'
+import { LanguageSwitcher, UserMenu } from '../components'
 import { useChangeLocale } from '../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../modules/tasks/TaskBoardContainer'
 
@@ -73,6 +73,10 @@ export function AppShell({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
             aria-label={t('nav.openSupport')}
@@ -93,11 +97,7 @@ export function AppShell({
           )}
         </div>
 
-        <UserMenu
-          onLocaleChange={(next) => changeLocale.mutate(next)}
-          userName={userName}
-          onSignOut={onSignOut}
-        >
+        <UserMenu userName={userName} onSignOut={onSignOut}>
           {(closeMenu) => (
             <>
               {isAdmin && (

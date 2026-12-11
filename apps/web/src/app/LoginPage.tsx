@@ -3,7 +3,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
-import { Button, Input, PasswordInput } from '../components'
+import { Button, Input, LanguageSwitcher, PasswordInput } from '../components'
+import { setLocale } from '../core/i18n'
 import { resetPasswordForEmail, signInWithPassword } from '../core/auth'
 import type { Brand } from '../core/config'
 
@@ -170,7 +171,11 @@ export function LoginPage({ brand, onLoginSuccess }: LoginPageProps) {
   return (
     <div className="flex min-h-screen flex-col sm:flex-row">
       <LoginPanel brand={brand} />
-      <div className="flex flex-1 items-center justify-center bg-bg px-6 py-10">
+      <div className="relative flex flex-1 items-center justify-center bg-bg px-6 py-10">
+        <LanguageSwitcher
+          className="absolute right-4 top-4"
+          onChange={(next) => void setLocale(next)}
+        />
         <div className="w-full max-w-[380px]">
           {mode === 'login' && (
             <>

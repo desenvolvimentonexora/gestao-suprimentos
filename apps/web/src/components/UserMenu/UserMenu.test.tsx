@@ -65,22 +65,4 @@ describe('UserMenu', () => {
     expect(onExtraClick).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('menuitem', { name: 'Item extra' })).not.toBeInTheDocument()
   })
-
-  it('mostra o seletor de idioma só quando onLocaleChange é informado e avisa a escolha', async () => {
-    const onLocaleChange = vi.fn()
-    const { rerender } = render(<UserMenu userName="Marcelo" onSignOut={vi.fn()} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo' }))
-    expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
-
-    rerender(
-      <UserMenu userName="Marcelo" onSignOut={vi.fn()} onLocaleChange={onLocaleChange} />,
-    )
-    expect(screen.getByRole('menuitemradio', { name: /Português/ })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    )
-
-    await userEvent.click(screen.getByRole('menuitemradio', { name: 'English' }))
-    expect(onLocaleChange).toHaveBeenCalledWith('en')
-  })
 })

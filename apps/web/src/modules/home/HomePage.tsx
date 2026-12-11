@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Paperclip } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { LanguageSwitcher, ModuleCard, ModuleGrid, UserMenu } from '../../components'
 import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { sectorRegistry } from '../registry'
@@ -43,6 +43,10 @@ export function HomePage({
           className="h-10 w-auto object-contain brightness-0 invert"
         />
         <div className="flex items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
             aria-label={t('nav.openSupport')}
@@ -53,7 +57,6 @@ export function HomePage({
             {t('nav.support')}
           </button>
           <UserMenu
-            onLocaleChange={(next) => changeLocale.mutate(next)}
             userName={fullName}
             onSignOut={onSignOut}
             triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/20 text-on-primary hover:bg-black/30"
