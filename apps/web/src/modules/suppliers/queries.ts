@@ -30,6 +30,7 @@ import {
 } from './api'
 import type { SupplierFormValues } from './SupplierFormModal'
 import type { SupplierFilter } from './api'
+import type { MaterialFormValues } from './types'
 
 export function useCategories() {
   return useQuery({ queryKey: ['supply-categories'], queryFn: fetchCategories })
@@ -149,15 +150,7 @@ export function useCreateMaterial(tenantId: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({
-      name,
-      categoryId,
-      icon,
-    }: {
-      name: string
-      categoryId: string
-      icon: string
-    }) => createMaterial(tenantId, name, categoryId, icon),
+    mutationFn: (values: MaterialFormValues) => createMaterial(tenantId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['materials'] })
     },
@@ -173,7 +166,7 @@ export function useUpdateMaterial() {
       values,
     }: {
       materialId: string
-      values: { name: string; categoryId: string; icon: string }
+      values: MaterialFormValues
     }) => updateMaterial(materialId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['materials'] })

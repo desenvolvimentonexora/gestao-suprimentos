@@ -22,6 +22,8 @@ function baseProps() {
     onSelectMaterial: vi.fn(),
     onCreateMaterial: vi.fn(),
     onUpdateMaterial: vi.fn(),
+    onSuggestTranslations: vi.fn().mockResolvedValue([]),
+    onSaveTranslations: vi.fn().mockResolvedValue(undefined),
     onDeleteMaterial: vi.fn(),
     materialSearch: '',
     showNewForm: false,
@@ -63,7 +65,12 @@ describe('MaterialColumn', () => {
     await userEvent.selectOptions(screen.getByLabelText('Categoria'), 'c1')
     await userEvent.click(screen.getByRole('button', { name: 'Criar material' }))
 
-    expect(props.onCreateMaterial).toHaveBeenCalledWith('Cabo de Aço', 'c1', 'zap')
+    expect(props.onCreateMaterial).toHaveBeenCalledWith({
+      name: 'Cabo de Aço',
+      categoryId: 'c1',
+      icon: 'zap',
+      translation: { enabled: false, en: '', es: '', keepSource: false },
+    })
     expect(props.onCloseNewForm).toHaveBeenCalledTimes(1)
   })
 
@@ -95,12 +102,12 @@ describe('MaterialColumn', () => {
     await userEvent.type(nameInput, 'Cimento CP-II')
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
 
-    expect(props.onUpdateMaterial).toHaveBeenCalledWith(
-      'm1',
-      'Cimento CP-II',
-      'c1',
-      'layers',
-    )
+    expect(props.onUpdateMaterial).toHaveBeenCalledWith('m1', {
+      name: 'Cimento CP-II',
+      categoryId: 'c1',
+      icon: 'layers',
+      translation: { enabled: false, en: '', es: '', keepSource: false },
+    })
   })
 
   it('chama onOpenReport ao clicar no botão de relatório', async () => {

@@ -193,5 +193,25 @@
     "nenhumaEmpresaAtivaEncontradaPara": "No se encontró ninguna empresa activa para este rubro.",
     "continuarCadastro": "Continuar registro",
     "cadastrar": "Registrar"
+  },
+  "materialTranslation": {
+    "translateThis": "Traducir este material",
+    "nameEn": "Nombre en inglés",
+    "nameEs": "Nombre en español",
+    "suggest": "Sugerir traducción",
+    "suggesting": "Generando sugerencias…",
+    "stale": "El nombre cambió desde la última traducción. Genere una nueva sugerencia o edite los campos; si no los modifica, la traducción anterior seguirá marcada como desactualizada.",
+    "staleBadge": "Traducción desactualizada",
+    "translateSelected": "Traducir seleccionados ({{count}})",
+    "selectMaterial": "Seleccionar {{name}}",
+    "modalTitle": "Traducir materiales",
+    "modalIntro": "Revise las sugerencias antes de guardar. Las medidas, códigos y unidades deben quedar iguales al original.",
+    "warningTokens": "Medida o código distinto del original ({{tokens}}). Verifique antes de guardar.",
+    "warningMissing": "La IA no devolvió traducción para este ítem; se mantuvo el nombre original.",
+    "confirm": "Guardar traducciones",
+    "cancel": "Cancelar",
+    "failed": "No fue posible generar las traducciones. Inténtelo de nuevo.",
+    "nameEnOf": "Nombre en inglés de {{name}}",
+    "nameEsOf": "Nombre en español de {{name}}"
   }
 }

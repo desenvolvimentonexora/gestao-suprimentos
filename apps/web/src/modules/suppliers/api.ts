@@ -3,6 +3,8 @@ import type { SupplierFormValues } from './SupplierFormModal'
 import type {
   CategoryRow,
   CompanyCandidate,
+  MaterialFormValues,
+  MaterialTranslationSuggestion,
   ContactInfo,
   MaterialRow,
   MaterialVariantRow,
@@ -30,18 +32,23 @@ async function edgeFunctionErrorMessage(error: unknown): Promise<string> {
 export async function fetchCategories(): Promise<CategoryRow[]> {
   const { data, error } = await supabase
     .from('supply_categories')
-    .select('id, name, slug, icon')
+    .select('id, name, slug, icon, name_i18n')
     .is('deleted_at', null)
     .order('name')
 
   if (error) throw error
-  return data
+  return data.map((row) => ({
+    ...row,
+    name_i18n: row.name_i18n as Record<string, string> | null,
+  }))
 }
 
 export async function fetchMaterials(): Promise<MaterialRow[]> {
   const { data, error } = await supabase
     .from('materials')
-    .select('id, name, category_id, icon, material_variants(supplier_materials(count))')
+    .select(
+      'id, name, category_id, icon, translate_enabled, name_i18n, name_i18n_source, material_variants(supplier_materials(count))',
+    )
     .is('deleted_at', null)
     .order('name')
 
@@ -50,6 +57,9 @@ export async function fetchMaterials(): Promise<MaterialRow[]> {
   return data.map((row) => ({
     id: row.id,
     name: row.name,
+    translate_enabled: row.translate_enabled,
+    name_i18n: row.name_i18n as Record<string, string> | null,
+    name_i18n_source: row.name_i18n_source,
     categoryId: row.category_id,
     icon: row.icon,
     supplierCount: row.material_variants.reduce(
@@ -59,9 +69,50 @@ export async function fetchMaterials(): Promise<MaterialRow[]> {
   }))
 }
 
+// Colunas de tradução do material. `name` continua canônico (importação de SOL,
+// casamento de PC do ERP); a tradução só serve para exibição.
+function translationColumns(values: MaterialFormValues) {
+  const translation = values.translation
+  if (!translation) return {}
+  if (!translation.enabled) return { translate_enabled: false }
+  const nameI18n = { en: translation.en.trim(), es: translation.es.trim() }
+  return {
+    translate_enabled: true,
+    name_i18n: nameI18n,
+    // Sem mexer na tradução, a base antiga permanece e a tradução segue marcada como desatualizada.
+    ...(translation.keepSource ? {} : { name_i18n_source: values.name }),
+  }
+}
+
+export async function translateMaterials(
+  items: { id: string; name: string }[],
+): Promise<MaterialTranslationSuggestion[]> {
+  const { data, error } = await supabase.functions.invoke('translate-material', {
+    body: { items },
+  })
+  if (error) throw new Error(await edgeFunctionErrorMessage(error))
+  return (data as { results: MaterialTranslationSuggestion[] }).results
+}
+
+export async function saveMaterialTranslations(
+  rows: { id: string; name: string; en: string; es: string }[],
+): Promise<void> {
+  for (const row of rows) {
+    const { error } = await supabase
+      .from('materials')
+      .update({
+        translate_enabled: true,
+        name_i18n: { en: row.en, es: row.es },
+        name_i18n_source: row.name,
+      })
+      .eq('id', row.id)
+    if (error) throw error
+  }
+}
+
 export async function updateMaterial(
   materialId: string,
-  values: { name: string; categoryId: string; icon: string },
+  values: MaterialFormValues,
 ): Promise<void> {
   const { error } = await supabase
     .from('materials')
@@ -69,6 +120,7 @@ export async function updateMaterial(
       name: values.name,
       category_id: values.categoryId,
       icon: values.icon,
+      ...translationColumns(values),
     })
     .eq('id', materialId)
   if (error) throw error
@@ -469,17 +521,16 @@ async function writeSupplierRelations(
 
 export async function createMaterial(
   tenantId: string,
-  name: string,
-  categoryId: string,
-  icon: string,
+  values: MaterialFormValues,
 ): Promise<MaterialRow> {
   const { data, error } = await supabase
     .from('materials')
     .insert({
       tenant_id: tenantId,
-      name,
-      category_id: categoryId,
-      icon,
+      name: values.name,
+      category_id: values.categoryId,
+      icon: values.icon,
+      ...translationColumns(values),
     })
     .select('id, name, category_id, icon')
     .single()

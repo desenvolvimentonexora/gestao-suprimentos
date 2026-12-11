@@ -193,5 +193,25 @@
     "phoneFound": "Telefone encontrado: {{phone}}",
     "noPhone": "Sem telefone público encontrado — pode preencher manualmente no cadastro.",
     "register": "Cadastrar"
+  },
+  "materialTranslation": {
+    "translateThis": "Traduzir este material",
+    "nameEn": "Nome em inglês",
+    "nameEs": "Nome em espanhol",
+    "suggest": "Sugerir tradução",
+    "suggesting": "Gerando sugestões…",
+    "stale": "O nome mudou desde a última tradução. Gere uma nova sugestão ou edite os campos; se não mexer, a tradução antiga continua marcada como desatualizada.",
+    "staleBadge": "Tradução desatualizada",
+    "translateSelected": "Traduzir selecionados ({{count}})",
+    "selectMaterial": "Selecionar {{name}}",
+    "modalTitle": "Traduzir materiais",
+    "modalIntro": "Revise as sugestões antes de salvar. Medidas, códigos e unidades devem ficar iguais ao original.",
+    "warningTokens": "Medida ou código diferente do original ({{tokens}}). Confira antes de salvar.",
+    "warningMissing": "A IA não devolveu tradução para este item; o nome original foi mantido.",
+    "confirm": "Salvar traduções",
+    "cancel": "Cancelar",
+    "failed": "Não foi possível gerar as traduções. Tente novamente.",
+    "nameEnOf": "Nome em inglês de {{name}}",
+    "nameEsOf": "Nome em espanhol de {{name}}"
   }
 }

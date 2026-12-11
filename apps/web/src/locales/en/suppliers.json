@@ -193,5 +193,25 @@
     "nenhumaEmpresaAtivaEncontradaPara": "No active company found for this line of business.",
     "continuarCadastro": "Continue registration",
     "cadastrar": "Register"
+  },
+  "materialTranslation": {
+    "translateThis": "Translate this material",
+    "nameEn": "English name",
+    "nameEs": "Spanish name",
+    "suggest": "Suggest translation",
+    "suggesting": "Generating suggestions…",
+    "stale": "The name changed since the last translation. Generate a new suggestion or edit the fields; if you leave them, the old translation stays flagged as outdated.",
+    "staleBadge": "Outdated translation",
+    "translateSelected": "Translate selected ({{count}})",
+    "selectMaterial": "Select {{name}}",
+    "modalTitle": "Translate materials",
+    "modalIntro": "Review the suggestions before saving. Measurements, codes and units must match the original.",
+    "warningTokens": "Measurement or code differs from the original ({{tokens}}). Check before saving.",
+    "warningMissing": "The AI returned no translation for this item; the original name was kept.",
+    "confirm": "Save translations",
+    "cancel": "Cancel",
+    "failed": "Could not generate the translations. Please try again.",
+    "nameEnOf": "English name of {{name}}",
+    "nameEsOf": "Spanish name of {{name}}"
   }
 }

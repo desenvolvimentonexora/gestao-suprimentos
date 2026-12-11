@@ -1,5 +1,7 @@
 import { getIconComponent } from './iconMap'
 import type { CategoryRow } from './types'
+import { useLocale } from '../../core/i18n'
+import { getDisplayName } from '../../lib/displayName'
 import { useTranslation } from 'react-i18next'
 
 export interface CategoryColumnProps {
@@ -46,6 +48,7 @@ export function CategoryColumn({
   onSelect,
 }: CategoryColumnProps) {
   const { t } = useTranslation('suppliers')
+  const locale = useLocale()
   return (
     <div className="flex flex-col gap-1">
       <CategoryItem
@@ -57,7 +60,7 @@ export function CategoryColumn({
       {categories.map((category) => (
         <CategoryItem
           key={category.id}
-          label={category.name}
+          label={getDisplayName(category, locale)}
           icon={category.icon}
           selected={selectedCategoryId === category.id}
           onClick={() => onSelect(category.id)}

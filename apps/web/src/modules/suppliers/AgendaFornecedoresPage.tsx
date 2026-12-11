@@ -1,5 +1,7 @@
 import { i18n } from '../../core/i18n'
 import { useEffect, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { saveMaterialTranslations, translateMaterials } from './api'
 import { Button, Toast, type ToastVariant } from '../../components'
 import { useSettings, useVocabulary } from '../../core/config'
 import { CategoryColumn } from './CategoryColumn'
@@ -85,6 +87,7 @@ export function AgendaFornecedoresPage({
   const categoriesQuery = useCategories()
   const materialsQuery = useMaterials()
   const materialVariantsQuery = useMaterialVariants()
+  const queryClient = useQueryClient()
   const createMaterial = useCreateMaterial(tenantId)
   const createMaterialVariant = useCreateMaterialVariant(tenantId)
   const deleteMaterialVariant = useDeleteMaterialVariant()
@@ -185,12 +188,15 @@ export function AgendaFornecedoresPage({
               selectedCategoryId={selectedCategoryId}
               selectedMaterialId={selectedMaterialId}
               onSelectMaterial={selectMaterial}
-              onCreateMaterial={(name, categoryId, icon) =>
-                createMaterial.mutate({ name, categoryId, icon })
+              onCreateMaterial={(values) => createMaterial.mutate(values)}
+              onUpdateMaterial={(materialId, values) =>
+                updateMaterial.mutate({ materialId, values })
               }
-              onUpdateMaterial={(materialId, name, categoryId, icon) =>
-                updateMaterial.mutate({ materialId, values: { name, categoryId, icon } })
-              }
+              onSuggestTranslations={translateMaterials}
+              onSaveTranslations={async (rows) => {
+                await saveMaterialTranslations(rows)
+                await queryClient.invalidateQueries({ queryKey: ['materials'] })
+              }}
               onDeleteMaterial={(materialId) => deleteMaterial.mutate(materialId)}
               materialSearch={materialSearch}
               showNewForm={showNewMaterialForm}
