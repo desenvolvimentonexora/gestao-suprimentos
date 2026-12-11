@@ -7,6 +7,7 @@ import { describeError } from '../_shared/errors.ts'
 import {
   buildBlockedReason,
   buildDispatchEmail,
+  type EmailLocale,
   buildSendFailureReason,
   formatRequestNumber,
   groupItemsBySupplier,
@@ -165,15 +166,25 @@ async function fetchSuppliersForMaterial(
     .filter((row): row is SupplierEmailOption => Boolean(row.email))
 }
 
-async function fetchUnitLabel(adminClient: SupabaseClient, tenantId: string): Promise<string> {
+const BASE_UNIT_LABEL: Record<EmailLocale, string> = { 'pt-BR': 'Unidade', en: 'Unit', es: 'Unidad' }
+
+// Idioma base do tenant + rótulo de unidade nesse idioma (sobrescrita do tenant,
+// formato por idioma ou plano antigo = pt-BR; senão o texto base do idioma).
+async function fetchEmailSettings(
+  adminClient: SupabaseClient,
+  tenantId: string,
+): Promise<{ locale: EmailLocale; unitLabel: string }> {
   const { data, error } = await adminClient
     .from('settings')
-    .select('vocabulary')
+    .select('vocabulary, default_locale')
     .eq('tenant_id', tenantId)
     .single()
   if (error) throw error
-  const vocabulary = data.vocabulary as { unit?: string } | null
-  return vocabulary?.unit ?? 'Obra'
+  const locale = (['pt-BR', 'en', 'es'].includes(data.default_locale) ? data.default_locale : 'pt-BR') as EmailLocale
+  const vocabulary = (data.vocabulary ?? {}) as Record<string, unknown>
+  const isNested = Object.values(vocabulary).some((value) => typeof value === 'object' && value !== null)
+  const overrides = (isNested ? vocabulary[locale] : locale === 'pt-BR' ? vocabulary : {}) as { unit?: string } | undefined
+  return { locale, unitLabel: overrides?.unit?.trim() || BASE_UNIT_LABEL[locale] }
 }
 
 async function sendDispatchEmails(
@@ -226,7 +237,7 @@ async function attemptAutoDispatch(
   reviewerId: string,
 ): Promise<{ dispatched: boolean }> {
   const request = await fetchRequestForDispatch(adminClient, requestId)
-  const unitLabel = await fetchUnitLabel(adminClient, request.tenantId)
+  const { locale, unitLabel } = await fetchEmailSettings(adminClient, request.tenantId)
 
   const uniqueMaterialIds = [...new Set(request.items.map((item) => item.materialId))]
   const supplierListsByMaterial = await Promise.all(
@@ -249,6 +260,7 @@ async function attemptAutoDispatch(
 
   const emails = groupResult.groups.map((group) =>
     buildDispatchEmail(group, {
+      locale,
       requestNumber: request.requestNumber,
       unitLabel,
       unitName: request.unitName,

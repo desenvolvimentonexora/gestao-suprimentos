@@ -126,3 +126,14 @@ Deno.test('buildDispatchEmail usa "a definir" quando não há prazo', () => {
   )
   assertEquals(email.body.includes('a definir'), true)
 })
+
+Deno.test('buildDispatchEmail respeita o idioma base do tenant (en e es)', () => {
+  const group = { supplierId: 'sup-a', supplierName: 'Fornecedor A', email: 'a@example.com', items: [cimento] }
+  const context = { requestNumber: '1243', unitLabel: 'Site', unitName: 'Depósito', neededBy: null }
+  const en = buildDispatchEmail(group, { ...context, locale: 'en' as const })
+  assertEquals(en.subject, 'Quote — 1243')
+  assertEquals(en.body.includes('to be defined'), true)
+  const es = buildDispatchEmail(group, { ...context, locale: 'es' as const })
+  assertEquals(es.subject, 'Cotización — 1243')
+  assertEquals(es.body.includes('por definir'), true)
+})

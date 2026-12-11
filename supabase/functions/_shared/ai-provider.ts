@@ -1,4 +1,5 @@
 import Anthropic from 'https://esm.sh/@anthropic-ai/sdk@0.32.1'
+import { MATERIAL_TRANSLATION_PROMPT, parseTranslationResponse, type MaterialTranslation } from './materialTranslation.ts'
 
 // Isolamento do provedor de IA (Anthropic/Claude) — nenhum outro lugar do
 // código deve chamar a API da Anthropic diretamente; trocar de provedor no
@@ -120,4 +121,30 @@ export function parseRequestExtractionResponse(text: string): ExtractedRequestDa
 export async function extractRequestDataFromPdf(pdfBase64: string): Promise<ExtractedRequestData> {
   const text = await extractPdfDataWithPrompt(pdfBase64, REQUEST_EXTRACTION_PROMPT)
   return parseRequestExtractionResponse(text)
+}
+
+// Tradução de nomes de material (en/es). Não grava nada: devolve sugestões
+// para a pessoa revisar antes de salvar.
+export async function translateMaterialNames(
+  names: { id: string; name: string }[],
+): Promise<Record<string, MaterialTranslation>> {
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY')
+  if (!apiKey) throw new Error('ANTHROPIC_API_KEY não configurada.')
+
+  const client = new Anthropic({ apiKey })
+  const response = await client.messages.create({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 4096,
+    messages: [
+      {
+        role: 'user',
+        content: `${MATERIAL_TRANSLATION_PROMPT}\n\nItens:\n${JSON.stringify(names)}`,
+      },
+    ],
+  })
+  const textBlock = response.content.find((block) => block.type === 'text')
+  if (!textBlock || textBlock.type !== 'text') {
+    throw new Error('Resposta inesperada da API da Anthropic: nenhum bloco de texto retornado.')
+  }
+  return parseTranslationResponse(textBlock.text)
 }
