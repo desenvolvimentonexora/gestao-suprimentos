@@ -1,3 +1,4 @@
+import { getActiveLocale } from '../../lib/formatters'
 import type { MaterialOption } from './types'
 
 export interface MaterialOptionGroup {
@@ -22,5 +23,5 @@ export function groupMaterialOptionsByName(
 
   return [...groups.entries()]
     .map(([materialName, options]) => ({ materialName, options }))
-    .sort((a, b) => a.materialName.localeCompare(b.materialName, 'pt-BR'))
+    .sort((a, b) => a.materialName.localeCompare(b.materialName, getActiveLocale()))
 }

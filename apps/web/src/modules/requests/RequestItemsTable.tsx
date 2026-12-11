@@ -1,13 +1,14 @@
+import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { formatItemReference } from './formatItemReference'
 import type { RequestItemRow } from './types'
 import { useTranslation } from 'react-i18next'
 
 function formatDate(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(value))
+  return formatDateValue(new Date(value))
 }
 
 function formatDateOnly(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`))
+  return formatIsoDateOnly(value)
 }
 
 export interface RequestItemsTableProps {

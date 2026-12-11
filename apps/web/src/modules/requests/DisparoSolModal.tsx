@@ -1,3 +1,4 @@
+import { getActiveLocale } from '../../lib/formatters'
 import { useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { Button, Input, Modal } from '../../components'
@@ -33,7 +34,7 @@ function groupByMaterialName(
   }
   return [...groups.entries()]
     .map(([materialName, variants]) => ({ materialName, variants }))
-    .sort((a, b) => a.materialName.localeCompare(b.materialName, 'pt-BR'))
+    .sort((a, b) => a.materialName.localeCompare(b.materialName, getActiveLocale()))
 }
 
 export interface DisparoSolModalProps {
