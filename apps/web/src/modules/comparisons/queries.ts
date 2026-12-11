@@ -42,15 +42,26 @@ export function useComparableRequests() {
 }
 
 export function useSupplierOptions() {
-  return useQuery({ queryKey: ['comparison-supplier-options'], queryFn: fetchSupplierOptions })
+  return useQuery({
+    queryKey: ['comparison-supplier-options'],
+    queryFn: fetchSupplierOptions,
+  })
 }
 
 export function usePendingApprovals(enabled: boolean) {
-  return useQuery({ queryKey: ['pending-approvals'], queryFn: fetchPendingApprovals, enabled })
+  return useQuery({
+    queryKey: ['pending-approvals'],
+    queryFn: fetchPendingApprovals,
+    enabled,
+  })
 }
 
 export function usePendingReleases(enabled: boolean) {
-  return useQuery({ queryKey: ['pending-releases'], queryFn: fetchPendingReleases, enabled })
+  return useQuery({
+    queryKey: ['pending-releases'],
+    queryFn: fetchPendingReleases,
+    enabled,
+  })
 }
 
 export function useHistory(enabled: boolean) {
@@ -59,7 +70,8 @@ export function useHistory(enabled: boolean) {
 
 export function useGetOrCreateDraftComparison(tenantId: string, userId: string) {
   return useMutation({
-    mutationFn: (requestId: string) => getOrCreateDraftComparison(tenantId, requestId, userId),
+    mutationFn: (requestId: string) =>
+      getOrCreateDraftComparison(tenantId, requestId, userId),
   })
 }
 
@@ -96,7 +108,8 @@ export function useConfirmExtractedItems(tenantId: string) {
       quotationId: string
       reviewedItems: ExtractedItemReview[]
       terms: { freight: number | null; paymentTerms: string | null }
-    }) => confirmExtractedItems(tenantId, comparisonId, quotationId, reviewedItems, terms),
+    }) =>
+      confirmExtractedItems(tenantId, comparisonId, quotationId, reviewedItems, terms),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comparable-requests'] })
     },
@@ -151,8 +164,13 @@ export function useSetComparisonWinner(tenantId: string) {
 export function useUpdateQuotationTerms() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ quotationId, terms }: { quotationId: string; terms: QuotationTermsInput }) =>
-      updateQuotationTerms(quotationId, terms),
+    mutationFn: ({
+      quotationId,
+      terms,
+    }: {
+      quotationId: string
+      terms: QuotationTermsInput
+    }) => updateQuotationTerms(quotationId, terms),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['comparable-requests'] })
     },
@@ -229,21 +247,33 @@ export function useConfirmPaymentProof() {
 }
 
 export function useReleasedAwaitingOrder(enabled: boolean) {
-  return useQuery({ queryKey: ['released-awaiting-order'], queryFn: fetchReleasedAwaitingOrder, enabled })
+  return useQuery({
+    queryKey: ['released-awaiting-order'],
+    queryFn: fetchReleasedAwaitingOrder,
+    enabled,
+  })
 }
 
 export function useOrderImportMapping() {
-  return useQuery({ queryKey: ['order-import-mapping'], queryFn: fetchOrderImportMapping })
+  return useQuery({
+    queryKey: ['order-import-mapping'],
+    queryFn: fetchOrderImportMapping,
+  })
 }
 
 export function useSaveOrderImportMapping(tenantId: string) {
   return useMutation({
-    mutationFn: (mapping: OrderImportColumnMapping) => saveOrderImportMapping(tenantId, mapping),
+    mutationFn: (mapping: OrderImportColumnMapping) =>
+      saveOrderImportMapping(tenantId, mapping),
   })
 }
 
 export function useOrderImportContext(enabled: boolean) {
-  return useQuery({ queryKey: ['order-import-context'], queryFn: fetchOrderImportContext, enabled })
+  return useQuery({
+    queryKey: ['order-import-context'],
+    queryFn: fetchOrderImportContext,
+    enabled,
+  })
 }
 
 export function useBulkImportOrders(tenantId: string) {

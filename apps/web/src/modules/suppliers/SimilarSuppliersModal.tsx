@@ -1,6 +1,7 @@
 import { Building2 } from 'lucide-react'
 import { Button, Modal, Spinner } from '../../components'
 import type { CompanyCandidate, ContactInfo } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface SimilarSuppliersModalProps {
   isOpen: boolean
@@ -42,26 +43,31 @@ export function SimilarSuppliersModal({
   onLookupContact,
   onConfirmRegister,
 }: SimilarSuppliersModalProps) {
+  const { t } = useTranslation('suppliers')
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Fornecedores semelhantes" icon={Building2}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('similarSuppliersModal.fornecedoresSemelhantes')}
+      icon={Building2}
+    >
       <div className="flex flex-col gap-4">
         {isLoadingCnpjs && (
           <p className="flex items-center gap-2 text-sm text-ink-muted">
-            <Spinner /> Carregando CNPJs do fornecedor...
+            <Spinner /> {t('similarSuppliersModal.carregandoCnpjsDoFornecedor')}
           </p>
         )}
 
         {!isLoadingCnpjs && cnpjs.length === 0 && (
           <p className="text-sm text-ink-muted">
-            Este fornecedor não tem CNPJ cadastrado. Edite o cadastro e adicione um CNPJ pra usar a busca por
-            semelhantes.
+            {t('similarSuppliersModal.esteFornecedorNaoTemCnpj')}
           </p>
         )}
 
         {!isLoadingCnpjs && cnpjs.length > 1 && !results && (
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm text-ink-muted">
-              Este fornecedor tem mais de um CNPJ. Qual usar como referência?
+              {t('similarSuppliersModal.esteFornecedorTemMaisDe')}
             </legend>
             {cnpjs.map((cnpj) => (
               <label key={cnpj} className="flex items-center gap-2 text-sm text-ink">
@@ -81,10 +87,10 @@ export function SimilarSuppliersModal({
           <Button disabled={!selectedCnpj || isSearching} onClick={onSearch}>
             {isSearching ? (
               <span className="flex items-center gap-2">
-                <Spinner /> Buscando...
+                <Spinner /> {t('similarSuppliersModal.buscando')}
               </span>
             ) : (
-              'Buscar fornecedores semelhantes'
+              t('similarSuppliers.search')
             )}
           </Button>
         )}
@@ -92,7 +98,9 @@ export function SimilarSuppliersModal({
         {searchError && <p className="text-sm text-accent">{searchError}</p>}
 
         {results && results.length === 0 && (
-          <p className="text-sm text-ink-muted">Nenhuma empresa ativa encontrada para este ramo de atividade.</p>
+          <p className="text-sm text-ink-muted">
+            {t('similarSuppliersModal.nenhumaEmpresaAtivaEncontradaPara')}
+          </p>
         )}
 
         {results && results.length > 0 && (
@@ -106,7 +114,9 @@ export function SimilarSuppliersModal({
                   className="flex flex-col gap-1 rounded-md border border-line bg-surface p-3 text-sm"
                 >
                   <p className="font-semibold text-ink">{candidate.razaoSocial}</p>
-                  {candidate.nomeFantasia && <p className="text-ink-muted">{candidate.nomeFantasia}</p>}
+                  {candidate.nomeFantasia && (
+                    <p className="text-ink-muted">{candidate.nomeFantasia}</p>
+                  )}
                   <p className="text-ink-muted">{formatCnpj(candidate.cnpj)}</p>
                   <p className="text-ink-muted">
                     {[candidate.cidade, candidate.uf].filter(Boolean).join('/') || '—'}
@@ -118,21 +128,28 @@ export function SimilarSuppliersModal({
                     <>
                       <p className="text-xs text-ink-muted">
                         {contact?.phone
-                          ? `Telefone encontrado: ${contact.phone}`
-                          : 'Sem telefone público encontrado — pode preencher manualmente no cadastro.'}
+                          ? t('similarSuppliers.phoneFound', { phone: contact.phone })
+                          : t('similarSuppliers.noPhone')}
                       </p>
-                      <Button className="mt-2 w-fit" onClick={() => onConfirmRegister(candidate)}>
-                        Continuar cadastro
+                      <Button
+                        className="mt-2 w-fit"
+                        onClick={() => onConfirmRegister(candidate)}
+                      >
+                        {t('similarSuppliersModal.continuarCadastro')}
                       </Button>
                     </>
                   ) : (
-                    <Button className="mt-2 w-fit" disabled={isChecking} onClick={() => onLookupContact(candidate)}>
+                    <Button
+                      className="mt-2 w-fit"
+                      disabled={isChecking}
+                      onClick={() => onLookupContact(candidate)}
+                    >
                       {isChecking ? (
                         <span className="flex items-center gap-2">
-                          <Spinner /> Cadastrar
+                          <Spinner /> {t('similarSuppliersModal.cadastrar')}
                         </span>
                       ) : (
-                        'Cadastrar'
+                        t('similarSuppliers.register')
                       )}
                     </Button>
                   )}

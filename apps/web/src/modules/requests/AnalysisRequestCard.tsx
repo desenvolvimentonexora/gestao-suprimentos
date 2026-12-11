@@ -1,3 +1,4 @@
+import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { useState } from 'react'
 import { CalendarDays, MapPin, Trash2, Truck } from 'lucide-react'
 import { Badge, Button } from '../../components'
@@ -6,6 +7,7 @@ import { getUrgencyTier } from './getUrgencyTier'
 import { RequestItemsTable } from './RequestItemsTable'
 import { RequestNotesField } from './RequestNotesField'
 import type { RequestRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 const TIER_BADGE_CLASSES = {
   urgente: 'border-red-200 bg-red-50 text-red-700',
@@ -24,11 +26,11 @@ const TIER_LEFT_BORDER_CLASSES = {
 } as const
 
 function formatDate(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(value))
+  return formatDateValue(new Date(value))
 }
 
 function formatDateOnly(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`))
+  return formatIsoDateOnly(value)
 }
 
 export interface AnalysisRequestCardProps {
@@ -50,6 +52,7 @@ export function AnalysisRequestCard({
   onOpenExtensionModal,
   onReleaseToDispatch,
 }: AnalysisRequestCardProps) {
+  const { t } = useTranslation('requests')
   const [isExpanded, setIsExpanded] = useState(false)
 
   const urgency = getUrgencyTier(request.neededBy, today)
@@ -67,7 +70,9 @@ export function AnalysisRequestCard({
           onClick={() => setIsExpanded((current) => !current)}
           className="flex flex-1 items-center gap-4 overflow-x-auto text-left"
         >
-          <span className="shrink-0 whitespace-nowrap font-semibold text-ink">{displayNumber}</span>
+          <span className="shrink-0 whitespace-nowrap font-semibold text-ink">
+            {displayNumber}
+          </span>
 
           <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-ink-muted">
             <MapPin size={14} className="text-blue-600" aria-hidden="true" />
@@ -76,19 +81,21 @@ export function AnalysisRequestCard({
 
           <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-ink-muted">
             <CalendarDays size={14} className="text-violet-600" aria-hidden="true" />
-            Solicitada em {formatDate(request.createdAt)}
+            {t('shared.requestedOn', { date: formatDate(request.createdAt) })}
           </span>
 
           {request.neededBy && (
             <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-ink-muted">
               <Truck size={14} className="text-amber-600" aria-hidden="true" />
-              Entrega {formatDateOnly(request.neededBy)}
+              {t('shared.deliveryOn', { date: formatDateOnly(request.neededBy) })}
             </span>
           )}
         </button>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Badge className={`shrink-0 ${TIER_BADGE_CLASSES[urgency.tier]}`}>{urgency.label}</Badge>
+          <Badge className={`shrink-0 ${TIER_BADGE_CLASSES[urgency.tier]}`}>
+            {urgency.label}
+          </Badge>
 
           <span className="shrink-0 whitespace-nowrap text-xs text-ink-muted">
             {request.items.length} {request.items.length === 1 ? 'item' : 'itens'}
@@ -96,7 +103,7 @@ export function AnalysisRequestCard({
 
           <button
             type="button"
-            aria-label={`Excluir requisição de ${request.unitName}`}
+            aria-label={t('shared.deleteRequestOf', { unit: request.unitName })}
             onClick={() => onDeleteRequest(request)}
             className="shrink-0 text-ink-muted hover:text-accent"
           >
@@ -128,10 +135,13 @@ export function AnalysisRequestCard({
               disabled={!canAnalyze}
               onClick={() => onOpenExtensionModal(request.id)}
             >
-              Pedir prorrogação
+              {t('analysisRequestCard.pedirProrrogacao')}
             </Button>
-            <Button disabled={!canAnalyze} onClick={() => onReleaseToDispatch(request.id)}>
-              Liberar pro Disparo
+            <Button
+              disabled={!canAnalyze}
+              onClick={() => onReleaseToDispatch(request.id)}
+            >
+              {t('analysisRequestCard.liberarProDisparo')}
             </Button>
           </div>
         </div>

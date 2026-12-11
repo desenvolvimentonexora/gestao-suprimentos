@@ -19,8 +19,10 @@ import {
   useUpdateNegotiator,
   useViewNegotiatingAttachment,
 } from './queries'
+import { useTranslation } from 'react-i18next'
 
 export function EmNegociacaoPage() {
+  const { t } = useTranslation('quotations')
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [unitFilter, setUnitFilter] = useState<string | null>(null)
@@ -38,7 +40,8 @@ export function EmNegociacaoPage() {
   const queryClient = useQueryClient()
 
   useEffect(() => {
-    const invalidate = () => queryClient.invalidateQueries({ queryKey: ['negotiating-requests'] })
+    const invalidate = () =>
+      queryClient.invalidateQueries({ queryKey: ['negotiating-requests'] })
     const unsubscribeRequests = subscribeToTableChanges('requests', invalidate)
     const unsubscribeQuotations = subscribeToTableChanges('quotations', invalidate)
     return () => {
@@ -49,16 +52,18 @@ export function EmNegociacaoPage() {
 
   const requests = requestsQuery.data ?? []
   const negotiators = negotiatorsQuery.data ?? []
-  const units = [...new Map(requests.map((request) => [request.unitId, request.unitName])).entries()].map(
-    ([id, name]) => ({ id, name }),
-  )
+  const units = [
+    ...new Map(requests.map((request) => [request.unitId, request.unitName])).entries(),
+  ].map(([id, name]) => ({ id, name }))
   const negotiatorCounts = getNegotiatorCounts(requests, negotiators)
   const filteredRequests = filterNegotiatingRequests(requests, {
     search,
     unitId: unitFilter,
     negotiatorFilter,
   })
-  const attachmentsRequest = requests.find((request) => request.id === attachmentsRequestId)
+  const attachmentsRequest = requests.find(
+    (request) => request.id === attachmentsRequestId,
+  )
 
   return (
     <div className="min-h-screen bg-bg">
@@ -66,65 +71,75 @@ export function EmNegociacaoPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-on-primary">🤝 Em Negociação</h1>
+              <h1 className="text-2xl font-semibold text-on-primary">
+                {t('emNegociacaoPage.emNegociacao')}
+              </h1>
               <p className="text-sm text-on-primary/80">
-                Requisições enviadas, aguardando cotação dos fornecedores.
+                {t('emNegociacaoPage.requisicoesEnviadasAguardandoCotacaoDos')}
               </p>
             </div>
-            <Badge>{requests.length} SOLs na fila</Badge>
+            <Badge>{t('emNegociacaoPage.queueCount', { count: requests.length })}</Badge>
           </div>
         </div>
       </div>
 
       <div className="mx-auto max-w-6xl px-6 py-8">
-      <div className="mt-4">
-        <NegotiatorChips counts={negotiatorCounts} selected={negotiatorFilter} onSelect={setNegotiatorFilter} />
-      </div>
+        <div className="mt-4">
+          <NegotiatorChips
+            counts={negotiatorCounts}
+            selected={negotiatorFilter}
+            onSelect={setNegotiatorFilter}
+          />
+        </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <input
-          type="search"
-          placeholder="Buscar SOL, centro ou material"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
-        />
-        <select
-          aria-label="Filtrar por unidade"
-          value={unitFilter ?? ''}
-          onChange={(e) => setUnitFilter(e.target.value || null)}
-          className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
-        >
-          <option value="">Todos os centros</option>
-          {units.map((unit) => (
-            <option key={unit.id} value={unit.id}>
-              {unit.name}
-            </option>
-          ))}
-        </select>
-      </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <input
+            type="search"
+            placeholder={t('emNegociacaoPage.buscarSolCentroOuMaterial')}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
+          />
+          <select
+            aria-label={t('emNegociacaoPage.filtrarPorUnidade')}
+            value={unitFilter ?? ''}
+            onChange={(e) => setUnitFilter(e.target.value || null)}
+            className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
+          >
+            <option value="">{t('emNegociacaoPage.todosOsCentros')}</option>
+            {units.map((unit) => (
+              <option key={unit.id} value={unit.id}>
+                {unit.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <div className="mt-4 flex flex-col gap-4">
-        {filteredRequests.length === 0 ? (
-          <p className="text-sm text-ink-muted">Nenhuma requisição em negociação no momento.</p>
-        ) : (
-          filteredRequests.map((request) => (
-            <NegotiatingRequestCard
-              key={request.id}
-              request={request}
-              negotiators={negotiators}
-              today={new Date()}
-              onAssignNegotiator={(requestId, negotiatorId) =>
-                updateNegotiator.mutate({ requestId, negotiatorId })
-              }
-              onUpdateNotes={(requestId, notes) => updateNotes.mutate({ requestId, notes })}
-              onSendBackToDispatch={(requestId) => sendBackToDispatch.mutate(requestId)}
-              onFinalizeNegotiation={() => navigate('/suprimentos/equalizacao')}
-              onOpenAttachments={setAttachmentsRequestId}
-            />
-          ))
-        )}
-      </div>
+        <div className="mt-4 flex flex-col gap-4">
+          {filteredRequests.length === 0 ? (
+            <p className="text-sm text-ink-muted">
+              {t('emNegociacaoPage.nenhumaRequisicaoEmNegociacaoNo')}
+            </p>
+          ) : (
+            filteredRequests.map((request) => (
+              <NegotiatingRequestCard
+                key={request.id}
+                request={request}
+                negotiators={negotiators}
+                today={new Date()}
+                onAssignNegotiator={(requestId, negotiatorId) =>
+                  updateNegotiator.mutate({ requestId, negotiatorId })
+                }
+                onUpdateNotes={(requestId, notes) =>
+                  updateNotes.mutate({ requestId, notes })
+                }
+                onSendBackToDispatch={(requestId) => sendBackToDispatch.mutate(requestId)}
+                onFinalizeNegotiation={() => navigate('/suprimentos/equalizacao')}
+                onOpenAttachments={setAttachmentsRequestId}
+              />
+            ))
+          )}
+        </div>
       </div>
 
       <NegotiatingAttachmentsModal
@@ -132,7 +147,10 @@ export function EmNegociacaoPage() {
         onClose={() => setAttachmentsRequestId(null)}
         requestLabel={
           attachmentsRequest
-            ? formatRequestNumber(attachmentsRequest.externalRef, attachmentsRequest.sequenceNumber)
+            ? formatRequestNumber(
+                attachmentsRequest.externalRef,
+                attachmentsRequest.sequenceNumber,
+              )
             : ''
         }
         attachments={attachmentsQuery.data ?? []}

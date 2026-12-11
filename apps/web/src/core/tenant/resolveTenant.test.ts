@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import { resolveTenant, resolveTenantWithFallback, TenantNotFoundError } from './resolveTenant'
+import {
+  resolveTenant,
+  resolveTenantWithFallback,
+  TenantNotFoundError,
+} from './resolveTenant'
 import type { TenantRow } from './types'
 
 const tenantRow: TenantRow = {
@@ -37,7 +41,11 @@ describe('resolveTenantWithFallback', () => {
       subdomain === 'construtora-abc' ? tenantRow : null,
     )
 
-    const config = await resolveTenantWithFallback('construtora-abc', 'construtora-beta', fetchTenantRow)
+    const config = await resolveTenantWithFallback(
+      'construtora-abc',
+      'construtora-beta',
+      fetchTenantRow,
+    )
 
     expect(config.tenantId).toBe('tenant-1')
     expect(fetchTenantRow).toHaveBeenCalledTimes(1)
@@ -64,7 +72,11 @@ describe('resolveTenantWithFallback', () => {
       subdomain === 'construtora-beta' ? tenantRow : null,
     )
 
-    const config = await resolveTenantWithFallback(null, 'construtora-beta', fetchTenantRow)
+    const config = await resolveTenantWithFallback(
+      null,
+      'construtora-beta',
+      fetchTenantRow,
+    )
 
     expect(config.tenantId).toBe('tenant-1')
   })
@@ -73,7 +85,11 @@ describe('resolveTenantWithFallback', () => {
     const fetchTenantRow = vi.fn(async () => null)
 
     await expect(
-      resolveTenantWithFallback('gestao-suprimentos-web', 'construtora-beta', fetchTenantRow),
+      resolveTenantWithFallback(
+        'gestao-suprimentos-web',
+        'construtora-beta',
+        fetchTenantRow,
+      ),
     ).rejects.toThrow(TenantNotFoundError)
   })
 

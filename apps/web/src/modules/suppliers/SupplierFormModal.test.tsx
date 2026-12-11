@@ -5,8 +5,22 @@ import { SupplierFormModal } from './SupplierFormModal'
 import type { MaterialVariantRow } from './types'
 
 const allMaterialVariants: MaterialVariantRow[] = [
-  { id: 'v1', materialId: 'm1', materialName: 'Cimento', code: '1023', description: null, unitOfMeasure: null },
-  { id: 'v2', materialId: 'm2', materialName: 'Areia', code: '1024', description: null, unitOfMeasure: null },
+  {
+    id: 'v1',
+    materialId: 'm1',
+    materialName: 'Cimento',
+    code: '1023',
+    description: null,
+    unitOfMeasure: null,
+  },
+  {
+    id: 'v2',
+    materialId: 'm2',
+    materialName: 'Areia',
+    code: '1024',
+    description: null,
+    unitOfMeasure: null,
+  },
 ]
 
 function baseProps() {
@@ -43,8 +57,14 @@ describe('SupplierFormModal', () => {
     const props = baseProps()
     render(<SupplierFormModal {...props} />)
 
-    await userEvent.type(screen.getByLabelText('Nome', { exact: true }), 'Fornecedor Teste')
-    await userEvent.type(screen.getByPlaceholderText('Buscar por código ou descrição'), '1023')
+    await userEvent.type(
+      screen.getByLabelText('Nome', { exact: true }),
+      'Fornecedor Teste',
+    )
+    await userEvent.type(
+      screen.getByPlaceholderText('Buscar por código ou descrição'),
+      '1023',
+    )
 
     expect(screen.queryByText(/Areia/)).not.toBeInTheDocument()
     await userEvent.click(screen.getByLabelText(/Cimento/))
@@ -76,7 +96,9 @@ describe('SupplierFormModal', () => {
       />,
     )
 
-    expect(screen.getByLabelText('Nome', { exact: true })).toHaveValue('Fornecedor Existente')
+    expect(screen.getByLabelText('Nome', { exact: true })).toHaveValue(
+      'Fornecedor Existente',
+    )
     expect(screen.getByLabelText(/CNPJ/)).toHaveValue('12.345.678/0001-90')
     expect(screen.getByRole('button', { name: 'Salvar alterações' })).toBeInTheDocument()
   })

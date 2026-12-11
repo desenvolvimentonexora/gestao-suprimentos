@@ -4,7 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { MaterialColumn } from './MaterialColumn'
 import type { CategoryRow, MaterialRow } from './types'
 
-const categories: CategoryRow[] = [{ id: 'c1', name: 'Elétrica', slug: 'eletrica', icon: 'zap' }]
+const categories: CategoryRow[] = [
+  { id: 'c1', name: 'Elétrica', slug: 'eletrica', icon: 'zap' },
+]
 
 const materials: MaterialRow[] = [
   { id: 'm1', name: 'Cimento', categoryId: 'c1', supplierCount: 3, icon: 'layers' },
@@ -20,6 +22,8 @@ function baseProps() {
     onSelectMaterial: vi.fn(),
     onCreateMaterial: vi.fn(),
     onUpdateMaterial: vi.fn(),
+    onSuggestTranslations: vi.fn().mockResolvedValue([]),
+    onSaveTranslations: vi.fn().mockResolvedValue(undefined),
     onDeleteMaterial: vi.fn(),
     materialSearch: '',
     showNewForm: false,
@@ -61,7 +65,12 @@ describe('MaterialColumn', () => {
     await userEvent.selectOptions(screen.getByLabelText('Categoria'), 'c1')
     await userEvent.click(screen.getByRole('button', { name: 'Criar material' }))
 
-    expect(props.onCreateMaterial).toHaveBeenCalledWith('Cabo de Aço', 'c1', 'zap')
+    expect(props.onCreateMaterial).toHaveBeenCalledWith({
+      name: 'Cabo de Aço',
+      categoryId: 'c1',
+      icon: 'zap',
+      translation: { enabled: false, en: '', es: '', keepSource: false },
+    })
     expect(props.onCloseNewForm).toHaveBeenCalledTimes(1)
   })
 
@@ -93,21 +102,30 @@ describe('MaterialColumn', () => {
     await userEvent.type(nameInput, 'Cimento CP-II')
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
 
-    expect(props.onUpdateMaterial).toHaveBeenCalledWith('m1', 'Cimento CP-II', 'c1', 'layers')
+    expect(props.onUpdateMaterial).toHaveBeenCalledWith('m1', {
+      name: 'Cimento CP-II',
+      categoryId: 'c1',
+      icon: 'layers',
+      translation: { enabled: false, en: '', es: '', keepSource: false },
+    })
   })
 
   it('chama onOpenReport ao clicar no botão de relatório', async () => {
     const props = baseProps()
     render(<MaterialColumn {...props} />)
 
-    await userEvent.click(screen.getByRole('button', { name: /Relatório de Fornecedores/ }))
+    await userEvent.click(
+      screen.getByRole('button', { name: /Relatório de Fornecedores/ }),
+    )
 
     expect(props.onOpenReport).toHaveBeenCalledTimes(1)
   })
 
   it('usa uma cor de destaque própria no botão de relatório', () => {
     render(<MaterialColumn {...baseProps()} />)
-    expect(screen.getByRole('button', { name: /Relatório de Fornecedores/ }).className).toContain('bg-blue')
+    expect(
+      screen.getByRole('button', { name: /Relatório de Fornecedores/ }).className,
+    ).toContain('bg-blue')
   })
 
   it('destaca o material selecionado com a cor da marca', () => {
@@ -118,7 +136,9 @@ describe('MaterialColumn', () => {
 
   it('ícone de editar em âmbar e de excluir em cinza que fica vermelho no hover', () => {
     render(<MaterialColumn {...baseProps()} />)
-    expect(screen.getByRole('button', { name: 'Editar Cimento' }).className).toContain('text-amber')
+    expect(screen.getByRole('button', { name: 'Editar Cimento' }).className).toContain(
+      'text-amber',
+    )
     const deleteClass = screen.getByRole('button', { name: 'Excluir Cimento' }).className
     expect(deleteClass).toContain('text-ink-muted')
     expect(deleteClass).toContain('hover:text-red')

@@ -33,7 +33,11 @@ function baseProps(rows: PendingApprovalRow[] = [makeRow()]) {
 
 describe('PendingApprovalsList', () => {
   it('mostra o chip com a contagem de comparações aguardando aprovação', () => {
-    render(<PendingApprovalsList {...baseProps([makeRow(), makeRow({ comparisonId: 'c2' })])} />)
+    render(
+      <PendingApprovalsList
+        {...baseProps([makeRow(), makeRow({ comparisonId: 'c2' })])}
+      />,
+    )
     expect(screen.getByText('2 aguardando aprovação')).toBeInTheDocument()
   })
 
@@ -74,7 +78,11 @@ describe('PendingApprovalsList', () => {
   })
 
   it('mostra a observação quando presente', () => {
-    render(<PendingApprovalsList {...baseProps([makeRow({ note: 'Cliente pediu urgência.' })])} />)
+    render(
+      <PendingApprovalsList
+        {...baseProps([makeRow({ note: 'Cliente pediu urgência.' })])}
+      />,
+    )
     expect(screen.getByText(/Cliente pediu urgência\./)).toBeInTheDocument()
   })
 
@@ -128,7 +136,10 @@ describe('PendingApprovalsList', () => {
     render(<PendingApprovalsList {...baseProps()} onReject={onReject} />)
 
     await user.click(screen.getByRole('button', { name: /rejeitar/i }))
-    await user.type(screen.getByLabelText(/motivo da rejeição/i), 'Preço acima do orçamento')
+    await user.type(
+      screen.getByLabelText(/motivo da rejeição/i),
+      'Preço acima do orçamento',
+    )
     await user.click(screen.getByRole('button', { name: 'Confirmar rejeição' }))
     expect(onReject).toHaveBeenCalledWith('c1', 'Preço acima do orçamento')
   })
@@ -146,6 +157,8 @@ describe('PendingApprovalsList', () => {
 
   it('mostra mensagem de estado vazio quando não há aprovações pendentes', () => {
     render(<PendingApprovalsList {...baseProps([])} />)
-    expect(screen.getByText(/nenhuma comparação aguardando aprovação/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/nenhuma comparação aguardando aprovação/i),
+    ).toBeInTheDocument()
   })
 })

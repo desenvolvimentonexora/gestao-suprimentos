@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button, Card, Input } from '../../components'
+import { useTranslation } from 'react-i18next'
 
 export interface CnpjLookupBlockProps {
   onSearch: (cnpj: string) => void
@@ -11,6 +12,7 @@ export interface CnpjLookupBlockProps {
 // botão "Buscar semelhantes" no card do fornecedor — só muda a origem do
 // CNPJ de referência (digitado aqui, em vez de já cadastrado).
 export function CnpjLookupBlock({ onSearch }: CnpjLookupBlockProps) {
+  const { t } = useTranslation('suppliers')
   const [cnpj, setCnpj] = useState('')
 
   const digits = cnpj.replace(/\D/g, '')
@@ -23,20 +25,29 @@ export function CnpjLookupBlock({ onSearch }: CnpjLookupBlockProps) {
           <img src="/assets/icone-ia.png" alt="" className="h-6 w-6" />
         </span>
         <div>
-          <p className="text-sm font-semibold text-ink">Empresas do mesmo ramo</p>
-          <p className="text-xs text-ink-muted">Sugestões a partir do CNAE de um CNPJ conhecido</p>
+          <p className="text-sm font-semibold text-ink">
+            {t('cnpjLookupBlock.empresasDoMesmoRamo')}
+          </p>
+          <p className="text-xs text-ink-muted">
+            {t('cnpjLookupBlock.sugestoesAPartirDoCnae')}
+          </p>
         </div>
       </div>
 
       <Input
-        label="CNPJ conhecido"
+        label={t('cnpjLookupBlock.cnpjConhecido')}
         placeholder="00.000.000/0000-00"
         value={cnpj}
         onChange={(e) => setCnpj(e.target.value)}
       />
 
-      <Button variant="primary" className="w-full" disabled={!isValid} onClick={() => onSearch(digits)}>
-        Buscar
+      <Button
+        variant="primary"
+        className="w-full"
+        disabled={!isValid}
+        onClick={() => onSearch(digits)}
+      >
+        {t('cnpjLookupBlock.buscar')}
       </Button>
     </Card>
   )

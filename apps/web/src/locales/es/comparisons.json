@@ -1,0 +1,185 @@
+{
+  "shared": {
+    "itens_one": "{{count}} ítem",
+    "itens_other": "{{count}} ítems",
+    "fornecedores_one": "{{count}} proveedor",
+    "fornecedores_other": "{{count}} proveedores",
+    "byOn": "por {{name}} el {{date}}",
+    "note": "💬 Obs.: {{note}}",
+    "summary": "{{total}} • {{items}} • {{suppliers}}"
+  },
+  "comparisonPage": {
+    "queueApprovals": "Cola de Aprobaciones",
+    "queueReleases": "Cola de Cambios",
+    "queueOrders": "Cola de Pedidos",
+    "history": "Historial",
+    "novaEqualizacao": "Nueva Nivelación",
+    "importarPedidos": "Importar Pedidos",
+    "filaDeAprovacoes": "Cola de Aprobaciones",
+    "filaDeAlteracoes": "Cola de Cambios",
+    "historico": "Historial",
+    "equalizacaoPadrao": "Nivelación Estándar",
+    "compareCotacoesItemAItem": "Compare cotizaciones ítem por ítem.",
+    "detalhadaItensA": "Detallada (ítems A)",
+    "emBreveDependeDeClassificacao": "Próximamente: depende de la clasificación ABC.",
+    "pelaConcorrencia": "Por Concurrencia",
+    "emBreveModuloFuturoDo": "Próximamente: módulo futuro de la hoja de ruta.",
+    "anexarFotoDoProdutoPor": "Adjuntar foto del producto por proveedor (Decoración)",
+    "nenhumaRequisicaoProntaParaEqualizar": "Ninguna solicitud lista para nivelar. Una SOL solo aparece aquí con al menos 3 cotizaciones recibidas.",
+    "aguardandoAprovacao": "A la espera de aprobación",
+    "imprimir": "Imprimir",
+    "excel": "Excel",
+    "pedido": "Pedido",
+    "editar": "Editar",
+    "enviarPAprovacao": "Enviar a aprobación",
+    "nova": "Nueva"
+  },
+  "awaitingOrderList": {
+    "count_one": "{{count}} liberada a la espera de pedido",
+    "count_other": "{{count}} liberadas a la espera de pedido",
+    "releasedBy": "✔ Liberada para pedido por {{name}} el {{date}}",
+    "liberadasProntoParaPedido": "Liberadas · Listas para pedido",
+    "nenhumaComparacaoLiberadaAguardandoPedid": "Ninguna comparación liberada a la espera de pedido.",
+    "ver": "Ver"
+  },
+  "pendingApprovalsList": {
+    "count": "{{count}} a la espera de aprobación",
+    "rejectionReasonRequired": "Ingrese el motivo del rechazo.",
+    "aguardandoSuaDecisaoAprovarOu": "A la espera de su decisión · Aprobar o rechazar",
+    "nenhumaComparacaoAguardandoAprovacao": "Ninguna comparación a la espera de aprobación.",
+    "motivoDaRejeicaoObrigatorioPara": "Motivo del rechazo (obligatorio para rechazar)",
+    "confirmarRejeicao": "Confirmar rechazo",
+    "cancelar": "Cancelar",
+    "ver": "Ver",
+    "aprovar": "Aprobar",
+    "rejeitar": "Rechazar"
+  },
+  "pendingReleaseList": {
+    "count": "{{count}} a la espera de liberación",
+    "reasonRequired": "Ingrese el motivo.",
+    "approvedBy": "✔ Aprobado por {{name}} el {{date}}",
+    "aguardandoSuaDecisaoLiberarOu": "A la espera de su decisión · Liberar o no liberar",
+    "nenhumaComparacaoAprovadaAguardandoLiber": "Ninguna comparación aprobada a la espera de liberación.",
+    "aguardandoComprovante": "A la espera de comprobante",
+    "motivoObrigatorioParaNaoLiberar": "Motivo (obligatorio para no liberar)",
+    "confirmarNaoLiberar": "Confirmar no liberar",
+    "cancelar": "Cancelar",
+    "ver": "Ver",
+    "confirmarComprovante": "Confirmar comprobante",
+    "naoLiberar": "No liberar",
+    "cobrarFinanceiro": "Reclamar a finanzas",
+    "liberar": "Liberar"
+  },
+  "comparisonTable": {
+    "unmatched_one": "{{count}} ítem no identificado",
+    "unmatched_other": "{{count}} ítems no identificados",
+    "reinclude": "Volver a incluir {{name}}",
+    "exclude": "Excluir {{name}}",
+    "freightOf": "Flete {{name}}",
+    "paymentOf": "Pago {{name}}",
+    "deliveryOf": "Entrega {{name}}",
+    "combinedBest": "🏆 Mejor precio combinado: {{value}}",
+    "descricao": "Descripción",
+    "und": "Und.",
+    "qtde": "Cant.",
+    "melhorForn": "Mejor prov.",
+    "vUnit": "P. unit.",
+    "total": "Total",
+    "frete": "Flete",
+    "pagamento": "Pago",
+    "entregaDias": "Entrega (días)"
+  },
+  "extractedItemsReview": {
+    "selectAll": "Seleccione el ítem del sistema para todas las filas.",
+    "confidence": "Confianza: {{percent}}%",
+    "confiraOsItensExtraidosDo": "Revise los ítems extraídos del PDF. Corrija el ítem, el precio o el plazo si la IA se equivocó.",
+    "frete": "Flete",
+    "condicaoDePagamento": "Condición de pago",
+    "itemDoSistema": "Ítem del sistema",
+    "selecione": "Seleccione…",
+    "precoUnitario": "Precio unitario",
+    "prazoDias": "Plazo (días)",
+    "cancelar": "Cancelar",
+    "confirmarItens": "Confirmar ítems"
+  },
+  "historyList": {
+    "released": "Liberada",
+    "rejected": "Rechazada",
+    "issued": "Emitido",
+    "cancelled": "Cancelado",
+    "orderLine": "Pedido {{number}} · {{status}}",
+    "nenhumaComparacaoNoHistoricoAinda": "Aún no hay comparaciones en el historial."
+  },
+  "importQuotationPdfModal": {
+    "failed": "Error al procesar el PDF.",
+    "adicionarCotacaoPorPdf": "Agregar cotización desde PDF",
+    "fornecedor": "Proveedor",
+    "selecione": "Seleccione…",
+    "pdfDoOrcamento": "PDF del presupuesto",
+    "extraindoDadosDoPdf": "Extrayendo datos del PDF…",
+    "tentarNovamente": "Intentar de nuevo"
+  },
+  "orderImport": {
+    "errorsSheet": "Errores",
+    "imported_one": "{{count}} pedido importado.",
+    "imported_other": "{{count}} pedidos importados.",
+    "errorsCount_one": " {{count}} fila con error.",
+    "errorsCount_other": " {{count}} filas con error.",
+    "rowError": "Fila {{row}}: {{reason}}"
+  },
+  "orderImportMapping": {
+    "pickColumn": "Seleccione la columna correspondiente.",
+    "mapMaterialOrCode": "Asigne al menos el material o el código del insumo.",
+    "doNotMap": "No asignar",
+    "description": "Indique qué columna de la hoja del pedido corresponde a cada campo del sistema. Cuando la SOL coincide con una comparación ya liberada, el pedido usa su unidad: la columna “Unidad” solo se usa cuando no se encuentra la SOL (pedido independiente).",
+    "externalRef": "N.º de SOL",
+    "orderNumber": "N.º de pedido",
+    "unit": "Unidad",
+    "supplier": "Proveedor",
+    "material": "Material",
+    "materialCode": "Código del insumo",
+    "quantity": "Cantidad",
+    "unitPrice": "Precio unitario",
+    "expectedDeliveryDate": "Fecha prevista de entrega"
+  },
+  "parseOrder": {
+    "orderNumberMissing": "Número de pedido no informado.",
+    "alreadyImported": "Pedido ya importado para la SOL \"{{value}}\".",
+    "unitNotFound": "Unidad no encontrada: \"{{value}}\".",
+    "supplierNotFound": "Proveedor no encontrado: \"{{value}}\".",
+    "invalidQuantity": "Cantidad inválida: \"{{value}}\".",
+    "invalidPrice": "Precio unitario inválido: \"{{value}}\"."
+  },
+  "reviewUnmatchedItemsModal": {
+    "title": "Ítems no identificados — {{supplier}}",
+    "nenhumItemPendenteDeRevisao": "Ningún ítem pendiente de revisión.",
+    "aCapturaAutomaticaNaoConseguiu": "La captura automática no pudo identificar estos ítems con suficiente confianza. Seleccione a qué ítem de la SOL corresponde cada uno antes de confirmar."
+  },
+  "sourceCards": {
+    "items_one": "{{count}} ítem",
+    "items_other": "{{count}} ítems",
+    "supplierN": "Proveedor {{n}}",
+    "solicitacoes": "Solicitudes"
+  },
+  "comparisonIdentificationHeader": {
+    "solicitacao": "Solicitud",
+    "equalizacaoDeOrcamentos": "Nivelación de Presupuestos",
+    "equalizadoPor": "Nivelado por"
+  },
+  "comparisonNotes": {
+    "observacoes": "Observaciones"
+  },
+  "orderImportMappingForm": {
+    "cancelar": "Cancelar",
+    "confirmarMapeamento": "Confirmar asignación"
+  },
+  "orderImportModal": {
+    "importarPedidos": "Importar pedidos",
+    "selecioneAPlanilhaXlsxDo": "Seleccione la hoja de cálculo (.xlsx) del pedido de compra exportada del ERP. Cuando la fila trae el número de la SOL y coincide con una comparación ya liberada, el pedido queda vinculado a ella; de lo contrario, se convierte en un pedido independiente.",
+    "baixarLinhasComErro": "Descargar filas con error",
+    "concluir": "Concluir"
+  },
+  "ordersQueueModal": {
+    "filaDePedidos": "Cola de Pedidos"
+  }
+}

@@ -15,7 +15,8 @@ const GRAY: NegotiatorColorClasses = {
 const PALETTE: NegotiatorColorClasses[] = [
   {
     chipSelected: 'border-emerald-600 bg-emerald-600 text-white',
-    chipUnselected: 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100',
+    chipUnselected:
+      'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100',
     select: 'border-emerald-300 bg-emerald-50 text-emerald-700',
   },
   {

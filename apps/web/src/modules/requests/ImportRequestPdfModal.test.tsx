@@ -7,9 +7,24 @@ import type { MaterialOption, UnitOption } from './types'
 const units: UnitOption[] = [{ id: 'unit-1', name: 'Up Grauça' }]
 const materials: MaterialOption[] = [
   { id: 'mat-1', materialName: 'Abraçadeira', code: 'AB-001', description: null },
-  { id: 'mat-2', materialName: 'Cimento', code: null, description: 'Cimento CP-32 saco 50kg' },
-  { id: 'mat-3a', materialName: 'Abraçadeira Tipo U', code: '027818-005', description: 'ABRAÇADEIRA "U" 5" X 150 MM' },
-  { id: 'mat-3b', materialName: 'Abraçadeira Tipo U', code: '027818-006', description: 'ABRAÇADEIRA "U" 6" X 200 MM' },
+  {
+    id: 'mat-2',
+    materialName: 'Cimento',
+    code: null,
+    description: 'Cimento CP-32 saco 50kg',
+  },
+  {
+    id: 'mat-3a',
+    materialName: 'Abraçadeira Tipo U',
+    code: '027818-005',
+    description: 'ABRAÇADEIRA "U" 5" X 150 MM',
+  },
+  {
+    id: 'mat-3b',
+    materialName: 'Abraçadeira Tipo U',
+    code: '027818-006',
+    description: 'ABRAÇADEIRA "U" 6" X 200 MM',
+  },
 ]
 
 const extractMutateAsync = vi.fn()
@@ -33,7 +48,14 @@ describe('ImportRequestPdfModal', () => {
       unitNameGuess: 'Up Grauça',
       neededBy: '2026-08-12',
       notes: 'Observação teste',
-      items: [{ code: 'AB-001', description: 'Abraçadeira qualquer', quantity: 90, unitOfMeasure: 'UN' }],
+      items: [
+        {
+          code: 'AB-001',
+          description: 'Abraçadeira qualquer',
+          quantity: 90,
+          unitOfMeasure: 'UN',
+        },
+      ],
     })
 
     render(<ImportRequestPdfModal isOpen onClose={vi.fn()} onImported={onImported} />)
@@ -61,11 +83,21 @@ describe('ImportRequestPdfModal', () => {
       unitNameGuess: null,
       neededBy: null,
       notes: null,
-      items: [{ code: null, description: 'Cimento CP-32 saco 50kg', quantity: 10, unitOfMeasure: 'sc' }],
+      items: [
+        {
+          code: null,
+          description: 'Cimento CP-32 saco 50kg',
+          quantity: 10,
+          unitOfMeasure: 'sc',
+        },
+      ],
     })
 
     render(<ImportRequestPdfModal isOpen onClose={vi.fn()} onImported={onImported} />)
-    await user.upload(document.querySelector('input[type="file"]') as HTMLInputElement, makeFile())
+    await user.upload(
+      document.querySelector('input[type="file"]') as HTMLInputElement,
+      makeFile(),
+    )
 
     await waitFor(() => expect(onImported).toHaveBeenCalled())
     const [values] = onImported.mock.calls[0]!
@@ -81,11 +113,21 @@ describe('ImportRequestPdfModal', () => {
       unitNameGuess: null,
       neededBy: null,
       notes: null,
-      items: [{ code: 'XYZ', description: 'Insumo desconhecido', quantity: 1, unitOfMeasure: null }],
+      items: [
+        {
+          code: 'XYZ',
+          description: 'Insumo desconhecido',
+          quantity: 1,
+          unitOfMeasure: null,
+        },
+      ],
     })
 
     render(<ImportRequestPdfModal isOpen onClose={vi.fn()} onImported={onImported} />)
-    await user.upload(document.querySelector('input[type="file"]') as HTMLInputElement, makeFile())
+    await user.upload(
+      document.querySelector('input[type="file"]') as HTMLInputElement,
+      makeFile(),
+    )
 
     await waitFor(() => expect(onImported).toHaveBeenCalled())
     const [values] = onImported.mock.calls[0]!
@@ -103,11 +145,21 @@ describe('ImportRequestPdfModal', () => {
       unitNameGuess: null,
       neededBy: null,
       notes: null,
-      items: [{ code: '027818-', description: 'ABRAÇADEIRA "U" 5" X 150 MM', quantity: 90, unitOfMeasure: 'UN' }],
+      items: [
+        {
+          code: '027818-',
+          description: 'ABRAÇADEIRA "U" 5" X 150 MM',
+          quantity: 90,
+          unitOfMeasure: 'UN',
+        },
+      ],
     })
 
     render(<ImportRequestPdfModal isOpen onClose={vi.fn()} onImported={onImported} />)
-    await user.upload(document.querySelector('input[type="file"]') as HTMLInputElement, makeFile())
+    await user.upload(
+      document.querySelector('input[type="file"]') as HTMLInputElement,
+      makeFile(),
+    )
 
     await waitFor(() => expect(onImported).toHaveBeenCalled())
     const [values] = onImported.mock.calls[0]!
@@ -121,7 +173,10 @@ describe('ImportRequestPdfModal', () => {
     extractMutateAsync.mockRejectedValue(new Error('PDF ilegível.'))
 
     render(<ImportRequestPdfModal isOpen onClose={vi.fn()} onImported={vi.fn()} />)
-    await user.upload(document.querySelector('input[type="file"]') as HTMLInputElement, makeFile())
+    await user.upload(
+      document.querySelector('input[type="file"]') as HTMLInputElement,
+      makeFile(),
+    )
 
     expect(await screen.findByText('PDF ilegível.')).toBeInTheDocument()
   })

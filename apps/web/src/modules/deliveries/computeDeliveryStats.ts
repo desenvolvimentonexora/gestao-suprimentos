@@ -8,7 +8,10 @@ export interface DeliveryStats {
   futuros: number
 }
 
-export function computeDeliveryStats(orders: DeliveryOrderRow[], today: Date): DeliveryStats {
+export function computeDeliveryStats(
+  orders: DeliveryOrderRow[],
+  today: Date,
+): DeliveryStats {
   const stats: DeliveryStats = { totalAtivos: 0, atrasados: 0, hoje: 0, futuros: 0 }
 
   for (const order of orders) {

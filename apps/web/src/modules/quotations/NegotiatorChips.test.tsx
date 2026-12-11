@@ -35,7 +35,9 @@ describe('NegotiatorChips', () => {
   })
 
   it('cada negociador selecionado usa uma cor própria, não uma única cor de destaque genérica', () => {
-    const { rerender } = render(<NegotiatorChips counts={counts} selected="n1" onSelect={vi.fn()} />)
+    const { rerender } = render(
+      <NegotiatorChips counts={counts} selected="n1" onSelect={vi.fn()} />,
+    )
     const lucasSelectedClass = screen.getByRole('button', { name: /lucas/i }).className
 
     rerender(<NegotiatorChips counts={counts} selected="n2" onSelect={vi.fn()} />)

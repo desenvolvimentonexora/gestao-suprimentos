@@ -49,19 +49,27 @@ describe('ImportMappingForm', () => {
   it('exige que os campos obrigatórios sejam mapeados', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />,
+    )
 
     await user.click(screen.getByRole('button', { name: /confirmar mapeamento/i }))
 
-    expect(await screen.findAllByText('Selecione a coluna correspondente.')).toHaveLength(2)
-    expect(screen.getByText('Mapeie pelo menos o material ou o código do insumo.')).toBeInTheDocument()
+    expect(await screen.findAllByText('Selecione a coluna correspondente.')).toHaveLength(
+      2,
+    )
+    expect(
+      screen.getByText('Mapeie pelo menos o material ou o código do insumo.'),
+    ).toBeInTheDocument()
     expect(onConfirm).not.toHaveBeenCalled()
   })
 
   it('aceita mapear só o código do insumo quando não há coluna de material genérico', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />,
+    )
 
     await user.selectOptions(screen.getByLabelText('Unidade'), 'Obra')
     await user.selectOptions(screen.getByLabelText('Código do insumo'), 'Insumo')
@@ -84,7 +92,9 @@ describe('ImportMappingForm', () => {
   it('confirma o mapeamento preenchido', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />,
+    )
 
     await user.selectOptions(screen.getByLabelText('Unidade'), 'Obra')
     await user.selectOptions(screen.getByLabelText('Material'), 'Insumo')
@@ -118,7 +128,9 @@ describe('ImportMappingForm', () => {
   it('exige o valor de "aberto" quando a coluna de situação é mapeada', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />,
+    )
 
     await user.selectOptions(screen.getByLabelText('Unidade'), 'Obra')
     await user.selectOptions(screen.getByLabelText('Material'), 'Insumo')
@@ -126,14 +138,18 @@ describe('ImportMappingForm', () => {
     await user.selectOptions(screen.getByLabelText('Situação da SOL'), 'Sit')
     await user.click(screen.getByRole('button', { name: /confirmar mapeamento/i }))
 
-    expect(await screen.findByText('Informe qual valor da coluna indica uma SOL aberta.')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Informe qual valor da coluna indica uma SOL aberta.'),
+    ).toBeInTheDocument()
     expect(onConfirm).not.toHaveBeenCalled()
   })
 
   it('inclui a situação e o valor de "aberto" no mapeamento confirmado', async () => {
     const user = userEvent.setup()
     const onConfirm = vi.fn()
-    render(<ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />)
+    render(
+      <ImportMappingForm columns={columns} onConfirm={onConfirm} onCancel={vi.fn()} />,
+    )
 
     await user.selectOptions(screen.getByLabelText('Unidade'), 'Obra')
     await user.selectOptions(screen.getByLabelText('Material'), 'Insumo')

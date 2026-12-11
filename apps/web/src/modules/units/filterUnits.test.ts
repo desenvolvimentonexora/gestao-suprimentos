@@ -31,7 +31,12 @@ describe('filterUnits', () => {
   const units: UnitRow[] = [
     makeUnit({ id: 'u1', name: 'UP Graça', type: 'obra', status: 'active' }),
     makeUnit({ id: 'u2', name: 'UP Barra', type: 'obra', status: 'completed' }),
-    makeUnit({ id: 'u3', name: 'Escritório Central', type: 'escritorio', status: 'active' }),
+    makeUnit({
+      id: 'u3',
+      name: 'Escritório Central',
+      type: 'escritorio',
+      status: 'active',
+    }),
   ]
 
   it('retorna todas as unidades sem filtros', () => {

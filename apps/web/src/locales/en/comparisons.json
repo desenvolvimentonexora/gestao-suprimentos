@@ -1,0 +1,185 @@
+{
+  "shared": {
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} items",
+    "fornecedores_one": "{{count}} supplier",
+    "fornecedores_other": "{{count}} suppliers",
+    "byOn": "by {{name}} on {{date}}",
+    "note": "💬 Note: {{note}}",
+    "summary": "{{total}} • {{items}} • {{suppliers}}"
+  },
+  "comparisonPage": {
+    "queueApprovals": "Approval Queue",
+    "queueReleases": "Change Queue",
+    "queueOrders": "Order Queue",
+    "history": "History",
+    "novaEqualizacao": "New Leveling",
+    "importarPedidos": "Import Orders",
+    "filaDeAprovacoes": "Approval Queue",
+    "filaDeAlteracoes": "Change Queue",
+    "historico": "History",
+    "equalizacaoPadrao": "Standard Leveling",
+    "compareCotacoesItemAItem": "Compare quotes item by item.",
+    "detalhadaItensA": "Detailed (A items)",
+    "emBreveDependeDeClassificacao": "Coming soon — depends on ABC classification.",
+    "pelaConcorrencia": "By Competition",
+    "emBreveModuloFuturoDo": "Coming soon — future roadmap module.",
+    "anexarFotoDoProdutoPor": "Attach product photo per supplier (Decoration)",
+    "nenhumaRequisicaoProntaParaEqualizar": "No requests ready to level. A SOL only appears here with at least 3 quotes received.",
+    "aguardandoAprovacao": "Awaiting approval",
+    "imprimir": "Print",
+    "excel": "Excel",
+    "pedido": "Order",
+    "editar": "Edit",
+    "enviarPAprovacao": "Send for approval",
+    "nova": "New"
+  },
+  "awaitingOrderList": {
+    "count_one": "{{count}} released awaiting order",
+    "count_other": "{{count}} released awaiting order",
+    "releasedBy": "✔ Released for order by {{name}} on {{date}}",
+    "liberadasProntoParaPedido": "Released · Ready for order",
+    "nenhumaComparacaoLiberadaAguardandoPedid": "No released comparison awaiting an order.",
+    "ver": "View"
+  },
+  "pendingApprovalsList": {
+    "count": "{{count}} awaiting approval",
+    "rejectionReasonRequired": "Enter the rejection reason.",
+    "aguardandoSuaDecisaoAprovarOu": "Awaiting your decision · Approve or reject",
+    "nenhumaComparacaoAguardandoAprovacao": "No comparison awaiting approval.",
+    "motivoDaRejeicaoObrigatorioPara": "Rejection reason (required to reject)",
+    "confirmarRejeicao": "Confirm rejection",
+    "cancelar": "Cancel",
+    "ver": "View",
+    "aprovar": "Approve",
+    "rejeitar": "Reject"
+  },
+  "pendingReleaseList": {
+    "count": "{{count}} awaiting release",
+    "reasonRequired": "Enter the reason.",
+    "approvedBy": "✔ Approved by {{name}} on {{date}}",
+    "aguardandoSuaDecisaoLiberarOu": "Awaiting your decision · Release or do not release",
+    "nenhumaComparacaoAprovadaAguardandoLiber": "No approved comparison awaiting release.",
+    "aguardandoComprovante": "Awaiting proof",
+    "motivoObrigatorioParaNaoLiberar": "Reason (required to not release)",
+    "confirmarNaoLiberar": "Confirm do not release",
+    "cancelar": "Cancel",
+    "ver": "View",
+    "confirmarComprovante": "Confirm proof",
+    "naoLiberar": "Do not release",
+    "cobrarFinanceiro": "Chase finance",
+    "liberar": "Release"
+  },
+  "comparisonTable": {
+    "unmatched_one": "{{count}} unmatched item",
+    "unmatched_other": "{{count}} unmatched items",
+    "reinclude": "Re-include {{name}}",
+    "exclude": "Exclude {{name}}",
+    "freightOf": "Freight {{name}}",
+    "paymentOf": "Payment {{name}}",
+    "deliveryOf": "Delivery {{name}}",
+    "combinedBest": "🏆 Best combined price: {{value}}",
+    "descricao": "Description",
+    "und": "Unit",
+    "qtde": "Qty",
+    "melhorForn": "Best supplier",
+    "vUnit": "Unit price",
+    "total": "Total",
+    "frete": "Freight",
+    "pagamento": "Payment",
+    "entregaDias": "Delivery (days)"
+  },
+  "extractedItemsReview": {
+    "selectAll": "Select the system item for every row.",
+    "confidence": "Confidence: {{percent}}%",
+    "confiraOsItensExtraidosDo": "Review the items extracted from the PDF. Correct the item, price or lead time if the AI got it wrong.",
+    "frete": "Freight",
+    "condicaoDePagamento": "Payment terms",
+    "itemDoSistema": "System item",
+    "selecione": "Select…",
+    "precoUnitario": "Unit price",
+    "prazoDias": "Lead time (days)",
+    "cancelar": "Cancel",
+    "confirmarItens": "Confirm items"
+  },
+  "historyList": {
+    "released": "Released",
+    "rejected": "Rejected",
+    "issued": "Issued",
+    "cancelled": "Cancelled",
+    "orderLine": "Order {{number}} · {{status}}",
+    "nenhumaComparacaoNoHistoricoAinda": "No comparisons in the history yet."
+  },
+  "importQuotationPdfModal": {
+    "failed": "Failed to process the PDF.",
+    "adicionarCotacaoPorPdf": "Add quote from PDF",
+    "fornecedor": "Supplier",
+    "selecione": "Select…",
+    "pdfDoOrcamento": "Quote PDF",
+    "extraindoDadosDoPdf": "Extracting data from the PDF…",
+    "tentarNovamente": "Try again"
+  },
+  "orderImport": {
+    "errorsSheet": "Errors",
+    "imported_one": "{{count}} order imported.",
+    "imported_other": "{{count}} orders imported.",
+    "errorsCount_one": " {{count}} row with an error.",
+    "errorsCount_other": " {{count}} rows with errors.",
+    "rowError": "Row {{row}}: {{reason}}"
+  },
+  "orderImportMapping": {
+    "pickColumn": "Select the matching column.",
+    "mapMaterialOrCode": "Map at least the material or the supply code.",
+    "doNotMap": "Do not map",
+    "description": "Indicate which column of the order spreadsheet corresponds to each system field. When the SOL matches an already released comparison, the order uses its unit — the “Unit” column is only used when the SOL is not found (standalone order).",
+    "externalRef": "SOL no.",
+    "orderNumber": "Order no.",
+    "unit": "Unit",
+    "supplier": "Supplier",
+    "material": "Material",
+    "materialCode": "Supply code",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "expectedDeliveryDate": "Expected delivery date"
+  },
+  "parseOrder": {
+    "orderNumberMissing": "Order number not provided.",
+    "alreadyImported": "Order already imported for SOL \"{{value}}\".",
+    "unitNotFound": "Unit not found: \"{{value}}\".",
+    "supplierNotFound": "Supplier not found: \"{{value}}\".",
+    "invalidQuantity": "Invalid quantity: \"{{value}}\".",
+    "invalidPrice": "Invalid unit price: \"{{value}}\"."
+  },
+  "reviewUnmatchedItemsModal": {
+    "title": "Unmatched items — {{supplier}}",
+    "nenhumItemPendenteDeRevisao": "No items pending review.",
+    "aCapturaAutomaticaNaoConseguiu": "The automatic capture could not identify these items with enough confidence. Select which SOL item each one corresponds to before confirming."
+  },
+  "sourceCards": {
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "supplierN": "Supplier {{n}}",
+    "solicitacoes": "Requests"
+  },
+  "comparisonIdentificationHeader": {
+    "solicitacao": "Request",
+    "equalizacaoDeOrcamentos": "Quote Leveling",
+    "equalizadoPor": "Leveled by"
+  },
+  "comparisonNotes": {
+    "observacoes": "Notes"
+  },
+  "orderImportMappingForm": {
+    "cancelar": "Cancel",
+    "confirmarMapeamento": "Confirm mapping"
+  },
+  "orderImportModal": {
+    "importarPedidos": "Import orders",
+    "selecioneAPlanilhaXlsxDo": "Select the purchase order spreadsheet (.xlsx) exported from the ERP. When a row has the SOL number and it matches an already released comparison, the order is linked to it; otherwise it becomes a standalone order.",
+    "baixarLinhasComErro": "Download rows with errors",
+    "concluir": "Done"
+  },
+  "ordersQueueModal": {
+    "filaDePedidos": "Order Queue"
+  }
+}

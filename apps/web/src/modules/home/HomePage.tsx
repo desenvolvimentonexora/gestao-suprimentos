@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Paperclip } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { useTranslation } from 'react-i18next'
+import { LanguageSwitcher, ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { sectorRegistry } from '../registry'
 import { getGreeting } from './getGreeting'
@@ -26,6 +28,9 @@ export function HomePage({
   now = new Date(),
   pendingWork,
 }: HomePageProps) {
+  const changeLocale = useChangeLocale()
+  const { t } = useTranslation()
+  const { t: tRegistry } = useTranslation('registry')
   const pendingWorkSegments = pendingWork ? getPendingWorkMessage(pendingWork) : null
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
 
@@ -38,14 +43,18 @@ export function HomePage({
           className="h-10 w-auto object-contain brightness-0 invert"
         />
         <div className="flex items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
-            aria-label="Abrir suporte"
+            aria-label={t('nav.openSupport')}
             onClick={() => setTaskBoardOpen(true)}
             className="flex items-center gap-1.5 rounded-full border border-white/30 bg-black/20 px-4 py-1.5 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
           >
             <Paperclip size={16} aria-hidden="true" />
-            Suporte
+            {t('nav.support')}
           </button>
           <UserMenu
             userName={fullName}
@@ -60,7 +69,7 @@ export function HomePage({
                   onClick={closeMenu}
                   className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-bg"
                 >
-                  Administração
+                  {t('nav.admin')}
                 </Link>
               )
             }
@@ -88,7 +97,14 @@ export function HomePage({
       <div className="mx-auto mt-10 max-w-[960px]">
         <ModuleGrid>
           {sectorRegistry.map((item) => (
-            <ModuleCard key={item.id} {...item} />
+            <ModuleCard
+              key={item.id}
+              icon={item.icon}
+              status={item.status}
+              route={item.route}
+              label={tRegistry(`${item.id}.label`)}
+              description={tRegistry(`${item.id}.description`)}
+            />
           ))}
         </ModuleGrid>
       </div>
@@ -99,7 +115,7 @@ export function HomePage({
           onClick={onSignOut}
           className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
         >
-          ↩ Sair da conta
+          {t('nav.signOutAccount')}
         </button>
       </div>
 

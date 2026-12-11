@@ -2,13 +2,19 @@ import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../components'
 import type { MaterialRow, MaterialVariantRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface InsumosModalProps {
   isOpen: boolean
   onClose: () => void
   materials: MaterialRow[]
   variants: MaterialVariantRow[]
-  onCreateVariant: (materialId: string, code: string, description: string, unitOfMeasure: string) => void
+  onCreateVariant: (
+    materialId: string,
+    code: string,
+    description: string,
+    unitOfMeasure: string,
+  ) => void
   isCreating: boolean
   onDeleteVariant: (variantId: string) => void
   isDeleting: boolean
@@ -35,6 +41,7 @@ export function InsumosModal({
   onDeleteVariant,
   isDeleting,
 }: InsumosModalProps) {
+  const { t } = useTranslation('suppliers')
   const [search, setSearch] = useState('')
   const [showNewForm, setShowNewForm] = useState(false)
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
@@ -71,19 +78,24 @@ export function InsumosModal({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Insumos" maxWidthClassName="max-w-2xl">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('insumosModal.insumos')}
+      maxWidthClassName="max-w-2xl"
+    >
       <div className="flex flex-col gap-3">
         <div className="flex gap-2">
           <input
             type="search"
-            placeholder="Buscar por material, código ou descrição"
+            placeholder={t('insumosModal.buscarPorMaterialCodigoOu')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           {!showNewForm && (
             <Button type="button" onClick={openNewForm}>
-              + Novo insumo
+              {t('insumosModal.novoInsumo')}
             </Button>
           )}
         </div>
@@ -92,7 +104,7 @@ export function InsumosModal({
           <div className="flex flex-col gap-2 rounded border border-line p-3">
             <div className="flex flex-col gap-1">
               <label htmlFor="insumo-material" className="text-sm font-medium text-ink">
-                Material
+                {t('insumosModal.material')}
               </label>
               <select
                 id="insumo-material"
@@ -107,19 +119,31 @@ export function InsumosModal({
                 ))}
               </select>
             </div>
-            <Input label="Código" value={code} onChange={(e) => setCode(e.target.value)} />
-            <Input label="Descrição" value={description} onChange={(e) => setDescription(e.target.value)} />
             <Input
-              label="Unidade"
+              label={t('insumosModal.codigo')}
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+            />
+            <Input
+              label={t('insumosModal.descricao')}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+            <Input
+              label={t('insumosModal.unidade')}
               value={unitOfMeasure}
               onChange={(e) => setUnitOfMeasure(e.target.value)}
             />
             <div className="flex gap-2">
-              <Button type="button" onClick={handleCreate} disabled={!materialId || !code.trim() || isCreating}>
-                Adicionar insumo
+              <Button
+                type="button"
+                onClick={handleCreate}
+                disabled={!materialId || !code.trim() || isCreating}
+              >
+                {t('insumosModal.adicionarInsumo')}
               </Button>
               <Button type="button" variant="ghost" onClick={closeNewForm}>
-                Cancelar
+                {t('insumosModal.cancelar')}
               </Button>
             </div>
           </div>
@@ -127,14 +151,21 @@ export function InsumosModal({
 
         <div className="flex max-h-80 flex-col divide-y divide-line overflow-y-auto">
           {filteredVariants.length === 0 ? (
-            <p className="py-4 text-sm text-ink-muted">Nenhum insumo encontrado.</p>
+            <p className="py-4 text-sm text-ink-muted">
+              {t('insumosModal.nenhumInsumoEncontrado')}
+            </p>
           ) : (
             filteredVariants.map((variant) => (
-              <div key={variant.id} className="flex items-center justify-between gap-2 py-2">
+              <div
+                key={variant.id}
+                className="flex items-center justify-between gap-2 py-2"
+              >
                 <span className="text-sm text-ink">{variantLabel(variant)}</span>
                 <button
                   type="button"
-                  aria-label={`Excluir ${variantLabel(variant)}`}
+                  aria-label={t('insumosModal.deleteItem', {
+                    name: variantLabel(variant),
+                  })}
                   onClick={() => onDeleteVariant(variant.id)}
                   disabled={isDeleting}
                   className="shrink-0 text-ink-muted hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"

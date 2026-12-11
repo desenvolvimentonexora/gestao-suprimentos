@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { applyTheme } from '../../core/theme'
 import { Button, Card, Input } from '../../components'
 import type { BrandValues, ThemeValues } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface IdentitySectionProps {
   brand: BrandValues
@@ -43,7 +44,14 @@ function ColorField({
   )
 }
 
-export function IdentitySection({ brand, theme, onSave, onUploadLogo, isSaving }: IdentitySectionProps) {
+export function IdentitySection({
+  brand,
+  theme,
+  onSave,
+  onUploadLogo,
+  isSaving,
+}: IdentitySectionProps) {
+  const { t } = useTranslation('admin')
   const [brandValues, setBrandValues] = useState<BrandValues>(brand)
   const [themeValues, setThemeValues] = useState<ThemeValues>(theme)
   const [isUploadingLogo, setIsUploadingLogo] = useState(false)
@@ -76,58 +84,83 @@ export function IdentitySection({ brand, theme, onSave, onUploadLogo, isSaving }
   return (
     <Card>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold text-ink">Identidade e tema</h2>
+        <h2 className="text-lg font-semibold text-ink">
+          {t('identitySection.identidadeETema')}
+        </h2>
 
         <Input
-          label="Nome da marca"
+          label={t('identitySection.nomeDaMarca')}
           value={brandValues.name}
-          onChange={(e) => setBrandValues((current) => ({ ...current, name: e.target.value }))}
+          onChange={(e) =>
+            setBrandValues((current) => ({ ...current, name: e.target.value }))
+          }
         />
         <Input
-          label="Subtítulo da marca"
+          label={t('identitySection.subtituloDaMarca')}
           value={brandValues.subtitle}
-          onChange={(e) => setBrandValues((current) => ({ ...current, subtitle: e.target.value }))}
+          onChange={(e) =>
+            setBrandValues((current) => ({ ...current, subtitle: e.target.value }))
+          }
         />
         <Input
-          label="Tagline"
+          label={t('identitySection.tagline')}
           value={brandValues.tagline}
-          onChange={(e) => setBrandValues((current) => ({ ...current, tagline: e.target.value }))}
+          onChange={(e) =>
+            setBrandValues((current) => ({ ...current, tagline: e.target.value }))
+          }
         />
 
         <div className="flex flex-col gap-1">
           <label htmlFor="admin-logo-upload" className="text-sm font-medium text-ink">
-            Logo
+            {t('identitySection.logo')}
           </label>
           <div className="flex items-center gap-3">
             {brandValues.logoUrl && (
-              <img src={brandValues.logoUrl} alt="Logo atual" className="h-10 rounded border border-line" />
+              <img
+                src={brandValues.logoUrl}
+                alt={t('identity.currentLogo')}
+                className="h-10 rounded border border-line"
+              />
             )}
-            <input id="admin-logo-upload" type="file" accept="image/*" onChange={handleLogoChange} />
+            <input
+              id="admin-logo-upload"
+              type="file"
+              accept="image/*"
+              onChange={handleLogoChange}
+            />
           </div>
-          {isUploadingLogo && <p className="text-xs text-ink-muted">Enviando…</p>}
+          {isUploadingLogo && (
+            <p className="text-xs text-ink-muted">{t('identitySection.enviando')}</p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <ColorField
-            label="Cor primária"
+            label={t('identitySection.corPrimaria')}
             value={themeValues.primary}
-            onChange={(value) => setThemeValues((current) => ({ ...current, primary: value }))}
+            onChange={(value) =>
+              setThemeValues((current) => ({ ...current, primary: value }))
+            }
           />
           <ColorField
-            label="Cor primária escura"
+            label={t('identitySection.corPrimariaEscura')}
             value={themeValues.primaryDark}
-            onChange={(value) => setThemeValues((current) => ({ ...current, primaryDark: value }))}
+            onChange={(value) =>
+              setThemeValues((current) => ({ ...current, primaryDark: value }))
+            }
           />
           <ColorField
-            label="Destaque/acento"
+            label={t('identitySection.destaqueAcento')}
             value={themeValues.accent}
-            onChange={(value) => setThemeValues((current) => ({ ...current, accent: value }))}
+            onChange={(value) =>
+              setThemeValues((current) => ({ ...current, accent: value }))
+            }
           />
         </div>
 
         <div className="flex justify-end">
           <Button type="submit" disabled={isSaving}>
-            Salvar identidade
+            {t('identitySection.salvarIdentidade')}
           </Button>
         </div>
       </form>

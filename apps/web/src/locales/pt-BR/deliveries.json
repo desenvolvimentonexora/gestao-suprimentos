@@ -1,0 +1,117 @@
+{
+  "deliveryCalendarGrid": {
+    "legenda": "Legenda:",
+    "more": "+{{count}} mais"
+  },
+  "deliveryCalendarPage": {
+    "cobradorDeEntregas": "Cobrador de Entregas",
+    "calendarioDePedidosDeCompra": "Calendário de pedidos de compra por obra.",
+    "exportarAtrasados": "Exportar Atrasados",
+    "importarPcs": "Importar PCs",
+    "monitorDeNfSefaz": "Monitor de NF (SEFAZ)",
+    "totalAtivos": "Total Ativos",
+    "atrasados": "Atrasados",
+    "hoje": "Hoje",
+    "futuros": "Futuros",
+    "mesAnterior": "Mês anterior",
+    "proximoMes": "Próximo mês",
+    "buscarPorNDoPc": "Buscar por nº do PC ou fornecedor",
+    "filtrarPorObra": "Filtrar por obra",
+    "todasAsObras": "Todas as obras"
+  },
+  "deliveryNotesField": {
+    "observacoes": "Observações",
+    "escreverObservacao": "Escrever observação...",
+    "add": "+ Add"
+  },
+  "deliveryOrderDetailModal": {
+    "pedido": "Pedido",
+    "obra": "Obra:",
+    "semContatoCadastrado": "Sem contato cadastrado.",
+    "enviarCobranca": "Enviar Cobrança",
+    "whatsapp": "WhatsApp",
+    "verPedido": "Ver Pedido",
+    "reagendar": "Reagendar",
+    "entregaParcial": "Entrega Parcial",
+    "pedidoChegou": "Pedido Chegou",
+    "orderTitle": "Pedido {{number}}",
+    "pcNumber": "PC {{number}}",
+    "deliveryOn": "Entrega em {{date}}",
+    "totalSummary": "{{orders}} no total ({{items}})",
+    "qty": "Qtd {{quantity}} {{unit}}",
+    "arrivedOn": "Chegou em {{date}}",
+    "noEmail": "Fornecedor sem e-mail cadastrado",
+    "noPhone": "Fornecedor sem telefone cadastrado"
+  },
+  "deliveryOrderViewModal": {
+    "pedido": "Pedido",
+    "insumosPendentes": "Insumos Pendentes",
+    "nenhumItemPendenteTodosOs": "Nenhum item pendente — todos os subpedidos já chegaram.",
+    "subpedido": "Subpedido",
+    "codigo": "Código",
+    "descricao": "Descrição",
+    "qtd": "Qtd",
+    "unidade": "Unidade",
+    "valor": "Valor",
+    "center": "Centro",
+    "orderDate": "Data do Pedido",
+    "requestedDelivery": "Entrega Solicitada",
+    "orderDelivery": "Entrega Pedido",
+    "subOrders": "Subpedidos",
+    "pendingItems": "Itens Pendentes",
+    "totalValue": "Valor Total",
+    "negotiatedBy": "Negociado Por",
+    "detailedTitle": "Pedido {{number}} — detalhado"
+  },
+  "deliveryRescheduleModal": {
+    "reagendarEntrega": "Reagendar entrega",
+    "novaDataDeEntrega": "Nova Data de Entrega",
+    "motivoOpcional": "Motivo (opcional)",
+    "cancelar": "Cancelar",
+    "confirmarReagendamento": "Confirmar Reagendamento",
+    "currentDate": "Data atual de entrega: {{date}}"
+  },
+  "status": {
+    "atrasado": "Atrasado",
+    "hoje": "Hoje",
+    "no_prazo": "No prazo",
+    "chegou_ar_pendente": "Chegou · AR pendente"
+  },
+  "weekdays": {
+    "sun": "Dom",
+    "mon": "Seg",
+    "tue": "Ter",
+    "wed": "Qua",
+    "thu": "Qui",
+    "fri": "Sex",
+    "sat": "Sáb"
+  },
+  "shared": {
+    "subpedidos_one": "{{count}} subpedido",
+    "subpedidos_other": "{{count}} subpedidos",
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} itens"
+  },
+  "export": {
+    "sheet": "Atrasados",
+    "pc": "Nº PC",
+    "supplier": "Fornecedor",
+    "unit": "Obra",
+    "expectedDate": "Entrega prevista",
+    "daysLate": "Dias em atraso"
+  },
+  "deliveryDayOrdersModal": {
+    "title": "Pedidos de {{date}}",
+    "titleFallback": "Pedidos do dia"
+  },
+  "validation": {
+    "newDateRequired": "Informe a nova data de entrega.",
+    "newDateDifferent": "A nova data precisa ser diferente da atual."
+  },
+  "cobranca": {
+    "subject": "Cobrança de entrega — PC {{number}}",
+    "lateNote_one": " e já está {{count}} dia em atraso",
+    "lateNote_other": " e já está {{count}} dias em atraso",
+    "body": "Olá, {{supplier}},\n\nO pedido PC {{number}} (obra {{unit}}) tinha entrega combinada para {{date}}{{lateNote}}.\n\nPoderiam confirmar a previsão de entrega?\n\nObrigado."
+  }
+}

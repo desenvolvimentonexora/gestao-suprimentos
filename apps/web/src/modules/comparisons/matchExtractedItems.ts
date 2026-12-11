@@ -1,13 +1,13 @@
-import type { ComparisonRequestItemRow, ExtractedItemReview, ExtractedQuoteItem } from './types'
+import type {
+  ComparisonRequestItemRow,
+  ExtractedItemReview,
+  ExtractedQuoteItem,
+} from './types'
 
 const MATCH_THRESHOLD = 0.3
 
 function normalize(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim()
+  return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 }
 
 function similarity(a: string, b: string): number {
@@ -44,7 +44,8 @@ export function matchExtractedItems(
       }
     }
 
-    const matched = bestMatch && bestMatch.confidence >= MATCH_THRESHOLD ? bestMatch : null
+    const matched =
+      bestMatch && bestMatch.confidence >= MATCH_THRESHOLD ? bestMatch : null
 
     return {
       ...extracted,

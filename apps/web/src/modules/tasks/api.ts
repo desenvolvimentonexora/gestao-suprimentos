@@ -1,17 +1,28 @@
 import { supabase } from '../../lib/supabase'
-import type { TaskCard, TaskCardAttachment, TaskCardFormValues, TaskCardEventType, TaskStatus } from './types'
+import type {
+  TaskCard,
+  TaskCardAttachment,
+  TaskCardFormValues,
+  TaskCardEventType,
+  TaskStatus,
+} from './types'
 
 const TASK_CARD_COLUMNS =
   'id, title, description, status, created_at, created_by, last_moved_event_type, last_moved_at, last_moved_by'
 const ATTACHMENTS_BUCKET = 'task-card-attachments'
 const SIGNED_URL_EXPIRES_IN_SECONDS = 60 * 10
 
-async function resolveUserNames(userIds: (string | null)[]): Promise<Map<string, string>> {
+async function resolveUserNames(
+  userIds: (string | null)[],
+): Promise<Map<string, string>> {
   const ids = [...new Set(userIds.filter(Boolean))] as string[]
   const namesByUserId = new Map<string, string>()
   if (ids.length === 0) return namesByUserId
 
-  const { data: users, error } = await supabase.from('users').select('id, full_name').in('id', ids)
+  const { data: users, error } = await supabase
+    .from('users')
+    .select('id, full_name')
+    .in('id', ids)
   if (error) throw error
   for (const user of users) namesByUserId.set(user.id, user.full_name)
   return namesByUserId
@@ -112,7 +123,10 @@ export async function validateTaskCard(userId: string, cardId: string): Promise<
   if (error) throw error
 }
 
-export async function updateTaskCard(cardId: string, values: TaskCardFormValues): Promise<void> {
+export async function updateTaskCard(
+  cardId: string,
+  values: TaskCardFormValues,
+): Promise<void> {
   const { error } = await supabase
     .from('task_cards')
     .update({
@@ -132,7 +146,9 @@ export async function deleteTaskCard(cardId: string): Promise<void> {
   if (error) throw error
 }
 
-export async function fetchTaskCardAttachments(taskCardId: string): Promise<TaskCardAttachment[]> {
+export async function fetchTaskCardAttachments(
+  taskCardId: string,
+): Promise<TaskCardAttachment[]> {
   const { data, error } = await supabase
     .from('task_card_attachments')
     .select('id, file_name, file_path')
@@ -169,7 +185,9 @@ export async function uploadTaskCardAttachment(
 ): Promise<void> {
   const filePath = `${tenantId}/${taskCardId}/${Date.now()}-${file.name}`
 
-  const { error: uploadError } = await supabase.storage.from(ATTACHMENTS_BUCKET).upload(filePath, file)
+  const { error: uploadError } = await supabase.storage
+    .from(ATTACHMENTS_BUCKET)
+    .upload(filePath, file)
   if (uploadError) throw uploadError
 
   const { error } = await supabase.from('task_card_attachments').insert({
@@ -182,8 +200,13 @@ export async function uploadTaskCardAttachment(
   if (error) throw error
 }
 
-export async function deleteTaskCardAttachment(attachmentId: string, filePath: string): Promise<void> {
-  const { error: storageError } = await supabase.storage.from(ATTACHMENTS_BUCKET).remove([filePath])
+export async function deleteTaskCardAttachment(
+  attachmentId: string,
+  filePath: string,
+): Promise<void> {
+  const { error: storageError } = await supabase.storage
+    .from(ATTACHMENTS_BUCKET)
+    .remove([filePath])
   if (storageError) throw storageError
 
   const { error } = await supabase

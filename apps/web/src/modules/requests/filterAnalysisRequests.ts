@@ -26,7 +26,10 @@ export function filterAnalysisRequests(
     if (unitId && request.unitId !== unitId) return false
     if (tier && getUrgencyTier(request.neededBy, today).tier !== tier) return false
     if (normalizedSearch) {
-      const displayNumber = formatRequestNumber(request.externalRef, request.sequenceNumber)
+      const displayNumber = formatRequestNumber(
+        request.externalRef,
+        request.sequenceNumber,
+      )
       const matchesNumber = displayNumber.toLowerCase().includes(normalizedSearch)
       const matchesUnit = request.unitName.toLowerCase().includes(normalizedSearch)
       const matchesMaterial = request.items.some((item) =>

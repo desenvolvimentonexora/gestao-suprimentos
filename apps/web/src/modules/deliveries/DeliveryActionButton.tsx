@@ -17,7 +17,11 @@ const TONE_CLASSES: Record<DeliveryActionTone, string> = {
   neutral: 'border-line bg-surface text-ink hover:bg-bg',
 }
 
-export function DeliveryActionButton({ tone, className = '', ...props }: DeliveryActionButtonProps) {
+export function DeliveryActionButton({
+  tone,
+  className = '',
+  ...props
+}: DeliveryActionButtonProps) {
   return (
     <button
       type="button"

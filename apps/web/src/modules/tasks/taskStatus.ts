@@ -2,11 +2,12 @@ import type { TaskStatus } from './types'
 
 export const STATUS_ORDER: TaskStatus[] = ['a_fazer', 'fazendo', 'feito']
 
-export const STATUS_LABELS: Record<TaskStatus, string> = {
-  a_fazer: 'Backlog',
-  fazendo: 'Em andamento',
-  feito: 'Concluído',
-}
+// Chaves do namespace tasks (textos em locales/<idioma>/tasks.json).
+export const STATUS_KEYS = {
+  a_fazer: 'status.a_fazer',
+  fazendo: 'status.fazendo',
+  feito: 'status.feito',
+} as const satisfies Record<TaskStatus, string>
 
 export function getPreviousStatus(status: TaskStatus): TaskStatus | null {
   const index = STATUS_ORDER.indexOf(status)

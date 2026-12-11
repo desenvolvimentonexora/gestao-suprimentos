@@ -6,6 +6,7 @@ import {
   useTaskCardAttachments,
   useUploadTaskCardAttachment,
 } from './queries'
+import { useTranslation } from 'react-i18next'
 
 export interface TaskCardAttachmentsSectionProps {
   taskCardId: string
@@ -18,6 +19,7 @@ export function TaskCardAttachmentsSection({
   tenantId,
   userId,
 }: TaskCardAttachmentsSectionProps) {
+  const { t } = useTranslation('tasks')
   const uploadInputId = useId()
   const attachmentsQuery = useTaskCardAttachments(taskCardId)
   const uploadAttachment = useUploadTaskCardAttachment(tenantId, userId)
@@ -29,18 +31,21 @@ export function TaskCardAttachmentsSection({
     <div className="flex flex-col gap-2">
       <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
         <Paperclip size={12} aria-hidden="true" />
-        Anexos
+        {t('taskCardAttachmentsSection.anexos')}
       </span>
 
       {attachmentsQuery.isLoading ? (
         <p className="flex items-center gap-2 text-sm text-ink-muted">
-          <Spinner /> Carregando anexos...
+          <Spinner /> {t('taskCardAttachmentsSection.carregandoAnexos')}
         </p>
       ) : (
         attachments.length > 0 && (
           <ul className="flex flex-col gap-1">
             {attachments.map((attachment) => (
-              <li key={attachment.id} className="flex items-center justify-between gap-2 text-sm">
+              <li
+                key={attachment.id}
+                className="flex items-center justify-between gap-2 text-sm"
+              >
                 <a
                   href={attachment.url}
                   target="_blank"
@@ -51,9 +56,14 @@ export function TaskCardAttachmentsSection({
                 </a>
                 <button
                   type="button"
-                  aria-label={`Excluir ${attachment.fileName}`}
+                  aria-label={t('taskCardAttachmentsSection.deleteFile', {
+                    name: attachment.fileName,
+                  })}
                   onClick={() =>
-                    deleteAttachment.mutate({ attachmentId: attachment.id, filePath: attachment.filePath })
+                    deleteAttachment.mutate({
+                      attachmentId: attachment.id,
+                      filePath: attachment.filePath,
+                    })
                   }
                   className="shrink-0 text-ink-muted hover:text-red-600"
                 >
@@ -67,7 +77,7 @@ export function TaskCardAttachmentsSection({
 
       <div>
         <label htmlFor={uploadInputId} className="text-xs text-ink-muted">
-          Anexar imagem ou arquivo
+          {t('taskCardAttachmentsSection.anexarImagemOuArquivo')}
         </label>
         <input
           id={uploadInputId}

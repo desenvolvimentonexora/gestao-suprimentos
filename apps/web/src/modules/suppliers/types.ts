@@ -3,11 +3,39 @@ export interface CategoryRow {
   name: string
   slug: string
   icon: string
+  /** Traduções curadas (sem IA), ex.: { en: 'Engineering' }. */
+  name_i18n?: Record<string, string> | null
+}
+
+export interface MaterialTranslationSuggestion {
+  id: string
+  en: string
+  es: string
+  warning: 'tokens' | 'missing' | null
+  lostTokens?: string[]
+}
+
+/** Tradução enviada junto ao salvar um material. `keepSource`: não tocou na tradução — mantém a base antiga (fica desatualizada). */
+export interface MaterialTranslationInput {
+  enabled: boolean
+  en: string
+  es: string
+  keepSource: boolean
+}
+
+export interface MaterialFormValues {
+  name: string
+  categoryId: string
+  icon: string
+  translation?: MaterialTranslationInput
 }
 
 export interface MaterialRow {
   id: string
   name: string
+  translate_enabled?: boolean
+  name_i18n?: Record<string, string> | null
+  name_i18n_source?: string | null
   categoryId: string
   supplierCount: number
   icon: string

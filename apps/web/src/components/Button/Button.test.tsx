@@ -33,7 +33,9 @@ describe('Button', () => {
 
   it('aplica o estilo translúcido do variant on-primary, para uso sobre fundo em degradê', () => {
     render(<Button variant="on-primary">Importar Excel</Button>)
-    expect(screen.getByRole('button', { name: 'Importar Excel' }).className).toContain('text-on-primary')
+    expect(screen.getByRole('button', { name: 'Importar Excel' }).className).toContain(
+      'text-on-primary',
+    )
   })
 
   it('aplica o estilo preenchido de destaque do variant accent, distinto de primary e secondary', () => {
@@ -48,7 +50,9 @@ describe('Button', () => {
 
   it('aplica um azul de destaque no variant info, para ações que não são de marca', () => {
     render(<Button variant="info">Relatório</Button>)
-    expect(screen.getByRole('button', { name: 'Relatório' }).className).toContain('bg-blue')
+    expect(screen.getByRole('button', { name: 'Relatório' }).className).toContain(
+      'bg-blue',
+    )
   })
 
   it('aplica vermelho preenchido no variant danger, para ações destrutivas', () => {
@@ -58,12 +62,16 @@ describe('Button', () => {
 
   it('aplica roxo preenchido no variant violet, para ações de conferência (não é cor de marca)', () => {
     render(<Button variant="violet">Confirmar comprovante</Button>)
-    expect(screen.getByRole('button', { name: 'Confirmar comprovante' }).className).toContain('bg-violet')
+    expect(
+      screen.getByRole('button', { name: 'Confirmar comprovante' }).className,
+    ).toContain('bg-violet')
   })
 
   it('aplica laranja preenchido no variant warning, para ações de recusa/alerta', () => {
     render(<Button variant="warning">Não liberar</Button>)
-    expect(screen.getByRole('button', { name: 'Não liberar' }).className).toContain('bg-orange')
+    expect(screen.getByRole('button', { name: 'Não liberar' }).className).toContain(
+      'bg-orange',
+    )
   })
 
   it('aplica verde esmeralda no variant success, distinto da cor de marca', () => {

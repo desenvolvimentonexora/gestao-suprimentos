@@ -32,7 +32,10 @@ const MINIMUM_QUOTATIONS_TO_EQUALIZE = 3
 async function fetchUserNames(userIds: (string | null)[]): Promise<Map<string, string>> {
   const uniqueIds = [...new Set(userIds.filter((id): id is string => Boolean(id)))]
   if (uniqueIds.length === 0) return new Map()
-  const { data, error } = await supabase.from('users').select('id, full_name').in('id', uniqueIds)
+  const { data, error } = await supabase
+    .from('users')
+    .select('id, full_name')
+    .in('id', uniqueIds)
   if (error) throw error
   return new Map(data.map((user) => [user.id, user.full_name]))
 }
@@ -49,7 +52,9 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
   if (error) throw error
 
   const quotationIds = data.flatMap((row) =>
-    row.quotations.filter((quotation) => !quotation.deleted_at && quotation.status === 'received').map((quotation) => quotation.id),
+    row.quotations
+      .filter((quotation) => !quotation.deleted_at && quotation.status === 'received')
+      .map((quotation) => quotation.id),
   )
   const { data: unmatchedRows, error: unmatchedError } = await supabase
     .from('quotation_unmatched_items')
@@ -59,7 +64,10 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
   if (unmatchedError) throw unmatchedError
   const unmatchedCountByQuotationId = new Map<string, number>()
   for (const row of unmatchedRows) {
-    unmatchedCountByQuotationId.set(row.quotation_id, (unmatchedCountByQuotationId.get(row.quotation_id) ?? 0) + 1)
+    unmatchedCountByQuotationId.set(
+      row.quotation_id,
+      (unmatchedCountByQuotationId.get(row.quotation_id) ?? 0) + 1,
+    )
   }
 
   const requestIds = data.map((row) => row.id)
@@ -72,7 +80,9 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
 
   if (comparisonsError) throw comparisonsError
 
-  const namesByUserId = await fetchUserNames(comparisonsData.map((comparison) => comparison.created_by))
+  const namesByUserId = await fetchUserNames(
+    comparisonsData.map((comparison) => comparison.created_by),
+  )
 
   const comparisonByRequestId = new Map(
     comparisonsData.map((comparison) => [
@@ -81,7 +91,9 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
         id: comparison.id,
         status: comparison.status as ComparisonStatus,
         winningQuotationId: comparison.winning_quotation_id,
-        createdByName: comparison.created_by ? (namesByUserId.get(comparison.created_by) ?? null) : null,
+        createdByName: comparison.created_by
+          ? (namesByUserId.get(comparison.created_by) ?? null)
+          : null,
         createdAt: comparison.created_at,
         notes: comparison.notes,
       },
@@ -105,7 +117,8 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
         .map((quotation) => ({
           quotationId: quotation.id,
           supplierName: quotation.suppliers?.name ?? '',
-          freight: quotation.freight_amount === null ? null : Number(quotation.freight_amount),
+          freight:
+            quotation.freight_amount === null ? null : Number(quotation.freight_amount),
           paymentTerms: quotation.payment_terms,
           deliveryDays: quotation.delivery_days,
           unmatchedItemsCount: unmatchedCountByQuotationId.get(quotation.id) ?? 0,
@@ -147,7 +160,11 @@ export async function fetchSupplierOptions(): Promise<SupplierOption[]> {
   return data
 }
 
-export async function getOrCreateDraftComparison(tenantId: string, requestId: string, userId: string): Promise<string> {
+export async function getOrCreateDraftComparison(
+  tenantId: string,
+  requestId: string,
+  userId: string,
+): Promise<string> {
   const { data: existing, error: existingError } = await supabase
     .from('comparisons')
     .select('id')
@@ -174,7 +191,12 @@ export async function createPdfQuotation(
 ): Promise<string> {
   const { data, error } = await supabase
     .from('quotations')
-    .insert({ tenant_id: tenantId, request_id: requestId, supplier_id: supplierId, status: 'pending' })
+    .insert({
+      tenant_id: tenantId,
+      request_id: requestId,
+      supplier_id: supplierId,
+      status: 'pending',
+    })
     .select('id')
     .single()
   if (error) throw error
@@ -195,7 +217,12 @@ export async function uploadQuotationAttachment(
 
   const { data, error } = await supabase
     .from('quotation_attachments')
-    .insert({ tenant_id: tenantId, quotation_id: quotationId, file_name: file.name, storage_path: storagePath })
+    .insert({
+      tenant_id: tenantId,
+      quotation_id: quotationId,
+      file_name: file.name,
+      storage_path: storagePath,
+    })
     .select('id')
     .single()
   if (error) throw error
@@ -218,7 +245,8 @@ export async function confirmExtractedItems(
   terms: { freight: number | null; paymentTerms: string | null },
 ): Promise<void> {
   const matchedItems = reviewedItems.filter(
-    (item): item is ExtractedItemReview & { requestItemId: string } => item.requestItemId !== null,
+    (item): item is ExtractedItemReview & { requestItemId: string } =>
+      item.requestItemId !== null,
   )
 
   const { data: insertedItems, error: itemsError } = await supabase
@@ -259,7 +287,9 @@ export async function confirmExtractedItems(
   if (quotationError) throw quotationError
 }
 
-export async function fetchUnmatchedQuotationItems(quotationId: string): Promise<UnmatchedQuotationItemRow[]> {
+export async function fetchUnmatchedQuotationItems(
+  quotationId: string,
+): Promise<UnmatchedQuotationItemRow[]> {
   const { data, error } = await supabase
     .from('quotation_unmatched_items')
     .select('id, description, quantity, unit_price, lead_time_days')
@@ -283,7 +313,8 @@ export async function resolveUnmatchedQuotationItems(
   items: (ExtractedItemReview & { unmatchedItemId: string })[],
 ): Promise<void> {
   const resolvedItems = items.filter(
-    (item): item is typeof item & { requestItemId: string } => item.requestItemId !== null,
+    (item): item is typeof item & { requestItemId: string } =>
+      item.requestItemId !== null,
   )
   if (resolvedItems.length === 0) return
 
@@ -329,7 +360,10 @@ export interface QuotationTermsInput {
   deliveryDays: number | null
 }
 
-export async function updateQuotationTerms(quotationId: string, terms: QuotationTermsInput): Promise<void> {
+export async function updateQuotationTerms(
+  quotationId: string,
+  terms: QuotationTermsInput,
+): Promise<void> {
   const { error } = await supabase
     .from('quotations')
     .update({
@@ -341,7 +375,10 @@ export async function updateQuotationTerms(quotationId: string, terms: Quotation
   if (error) throw error
 }
 
-export async function updateComparisonNotes(comparisonId: string, notes: string): Promise<void> {
+export async function updateComparisonNotes(
+  comparisonId: string,
+  notes: string,
+): Promise<void> {
   const { error } = await supabase
     .from('comparisons')
     .update({ notes: notes.trim() === '' ? null : notes })
@@ -404,7 +441,9 @@ export async function sendToApproval(comparisonId: string): Promise<void> {
 export async function fetchPendingApprovals(): Promise<PendingApprovalRow[]> {
   const { data, error } = await supabase
     .from('comparisons')
-    .select('id, created_by, created_at, requests(id, external_ref, sequence_number, notes, units(name))')
+    .select(
+      'id, created_by, created_at, requests(id, external_ref, sequence_number, notes, units(name))',
+    )
     .eq('status', 'pending_approval')
     .is('deleted_at', null)
   if (error) throw error
@@ -413,7 +452,9 @@ export async function fetchPendingApprovals(): Promise<PendingApprovalRow[]> {
 
   const { data: winnerRows, error: winnersError } = await supabase
     .from('comparison_winners')
-    .select('comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id, payment_terms))')
+    .select(
+      'comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id, payment_terms))',
+    )
     .in('comparison_id', comparisonIds.length > 0 ? comparisonIds : [''])
   if (winnersError) throw winnersError
 
@@ -428,7 +469,10 @@ export async function fetchPendingApprovals(): Promise<PendingApprovalRow[]> {
     })
     linesByComparisonId.set(row.comparison_id, list)
     if (!paymentTermsByComparisonId.has(row.comparison_id)) {
-      paymentTermsByComparisonId.set(row.comparison_id, row.quotation_items?.quotations?.payment_terms ?? null)
+      paymentTermsByComparisonId.set(
+        row.comparison_id,
+        row.quotation_items?.quotations?.payment_terms ?? null,
+      )
     }
   }
 
@@ -447,7 +491,9 @@ export async function fetchPendingApprovals(): Promise<PendingApprovalRow[]> {
       supplierCount: summary.supplierCount,
       paymentConditionNote: paymentTermsByComparisonId.get(row.id) ?? null,
       note: row.requests?.notes ?? null,
-      submittedByName: row.created_by ? (namesByUserId.get(row.created_by) ?? null) : null,
+      submittedByName: row.created_by
+        ? (namesByUserId.get(row.created_by) ?? null)
+        : null,
       submittedAt: row.created_at,
     }
   })
@@ -478,7 +524,9 @@ export async function fetchPendingReleases(): Promise<PendingReleaseRow[]> {
 
   const { data: winnerRows, error: winnersError } = await supabase
     .from('comparison_winners')
-    .select('comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id, payment_terms))')
+    .select(
+      'comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id, payment_terms))',
+    )
     .in('comparison_id', comparisonIds.length > 0 ? comparisonIds : [''])
   if (winnersError) throw winnersError
 
@@ -493,11 +541,16 @@ export async function fetchPendingReleases(): Promise<PendingReleaseRow[]> {
     })
     linesByComparisonId.set(row.comparison_id, list)
     if (!paymentTermsByComparisonId.has(row.comparison_id)) {
-      paymentTermsByComparisonId.set(row.comparison_id, row.quotation_items?.quotations?.payment_terms ?? null)
+      paymentTermsByComparisonId.set(
+        row.comparison_id,
+        row.quotation_items?.quotations?.payment_terms ?? null,
+      )
     }
   }
 
-  const namesByUserId = await fetchUserNames(data.flatMap((row) => [row.created_by, row.approved_by]))
+  const namesByUserId = await fetchUserNames(
+    data.flatMap((row) => [row.created_by, row.approved_by]),
+  )
 
   return data.map((row) => {
     const summary = summarizeWinners(linesByComparisonId.get(row.id) ?? [])
@@ -512,9 +565,13 @@ export async function fetchPendingReleases(): Promise<PendingReleaseRow[]> {
       supplierCount: summary.supplierCount,
       paymentConditionNote: paymentTermsByComparisonId.get(row.id) ?? null,
       note: row.requests?.notes ?? null,
-      submittedByName: row.created_by ? (namesByUserId.get(row.created_by) ?? null) : null,
+      submittedByName: row.created_by
+        ? (namesByUserId.get(row.created_by) ?? null)
+        : null,
       submittedAt: row.created_at,
-      approvedByName: row.approved_by ? (namesByUserId.get(row.approved_by) ?? null) : null,
+      approvedByName: row.approved_by
+        ? (namesByUserId.get(row.approved_by) ?? null)
+        : null,
       approvedAt: row.approved_at,
       financialChargeRequested: row.financial_charge_requested,
       paymentProofConfirmedAt: row.payment_proof_confirmed_at,
@@ -542,7 +599,10 @@ export async function releaseComparison(input: ReleaseComparisonInput): Promise<
   if (error) throw error
 }
 
-export async function setFinancialChargeRequested(comparisonId: string, value: boolean): Promise<void> {
+export async function setFinancialChargeRequested(
+  comparisonId: string,
+  value: boolean,
+): Promise<void> {
   const { error } = await supabase
     .from('comparisons')
     .update({ financial_charge_requested: value })
@@ -553,7 +613,9 @@ export async function setFinancialChargeRequested(comparisonId: string, value: b
 export async function fetchHistory(): Promise<HistoryRow[]> {
   const { data, error } = await supabase
     .from('comparisons')
-    .select('id, status, rejection_reason, released_at, requests(external_ref, units(name))')
+    .select(
+      'id, status, rejection_reason, released_at, requests(external_ref, units(name))',
+    )
     .in('status', ['released', 'rejected'])
     .is('deleted_at', null)
     .order('updated_at', { ascending: false })
@@ -569,7 +631,10 @@ export async function fetchHistory(): Promise<HistoryRow[]> {
   if (ordersError) throw ordersError
 
   const orderByComparisonId = new Map(
-    orders.map((order) => [order.comparison_id, { orderNumber: order.order_number, status: order.status as OrderStatus }]),
+    orders.map((order) => [
+      order.comparison_id,
+      { orderNumber: order.order_number, status: order.status as OrderStatus },
+    ]),
   )
 
   return data.map((row) => ({
@@ -600,12 +665,16 @@ export async function fetchReleasedAwaitingOrder(): Promise<ReleasedComparisonRo
   if (ordersError) throw ordersError
 
   const orderedComparisonIds = new Set(existingOrders.map((order) => order.comparison_id))
-  const awaiting = comparisons.filter((comparison) => !orderedComparisonIds.has(comparison.id))
+  const awaiting = comparisons.filter(
+    (comparison) => !orderedComparisonIds.has(comparison.id),
+  )
   const comparisonIds = awaiting.map((comparison) => comparison.id)
 
   const { data: winnerRows, error: winnersError } = await supabase
     .from('comparison_winners')
-    .select('comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id))')
+    .select(
+      'comparison_id, request_items(quantity), quotation_items(unit_price, quotations(supplier_id))',
+    )
     .in('comparison_id', comparisonIds.length > 0 ? comparisonIds : [''])
   if (winnersError) throw winnersError
 
@@ -620,7 +689,9 @@ export async function fetchReleasedAwaitingOrder(): Promise<ReleasedComparisonRo
     linesByComparisonId.set(row.comparison_id, list)
   }
 
-  const namesByUserId = await fetchUserNames(awaiting.flatMap((row) => [row.created_by, row.released_by]))
+  const namesByUserId = await fetchUserNames(
+    awaiting.flatMap((row) => [row.created_by, row.released_by]),
+  )
 
   return awaiting.map((comparison) => {
     const summary = summarizeWinners(linesByComparisonId.get(comparison.id) ?? [])
@@ -635,9 +706,13 @@ export async function fetchReleasedAwaitingOrder(): Promise<ReleasedComparisonRo
       itemCount: summary.itemCount,
       supplierCount: summary.supplierCount,
       note: comparison.requests?.notes ?? null,
-      submittedByName: comparison.created_by ? (namesByUserId.get(comparison.created_by) ?? null) : null,
+      submittedByName: comparison.created_by
+        ? (namesByUserId.get(comparison.created_by) ?? null)
+        : null,
       submittedAt: comparison.created_at,
-      releasedByName: comparison.released_by ? (namesByUserId.get(comparison.released_by) ?? null) : null,
+      releasedByName: comparison.released_by
+        ? (namesByUserId.get(comparison.released_by) ?? null)
+        : null,
       releasedAt: comparison.released_at,
     }
   })
@@ -653,17 +728,18 @@ export async function fetchOrderImportMapping(): Promise<OrderImportColumnMappin
   return (data?.column_mapping as OrderImportColumnMapping | undefined) ?? null
 }
 
-export async function saveOrderImportMapping(tenantId: string, mapping: OrderImportColumnMapping): Promise<void> {
-  const { error } = await supabase
-    .from('import_mappings')
-    .upsert(
-      {
-        tenant_id: tenantId,
-        import_type: IMPORT_TYPE_ORDERS,
-        column_mapping: mapping as unknown as Record<string, string>,
-      },
-      { onConflict: 'tenant_id,import_type' },
-    )
+export async function saveOrderImportMapping(
+  tenantId: string,
+  mapping: OrderImportColumnMapping,
+): Promise<void> {
+  const { error } = await supabase.from('import_mappings').upsert(
+    {
+      tenant_id: tenantId,
+      import_type: IMPORT_TYPE_ORDERS,
+      column_mapping: mapping as unknown as Record<string, string>,
+    },
+    { onConflict: 'tenant_id,import_type' },
+  )
   if (error) throw error
 }
 
@@ -733,7 +809,10 @@ export async function fetchOrderImportContext(): Promise<OrderImportContext> {
   }
 }
 
-export async function bulkImportOrders(tenantId: string, groups: OrderImportGroup[]): Promise<void> {
+export async function bulkImportOrders(
+  tenantId: string,
+  groups: OrderImportGroup[],
+): Promise<void> {
   for (const group of groups) {
     const { data: order, error: orderError } = await supabase
       .from('orders')
@@ -764,4 +843,3 @@ export async function bulkImportOrders(tenantId: string, groups: OrderImportGrou
     if (itemsError) throw itemsError
   }
 }
-

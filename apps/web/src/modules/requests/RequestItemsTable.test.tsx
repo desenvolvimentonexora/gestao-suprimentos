@@ -46,7 +46,14 @@ describe('RequestItemsTable', () => {
     render(
       <RequestItemsTable
         {...baseProps()}
-        items={[makeItem({ id: 'i2', materialCode: null, materialDescription: null, materialName: 'Areia' })]}
+        items={[
+          makeItem({
+            id: 'i2',
+            materialCode: null,
+            materialDescription: null,
+            materialName: 'Areia',
+          }),
+        ]}
       />,
     )
     const row = screen.getByText('Areia').closest('tr')
@@ -57,7 +64,10 @@ describe('RequestItemsTable', () => {
     render(
       <RequestItemsTable
         {...baseProps()}
-        items={[makeItem({ id: 'i1' }), makeItem({ id: 'i2', materialName: 'Areia', materialCode: null })]}
+        items={[
+          makeItem({ id: 'i1' }),
+          makeItem({ id: 'i2', materialName: 'Areia', materialCode: null }),
+        ]}
       />,
     )
     expect(screen.getByText('SOL 42/001')).toBeInTheDocument()
@@ -68,7 +78,10 @@ describe('RequestItemsTable', () => {
     render(
       <RequestItemsTable
         {...baseProps()}
-        items={[makeItem({ id: 'i1' }), makeItem({ id: 'i2', materialName: 'Areia', materialCode: null })]}
+        items={[
+          makeItem({ id: 'i1' }),
+          makeItem({ id: 'i2', materialName: 'Areia', materialCode: null }),
+        ]}
         diasValue="-4 dias"
       />,
     )

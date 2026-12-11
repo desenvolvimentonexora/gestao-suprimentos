@@ -3,32 +3,39 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { VocabularySection } from './VocabularySection'
 
-const vocabulary = { unit: 'Obra', request: 'SOL', supplier: 'Fornecedor', material: 'Material' }
+const flat = { unit: 'Obra', request: 'SOL' }
 
 describe('VocabularySection', () => {
-  it('pré-preenche cada rótulo com o valor atual', () => {
-    render(<VocabularySection vocabulary={vocabulary} onSave={vi.fn()} isSaving={false} />)
+  it('pré-preenche com as sobrescritas do idioma; formato antigo vale como pt-BR', () => {
+    render(<VocabularySection vocabulary={flat} onSave={vi.fn()} isSaving={false} />)
     expect(screen.getByLabelText('Unidade')).toHaveValue('Obra')
     expect(screen.getByLabelText('Requisição / SOL')).toHaveValue('SOL')
-    expect(screen.getByLabelText('Fornecedor')).toHaveValue('Fornecedor')
-    expect(screen.getByLabelText('Material')).toHaveValue('Material')
+    expect(screen.getByLabelText('Fornecedor')).toHaveValue('')
+    expect(screen.getByLabelText('Fornecedor')).toHaveAttribute(
+      'placeholder',
+      'Fornecedor',
+    )
   })
 
-  it('chama onSave com os valores editados', async () => {
+  it('edita por idioma e grava só o que foi sobrescrito', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
-    render(<VocabularySection vocabulary={vocabulary} onSave={onSave} isSaving={false} />)
+    render(<VocabularySection vocabulary={flat} onSave={onSave} isSaving={false} />)
 
-    const unitInput = screen.getByLabelText('Unidade')
-    await user.clear(unitInput)
-    await user.type(unitInput, 'Loja')
-    await user.click(screen.getByRole('button', { name: /salvar/i }))
+    await user.click(screen.getByRole('button', { name: 'English' }))
+    expect(screen.getByLabelText('Unidade')).toHaveValue('')
+    expect(screen.getByLabelText('Unidade')).toHaveAttribute('placeholder', 'Unit')
+    await user.type(screen.getByLabelText('Unidade'), 'Site')
+    await user.click(screen.getByRole('button', { name: /salvar vocabulário/i }))
 
-    expect(onSave).toHaveBeenCalledWith({ unit: 'Loja', request: 'SOL', supplier: 'Fornecedor', material: 'Material' })
+    expect(onSave).toHaveBeenCalledWith({
+      'pt-BR': { unit: 'Obra', request: 'SOL' },
+      en: { unit: 'Site' },
+    })
   })
 
   it('desabilita o botão salvar enquanto está salvando', () => {
-    render(<VocabularySection vocabulary={vocabulary} onSave={vi.fn()} isSaving />)
-    expect(screen.getByRole('button', { name: /salvar/i })).toBeDisabled()
+    render(<VocabularySection vocabulary={flat} onSave={vi.fn()} isSaving />)
+    expect(screen.getByRole('button', { name: /salvar vocabulário/i })).toBeDisabled()
   })
 })

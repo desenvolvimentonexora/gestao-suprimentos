@@ -37,7 +37,10 @@ describe('getDeliveryStatus', () => {
   })
 
   it('é "chegou_ar_pendente" quando marcado como chegado, mesmo que a data já tenha passado', () => {
-    const order = makeOrder({ expectedDeliveryDate: '2026-09-10', deliveredAt: '2026-09-14T10:00:00Z' })
+    const order = makeOrder({
+      expectedDeliveryDate: '2026-09-10',
+      deliveredAt: '2026-09-14T10:00:00Z',
+    })
     expect(getDeliveryStatus(order, today)).toBe('chegou_ar_pendente')
   })
 })
@@ -53,7 +56,12 @@ describe('isActiveDelivery', () => {
 
   it('é false quando o AR já foi confirmado', () => {
     expect(
-      isActiveDelivery(makeOrder({ deliveredAt: '2026-09-14T10:00:00Z', deliveryReceiptConfirmedAt: '2026-09-16T10:00:00Z' })),
+      isActiveDelivery(
+        makeOrder({
+          deliveredAt: '2026-09-14T10:00:00Z',
+          deliveryReceiptConfirmedAt: '2026-09-16T10:00:00Z',
+        }),
+      ),
     ).toBe(false)
   })
 })

@@ -11,7 +11,10 @@ import {
 } from './api'
 
 export function useActiveDeliveryOrders() {
-  return useQuery({ queryKey: ['active-delivery-orders'], queryFn: fetchActiveDeliveryOrders })
+  return useQuery({
+    queryKey: ['active-delivery-orders'],
+    queryFn: fetchActiveDeliveryOrders,
+  })
 }
 
 export function useUnitOptions() {
@@ -45,8 +48,13 @@ export function useMarkOrderDelivered(orderId: string) {
 export function useMarkOrderItemDelivered(orderId: string) {
   const invalidate = useInvalidateDeliveryOrder(orderId)
   return useMutation({
-    mutationFn: ({ orderItemId, delivered }: { orderItemId: string; delivered: boolean }) =>
-      markOrderItemDelivered(orderItemId, delivered),
+    mutationFn: ({
+      orderItemId,
+      delivered,
+    }: {
+      orderItemId: string
+      delivered: boolean
+    }) => markOrderItemDelivered(orderItemId, delivered),
     onSuccess: invalidate,
   })
 }

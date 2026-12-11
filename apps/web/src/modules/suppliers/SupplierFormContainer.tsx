@@ -22,7 +22,9 @@ export function SupplierFormContainer({
   onClose,
   allMaterialVariants,
 }: SupplierFormContainerProps) {
-  const detailQuery = useSupplierDetail(state?.mode === 'edit' ? (state.supplierId ?? null) : null)
+  const detailQuery = useSupplierDetail(
+    state?.mode === 'edit' ? (state.supplierId ?? null) : null,
+  )
   const createSupplier = useCreateSupplier(tenantId)
   const updateSupplier = useUpdateSupplier(tenantId)
 
@@ -31,7 +33,10 @@ export function SupplierFormContainer({
 
   function handleSubmit(values: SupplierFormValues) {
     if (state?.mode === 'edit' && state.supplierId) {
-      updateSupplier.mutate({ supplierId: state.supplierId, values }, { onSuccess: onClose })
+      updateSupplier.mutate(
+        { supplierId: state.supplierId, values },
+        { onSuccess: onClose },
+      )
     } else {
       createSupplier.mutate(values, { onSuccess: onClose })
     }

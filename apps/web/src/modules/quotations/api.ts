@@ -1,5 +1,10 @@
 import { supabase } from '../../lib/supabase'
-import type { NegotiatingAttachmentRow, NegotiatingRequestRow, NegotiatorOption, QuotationStatus } from './types'
+import type {
+  NegotiatingAttachmentRow,
+  NegotiatingRequestRow,
+  NegotiatorOption,
+  QuotationStatus,
+} from './types'
 
 const SIGNED_URL_EXPIRES_IN_SECONDS = 60 * 10
 
@@ -62,7 +67,10 @@ export async function fetchNegotiatorOptions(): Promise<NegotiatorOption[]> {
   return data.map((row) => ({ id: row.id, name: row.full_name }))
 }
 
-export async function updateNegotiator(requestId: string, negotiatorId: string | null): Promise<void> {
+export async function updateNegotiator(
+  requestId: string,
+  negotiatorId: string | null,
+): Promise<void> {
   const { error } = await supabase
     .from('requests')
     .update({ negotiator_id: negotiatorId })
@@ -70,7 +78,10 @@ export async function updateNegotiator(requestId: string, negotiatorId: string |
   if (error) throw error
 }
 
-export async function updateNegotiationNotes(requestId: string, notes: string): Promise<void> {
+export async function updateNegotiationNotes(
+  requestId: string,
+  notes: string,
+): Promise<void> {
   const { error } = await supabase
     .from('requests')
     .update({ notes: notes || null })
@@ -79,7 +90,10 @@ export async function updateNegotiationNotes(requestId: string, notes: string): 
 }
 
 export async function sendBackToDispatch(requestId: string): Promise<void> {
-  const { error } = await supabase.from('requests').update({ status: 'open' }).eq('id', requestId)
+  const { error } = await supabase
+    .from('requests')
+    .update({ status: 'open' })
+    .eq('id', requestId)
   if (error) throw error
 }
 
@@ -91,7 +105,9 @@ export async function discardQuotation(quotationId: string): Promise<void> {
   if (error) throw error
 }
 
-export async function fetchQuotationAttachmentUrl(quotationId: string): Promise<string | null> {
+export async function fetchQuotationAttachmentUrl(
+  quotationId: string,
+): Promise<string | null> {
   const { data: attachment, error: attachmentError } = await supabase
     .from('quotation_attachments')
     .select('storage_path')
@@ -113,12 +129,19 @@ export async function fetchQuotationAttachmentUrl(quotationId: string): Promise<
 // (fetchRequestAttachments/fetchRequestAttachmentUrl) — duplicado aqui
 // porque módulo não importa de módulo. Reúne o PDF da SOL e as cotações
 // recebidas pro popup de arquivos do card em negociação.
-export async function fetchNegotiatingAttachments(requestId: string): Promise<NegotiatingAttachmentRow[]> {
+export async function fetchNegotiatingAttachments(
+  requestId: string,
+): Promise<NegotiatingAttachmentRow[]> {
   const [solResult, quotationResult] = await Promise.all([
-    supabase.from('request_attachments').select('id, file_name').eq('request_id', requestId),
+    supabase
+      .from('request_attachments')
+      .select('id, file_name')
+      .eq('request_id', requestId),
     supabase
       .from('quotation_attachments')
-      .select('id, file_name, quotation_id, quotations!inner(request_id, status, suppliers(name))')
+      .select(
+        'id, file_name, quotation_id, quotations!inner(request_id, status, suppliers(name))',
+      )
       .eq('quotations.request_id', requestId)
       .neq('quotations.status', 'discarded'),
   ])

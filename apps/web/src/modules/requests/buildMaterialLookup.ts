@@ -13,7 +13,10 @@ export interface MaterialLookup {
 // Mapa "só se for único": ignora chaves usadas por mais de uma variante, em
 // vez de deixar a última sobrescrever a anterior — evita casar (errado, e em
 // silêncio) com a variante que por acaso entrou por último no array.
-function buildUniqueMap(materials: MaterialOption[], getKey: (material: MaterialOption) => string | null): Map<string, string> {
+function buildUniqueMap(
+  materials: MaterialOption[],
+  getKey: (material: MaterialOption) => string | null,
+): Map<string, string> {
   const counts = new Map<string, number>()
   for (const material of materials) {
     const raw = getKey(material)
@@ -47,6 +50,7 @@ export function buildMaterialLookup(materials: MaterialOption[]): MaterialLookup
   return {
     findByCode: (code) => byCode.get(normalizeName(code)) ?? null,
     findByName: (name) => byName.get(normalizeName(name)) ?? null,
-    findByDescription: (description) => byDescription.get(normalizeName(description)) ?? null,
+    findByDescription: (description) =>
+      byDescription.get(normalizeName(description)) ?? null,
   }
 }

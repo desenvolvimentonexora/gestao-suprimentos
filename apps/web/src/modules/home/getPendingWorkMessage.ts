@@ -1,3 +1,5 @@
+import { i18n } from '../../core/i18n'
+
 export interface PendingWorkSummary {
   dueTodayCount: number
 }
@@ -7,12 +9,14 @@ export interface PendingWorkSegment {
   href: string
 }
 
-export function getPendingWorkMessage(summary: PendingWorkSummary): PendingWorkSegment[] | null {
+export function getPendingWorkMessage(
+  summary: PendingWorkSummary,
+): PendingWorkSegment[] | null {
   if (summary.dueTodayCount === 0) return null
 
   return [
     {
-      text: `${summary.dueTodayCount} ${summary.dueTodayCount === 1 ? 'requisição vence' : 'requisições vencem'} hoje`,
+      text: i18n.t('pendingWork.dueToday', { ns: 'home', count: summary.dueTodayCount }),
       href: '/suprimentos/disparo-solicitacoes',
     },
   ]

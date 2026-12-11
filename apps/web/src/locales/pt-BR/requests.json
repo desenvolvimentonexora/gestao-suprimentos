@@ -1,0 +1,236 @@
+{
+  "analiseSolicitacoesPage": {
+    "analiseDeSolicitacoes": "Análise de Solicitações",
+    "engenheiros": "Engenheiros",
+    "importarSolicitacoesDoDia": "Importar Solicitações do Dia",
+    "importarPdfDaSolicitacao": "Importar PDF da Solicitação",
+    "filtrarPorCentro": "Filtrar por centro",
+    "todosOsCentros": "Todos os centros",
+    "novaSolicitacao": "+ Nova solicitação"
+  },
+  "analysisRequestCard": {
+    "pedirProrrogacao": "Pedir prorrogação",
+    "liberarProDisparo": "Liberar pro Disparo"
+  },
+  "disparoSolicitacoesPage": {
+    "disparoDeSolicitacoes": "Disparo de Solicitações",
+    "limparNf": "Limpar NF",
+    "buscarSolSumida": "Buscar SOL sumida"
+  },
+  "disparoSolModal": {
+    "obraDetectada": "Obra detectada:",
+    "categoriaDoMaterialAssunto": "Categoria do material (assunto)",
+    "insumosRelacionadosAEstaSol": "Insumos relacionados a esta SOL",
+    "selecioneOsInsumosDaAgenda": "Selecione os insumos da Agenda que correspondem aos itens desta SOL. Os fornecedores aparecerão abaixo automaticamente.",
+    "buscarInsumo": "Buscar insumo",
+    "observacao": "Observação",
+    "ficamRegistradasAteASol": "Ficam registradas até a SOL ser aprovada.",
+    "cancelar": "Cancelar",
+    "abrirGmailEMarcarComo": "Abrir Gmail e marcar como enviada",
+    "dispatch": "Disparar {{label}}",
+    "bodyUnit": "Obra: {{unit}}",
+    "bodyCategory": "Categoria: {{category}}",
+    "bodySupplies": "Insumos: {{list}}",
+    "bodyNotes": "Observação: {{notes}}",
+    "suppliersRegistered_one": "{{count}} fornecedor cadastrado",
+    "suppliersRegistered_other": "{{count}} fornecedores cadastrados"
+  },
+  "extensionModal": {
+    "pedirProrrogacao": "Pedir prorrogação",
+    "novaDataProposta": "Nova data proposta",
+    "motivo": "Motivo",
+    "enviar": "Enviar",
+    "newDateRequired": "Informe a nova data de entrega proposta.",
+    "reasonRequired": "Informe o motivo da prorrogação.",
+    "currentDelivery": "Entrega atual: {{date}}"
+  },
+  "importMappingForm": {
+    "indiqueQualColunaDaPlanilha": "Indique qual coluna da planilha corresponde a cada campo do sistema.",
+    "valorQueIndicaSolAberta": "Valor que indica SOL aberta",
+    "exAb": "Ex.: \"AB\"",
+    "linhasComOutroValorNessa": "Linhas com outro valor nessa coluna são ignoradas na importação.",
+    "cancelar": "Cancelar",
+    "confirmarMapeamento": "Confirmar mapeamento"
+  },
+  "importRequestPdfModal": {
+    "importarPdfDaSolicitacao": "Importar PDF da Solicitação",
+    "selecioneOPdfDaSolicitacao": "Selecione o PDF da Solicitação exportado do ERP. Os dados extraídos abrem no formulário de cadastro pra você revisar e completar antes de salvar — nenhuma requisição é criada automaticamente.",
+    "lendoOPdf": "Lendo o PDF..."
+  },
+  "importRequestsModal": {
+    "importarRequisicoes": "Importar requisições",
+    "selecioneAPlanilhaXlsxCom": "Selecione a planilha (.xlsx) com as requisições do dia.",
+    "mapeamentoDeColunasAplicadoAutomaticamen": "Mapeamento de colunas aplicado automaticamente (igual ao da última importação).",
+    "baixarLinhasComErro": "Baixar linhas com erro",
+    "concluir": "Concluir"
+  },
+  "requestAttachmentsModal": {
+    "carregandoArquivos": "Carregando arquivos...",
+    "pdfDaSolicitacao": "PDF da Solicitação",
+    "pdfDaSolicitacaoAindaNao": "PDF da Solicitação ainda não gerado — disponível depois do Disparo.",
+    "ver": "Ver",
+    "cotacoesRecebidas": "Cotações recebidas",
+    "nenhumaCotacaoRecebidaAinda": "Nenhuma cotação recebida ainda.",
+    "discardQuotation": "Descartar cotação de {{name}}"
+  },
+  "requestCard": {
+    "dispararSol": "Disparar SOL",
+    "editar": "Editar",
+    "cancelar": "Cancelar",
+    "retrying": "Tentando de novo...",
+    "retryAuto": "Tentar disparo automático novamente",
+    "negotiateWithQuotes": "Tenho {{count}} orçamentos → Enviar para negociação"
+  },
+  "requestDocumentsPage": {
+    "documentos": "Documentos",
+    "obras": "Obras",
+    "nenhumaObraCadastrada": "Nenhuma obra cadastrada.",
+    "selecioneUmaObraPraVer": "Selecione uma obra pra ver as Solicitações.",
+    "nenhumaSolicitacaoEncontradaParaEsta": "Nenhuma Solicitação encontrada para esta obra.",
+    "verArquivos": "Ver arquivos"
+  },
+  "requestFormModal": {
+    "selecione": "Selecione…",
+    "prazo": "Prazo",
+    "nExterno": "N° externo",
+    "itens": "Itens",
+    "material": "Material",
+    "quantidade": "Quantidade",
+    "unidadeDeMedida": "Unidade de medida",
+    "adicionarItem": "+ Adicionar item",
+    "selectMaterial": "Selecione o material.",
+    "invalidQuantity": "Informe uma quantidade válida.",
+    "selectUnit": "Selecione a unidade.",
+    "addItem": "Adicione ao menos um item.",
+    "unit": "Unidade",
+    "newRequest": "Nova requisição",
+    "editRequest": "Editar requisição",
+    "createRequest": "Criar requisição",
+    "saveChanges": "Salvar alterações",
+    "removeItem": "Remover item {{n}}"
+  },
+  "requestItemsTable": {
+    "centro": "Centro",
+    "insumoSub": "Insumo-Sub",
+    "sit": "Sit",
+    "especificacao": "Especificação",
+    "unid": "Unid",
+    "qtd": "Qtd",
+    "solicitacao": "Solicitação",
+    "entregaSol": "Entrega SOL.",
+    "dataSolic": "Data Solic.",
+    "dataAut": "Data Aut.",
+    "dias": "Dias"
+  },
+  "requestNotesField": {
+    "observacoes": "Observações",
+    "ficamRegistradasAteASol": "(ficam registradas até a SOL ser aprovada)",
+    "adicionarObservacao": "Adicionar observação...",
+    "adicionar": "+ Adicionar"
+  },
+  "requestsTable": {
+    "buscarPorUnidadeOuN": "Buscar por unidade ou n° externo",
+    "filtrarPorStatus": "Filtrar por status",
+    "todosOsStatus": "Todos os status",
+    "filtrarPorUnidade": "Filtrar por unidade",
+    "todosOsCentros": "Todos os centros",
+    "novaRequisicao": "+ Nova requisição",
+    "nenhumaRequisicaoAindaImporteUma": "Nenhuma requisição ainda. Importe uma planilha ou crie a primeira.",
+    "confirmCancel": "Cancelar a requisição de \"{{unit}}\"?"
+  },
+  "shared": {
+    "genericActionError": "Não foi possível concluir a ação. Tente novamente.",
+    "viewFilesOf": "Ver arquivos de {{number}}",
+    "requestedOn": "Solicitada em {{date}}",
+    "deliveryOn": "Entrega {{date}}",
+    "deleteRequestOf": "Excluir requisição de {{unit}}",
+    "editRequestOf": "Editar requisição de {{unit}}",
+    "cancelRequestOf": "Cancelar requisição de {{unit}}",
+    "fileNotFound": "Arquivo não encontrado.",
+    "openFileFailed": "Não foi possível abrir o arquivo. Tente novamente.",
+    "autoDispatched": "SOL despachada automaticamente — já está em Em Negociação."
+  },
+  "status": {
+    "draft": "Rascunho",
+    "open": "Aberta",
+    "negotiating": "Em negociação",
+    "quoted": "Cotada",
+    "cancelled": "Cancelada",
+    "pending_review": "Em análise",
+    "clarification_requested": "Aguardando esclarecimento",
+    "extension_requested": "Prorrogação solicitada",
+    "released_to_dispatch": "Liberada pro Disparo"
+  },
+  "indicators": {
+    "ativas": "Total Ativas",
+    "pendentes": "Pendentes",
+    "enviadas": "Enviadas",
+    "concluidas": "Concluídas"
+  },
+  "analysisIndicators": {
+    "total": "Total",
+    "urgente": "Urgentes",
+    "atencao": "Atenção",
+    "tranquila": "Tranquilas",
+    "ag_aprovacao": "Ag. Aprovação"
+  },
+  "urgency": {
+    "awaitingApproval": "Ag. Aprovação",
+    "days": "{{days}} dias"
+  },
+  "deadline": {
+    "late": "{{days}} dias atrasada",
+    "remaining": "{{days}} dias restantes"
+  },
+  "analysisPage": {
+    "confirmDelete": "Excluir a {{label}} de \"{{unit}}\"?",
+    "searchPlaceholder": "Buscar {{label}}, centro ou material...",
+    "empty": "Nenhuma {{label}} aguardando análise no momento.",
+    "releasedToDispatch": "SOL liberada pro Disparo.",
+    "releaseFailed": "Não foi possível liberar.",
+    "extensionRegistered": "Prorrogação registrada. Abrindo seu e-mail com o texto pronto — se nada abrir, seu navegador não tem um cliente de e-mail padrão configurado; copie o texto e envie manualmente.",
+    "extensionSubject": "Prorrogação de prazo — {{number}}"
+  },
+  "disparoPage": {
+    "stillBlocked": "Ainda não deu — o motivo do bloqueio foi atualizado.",
+    "retryFailed": "Não foi possível tentar de novo."
+  },
+  "extensionMessage": {
+    "notInformed": "não informada",
+    "intro": "Olá! O prazo atual de entrega desta SOL ({{current}}) não é viável.",
+    "proposing": "Estamos propondo prorrogar a entrega para {{date}}.",
+    "reason": "Motivo: {{reason}}",
+    "confirm": "Por favor, confirme se essa nova data funciona ou sugira uma alternativa."
+  },
+  "importMapping": {
+    "pickColumn": "Selecione a coluna correspondente.",
+    "mapMaterialOrCode": "Mapeie pelo menos o material ou o código do insumo.",
+    "openStatusValue": "Informe qual valor da coluna indica uma SOL aberta.",
+    "unit": "Unidade",
+    "material": "Material",
+    "materialCode": "Código do insumo",
+    "quantity": "Quantidade",
+    "unitOfMeasure": "Unidade de medida",
+    "neededBy": "Prazo",
+    "externalRef": "N° externo",
+    "status": "Situação da SOL",
+    "select": "Selecione…",
+    "doNotMap": "Não mapear"
+  },
+  "importPdf": {
+    "readFailed": "Não foi possível ler o PDF. Tente novamente ou cadastre manualmente."
+  },
+  "importResult": {
+    "errorsSheet": "Erros",
+    "created_one": "{{count}} requisição criada ({{items}} itens).",
+    "created_other": "{{count}} requisições criadas ({{items}} itens).",
+    "errorsCount_one": " {{count}} linha com erro.",
+    "errorsCount_other": " {{count}} linhas com erro.",
+    "rowError": "Linha {{row}}: {{reason}}"
+  },
+  "parse": {
+    "unitNotFound": "Unidade não encontrada: \"{{value}}\".",
+    "materialNotFound": "Material não encontrado: \"{{value}}\".",
+    "invalidQuantity": "Quantidade inválida: \"{{value}}\"."
+  }
+}

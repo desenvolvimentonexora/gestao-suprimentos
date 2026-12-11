@@ -5,8 +5,15 @@ import { ComparisonNotes } from './ComparisonNotes'
 
 describe('ComparisonNotes', () => {
   it('mostra o texto salvo', () => {
-    render(<ComparisonNotes notes="Confirmar consumo com o engenheiro" onUpdateNotes={vi.fn()} />)
-    expect(screen.getByLabelText('Observações')).toHaveValue('Confirmar consumo com o engenheiro')
+    render(
+      <ComparisonNotes
+        notes="Confirmar consumo com o engenheiro"
+        onUpdateNotes={vi.fn()}
+      />,
+    )
+    expect(screen.getByLabelText('Observações')).toHaveValue(
+      'Confirmar consumo com o engenheiro',
+    )
   })
 
   it('mostra vazio quando não há observação salva', () => {

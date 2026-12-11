@@ -78,7 +78,9 @@ describe('AppShell', () => {
   it('usa a cor escura da marca na barra superior, para casar com o topo em degradê das telas de trabalho', () => {
     renderShell()
 
-    expect(screen.getByAltText('Nexora').closest('header')?.className).toContain('bg-primary-dark')
+    expect(screen.getByAltText('Nexora').closest('header')?.className).toContain(
+      'bg-primary-dark',
+    )
   })
 
   it('não mostra o item Administração para quem não é admin', async () => {
@@ -86,7 +88,9 @@ describe('AppShell', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo' }))
 
-    expect(screen.queryByRole('menuitem', { name: 'Administração' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('menuitem', { name: 'Administração' }),
+    ).not.toBeInTheDocument()
   })
 
   it('mostra o item Administração no menu para admins', async () => {
@@ -94,7 +98,10 @@ describe('AppShell', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo' }))
 
-    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute(
+      'href',
+      '/admin',
+    )
   })
 
   it('abre o quadro de funcionalidades ao clicar no botão de suporte', async () => {
@@ -119,7 +126,10 @@ describe('AppShell', () => {
   it('mostra o botão de voltar para Suprimentos ao lado de Suporte nas telas do setor', () => {
     renderShell({}, <p>Conteúdo</p>, ['/suprimentos/unidades'])
 
-    expect(screen.getByRole('link', { name: '← Suprimentos' })).toHaveAttribute('href', '/suprimentos')
+    expect(screen.getByRole('link', { name: '← Suprimentos' })).toHaveAttribute(
+      'href',
+      '/suprimentos',
+    )
   })
 
   it('não mostra o botão de voltar para Suprimentos fora das telas do setor', () => {

@@ -42,7 +42,11 @@ export async function resolveTenantWithFallback(
   try {
     return await resolveTenant(subdomain, fetchTenantRow)
   } catch (error) {
-    if (error instanceof TenantNotFoundError && fallbackSubdomain && fallbackSubdomain !== subdomain) {
+    if (
+      error instanceof TenantNotFoundError &&
+      fallbackSubdomain &&
+      fallbackSubdomain !== subdomain
+    ) {
       return resolveTenant(fallbackSubdomain, fetchTenantRow)
     }
     throw error

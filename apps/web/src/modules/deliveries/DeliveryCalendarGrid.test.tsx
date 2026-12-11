@@ -28,7 +28,13 @@ describe('DeliveryCalendarGrid', () => {
 
   it('mostra os rótulos dos dias da semana, domingo a sábado', () => {
     render(
-      <DeliveryCalendarGrid weeks={weeks} ordersByDate={new Map()} today={today} onShowMore={vi.fn()} onSelectOrder={vi.fn()} />,
+      <DeliveryCalendarGrid
+        weeks={weeks}
+        ordersByDate={new Map()}
+        today={today}
+        onShowMore={vi.fn()}
+        onSelectOrder={vi.fn()}
+      />,
     )
     expect(screen.getByText('Dom')).toBeInTheDocument()
     expect(screen.getByText('Sáb')).toBeInTheDocument()
@@ -94,7 +100,13 @@ describe('DeliveryCalendarGrid', () => {
 
   it('mostra a legenda com os 4 status', () => {
     render(
-      <DeliveryCalendarGrid weeks={weeks} ordersByDate={new Map()} today={today} onShowMore={vi.fn()} onSelectOrder={vi.fn()} />,
+      <DeliveryCalendarGrid
+        weeks={weeks}
+        ordersByDate={new Map()}
+        today={today}
+        onShowMore={vi.fn()}
+        onSelectOrder={vi.fn()}
+      />,
     )
     expect(screen.getByText('Atrasado')).toBeInTheDocument()
     expect(screen.getByText('Hoje')).toBeInTheDocument()

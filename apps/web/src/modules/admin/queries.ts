@@ -22,8 +22,15 @@ export function useAdminUsers() {
 export function useInviteUser() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ fullName, email, roleId }: { fullName: string; email: string; roleId: string }) =>
-      inviteUser(fullName, email, roleId),
+    mutationFn: ({
+      fullName,
+      email,
+      roleId,
+    }: {
+      fullName: string
+      email: string
+      roleId: string
+    }) => inviteUser(fullName, email, roleId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-users'] })
     },
@@ -33,7 +40,8 @@ export function useInviteUser() {
 export function useUpdateUserRole() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ userId, roleId }: { userId: string; roleId: string }) => updateUserRole(userId, roleId),
+    mutationFn: ({ userId, roleId }: { userId: string; roleId: string }) =>
+      updateUserRole(userId, roleId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-users'] })
     },
@@ -43,7 +51,8 @@ export function useUpdateUserRole() {
 export function useSetUserActive() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ userId, isActive }: { userId: string; isActive: boolean }) => setUserActive(userId, isActive),
+    mutationFn: ({ userId, isActive }: { userId: string; isActive: boolean }) =>
+      setUserActive(userId, isActive),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-users'] })
     },

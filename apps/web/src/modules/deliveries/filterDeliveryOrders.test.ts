@@ -20,8 +20,18 @@ function makeOrder(overrides: Partial<DeliveryOrderRow> = {}): DeliveryOrderRow 
 
 describe('filterDeliveryOrders', () => {
   const orders = [
-    makeOrder({ id: 'o1', unitId: 'u1', orderNumber: 'PC-100', supplierNames: ['Fornecedor Alfa'] }),
-    makeOrder({ id: 'o2', unitId: 'u2', orderNumber: 'PC-200', supplierNames: ['Fornecedor Beta'] }),
+    makeOrder({
+      id: 'o1',
+      unitId: 'u1',
+      orderNumber: 'PC-100',
+      supplierNames: ['Fornecedor Alfa'],
+    }),
+    makeOrder({
+      id: 'o2',
+      unitId: 'u2',
+      orderNumber: 'PC-200',
+      supplierNames: ['Fornecedor Beta'],
+    }),
   ]
 
   it('filtra por unidade quando unitId é informado', () => {

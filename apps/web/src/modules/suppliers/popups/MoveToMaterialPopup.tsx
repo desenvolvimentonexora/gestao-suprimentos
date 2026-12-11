@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Modal } from '../../../components'
 import type { CategoryRow, MaterialRow, MaterialVariantRow } from '../types'
+import { useTranslation } from 'react-i18next'
 
 export interface MoveToMaterialPopupProps {
   isOpen: boolean
@@ -24,10 +25,13 @@ export function MoveToMaterialPopup({
   onConfirm,
   isSubmitting,
 }: MoveToMaterialPopupProps) {
+  const { t } = useTranslation('suppliers')
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
   const [variantId, setVariantId] = useState('')
 
-  const variantsOfSelectedMaterial = materialVariants.filter((variant) => variant.materialId === materialId)
+  const variantsOfSelectedMaterial = materialVariants.filter(
+    (variant) => variant.materialId === materialId,
+  )
   const effectiveVariantId = variantId || variantsOfSelectedMaterial[0]?.id || ''
 
   function handleClose() {
@@ -47,16 +51,21 @@ export function MoveToMaterialPopup({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Mover para outro material">
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t('moveToMaterialPopup.moverParaOutroMaterial')}
+    >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-ink-muted">
-          O fornecedor deixará de aparecer em <span className="font-medium text-ink">{currentMaterialName}</span> e
-          passará a aparecer no material escolhido abaixo.
+          {t('moveToMaterialPopup.oFornecedorDeixaraDeAparecer')}{' '}
+          <span className="font-medium text-ink">{currentMaterialName}</span>{' '}
+          {t('moveToMaterialPopup.ePassaraAAparecerNo')}
         </p>
 
         <div className="flex flex-col gap-1">
           <label htmlFor="move-to-material" className="text-sm font-medium text-ink">
-            Material de destino
+            {t('moveToMaterialPopup.materialDeDestino')}
           </label>
           <select
             id="move-to-material"
@@ -65,7 +74,9 @@ export function MoveToMaterialPopup({
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
             {categories.map((category) => {
-              const categoryMaterials = materials.filter((material) => material.categoryId === category.id)
+              const categoryMaterials = materials.filter(
+                (material) => material.categoryId === category.id,
+              )
               if (categoryMaterials.length === 0) return null
               return (
                 <optgroup key={category.id} label={category.name}>
@@ -83,7 +94,7 @@ export function MoveToMaterialPopup({
         {variantsOfSelectedMaterial.length > 1 && (
           <div className="flex flex-col gap-1">
             <label htmlFor="move-to-variant" className="text-sm font-medium text-ink">
-              Variação
+              {t('moveToMaterialPopup.variacao')}
             </label>
             <select
               id="move-to-variant"
@@ -93,7 +104,8 @@ export function MoveToMaterialPopup({
             >
               {variantsOfSelectedMaterial.map((variant) => (
                 <option key={variant.id} value={variant.id}>
-                  {[variant.code, variant.description].filter(Boolean).join(' — ') || variant.materialName}
+                  {[variant.code, variant.description].filter(Boolean).join(' — ') ||
+                    variant.materialName}
                 </option>
               ))}
             </select>
@@ -102,10 +114,14 @@ export function MoveToMaterialPopup({
 
         <div className="flex justify-end gap-2 border-t border-line pt-3">
           <Button type="button" variant="secondary" onClick={handleClose}>
-            Cancelar
+            {t('moveToMaterialPopup.cancelar')}
           </Button>
-          <Button type="button" onClick={handleConfirm} disabled={!effectiveVariantId || isSubmitting}>
-            Mover
+          <Button
+            type="button"
+            onClick={handleConfirm}
+            disabled={!effectiveVariantId || isSubmitting}
+          >
+            {t('moveToMaterialPopup.mover')}
           </Button>
         </div>
       </div>

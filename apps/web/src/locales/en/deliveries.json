@@ -1,0 +1,117 @@
+{
+  "status": {
+    "atrasado": "Overdue",
+    "hoje": "Today",
+    "no_prazo": "On schedule",
+    "chegou_ar_pendente": "Arrived · receipt pending"
+  },
+  "weekdays": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "shared": {
+    "subpedidos_one": "{{count}} sub-order",
+    "subpedidos_other": "{{count}} sub-orders",
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} items"
+  },
+  "deliveryCalendarGrid": {
+    "more": "+{{count}} more",
+    "legenda": "Legend:"
+  },
+  "export": {
+    "sheet": "Overdue",
+    "pc": "PO no.",
+    "supplier": "Supplier",
+    "unit": "Site",
+    "expectedDate": "Expected delivery",
+    "daysLate": "Days overdue"
+  },
+  "deliveryDayOrdersModal": {
+    "title": "Orders for {{date}}",
+    "titleFallback": "Orders of the day"
+  },
+  "deliveryOrderDetailModal": {
+    "orderTitle": "Order {{number}}",
+    "pcNumber": "PO {{number}}",
+    "deliveryOn": "Delivery on {{date}}",
+    "totalSummary": "{{orders}} in total ({{items}})",
+    "qty": "Qty {{quantity}} {{unit}}",
+    "arrivedOn": "Arrived on {{date}}",
+    "noEmail": "Supplier has no email on file",
+    "noPhone": "Supplier has no phone on file",
+    "pedido": "Order",
+    "obra": "Site:",
+    "semContatoCadastrado": "No contact on file.",
+    "enviarCobranca": "Send follow-up",
+    "whatsapp": "WhatsApp",
+    "verPedido": "View order",
+    "reagendar": "Reschedule",
+    "entregaParcial": "Partial delivery",
+    "pedidoChegou": "Order arrived"
+  },
+  "deliveryOrderViewModal": {
+    "center": "Cost center",
+    "orderDate": "Order date",
+    "requestedDelivery": "Requested delivery",
+    "orderDelivery": "Order delivery",
+    "subOrders": "Sub-orders",
+    "pendingItems": "Pending items",
+    "totalValue": "Total value",
+    "negotiatedBy": "Negotiated by",
+    "detailedTitle": "Order {{number}} — detailed",
+    "pedido": "Order",
+    "insumosPendentes": "Pending supplies",
+    "nenhumItemPendenteTodosOs": "No pending items — all sub-orders have arrived.",
+    "subpedido": "Sub-order",
+    "codigo": "Code",
+    "descricao": "Description",
+    "qtd": "Qty",
+    "unidade": "Unit",
+    "valor": "Value"
+  },
+  "deliveryRescheduleModal": {
+    "currentDate": "Current delivery date: {{date}}",
+    "reagendarEntrega": "Reschedule delivery",
+    "novaDataDeEntrega": "New delivery date",
+    "motivoOpcional": "Reason (optional)",
+    "cancelar": "Cancel",
+    "confirmarReagendamento": "Confirm rescheduling"
+  },
+  "validation": {
+    "newDateRequired": "Enter the new delivery date.",
+    "newDateDifferent": "The new date must be different from the current one."
+  },
+  "cobranca": {
+    "subject": "Delivery follow-up — PO {{number}}",
+    "lateNote_one": " and is already {{count}} day overdue",
+    "lateNote_other": " and is already {{count}} days overdue",
+    "body": "Hello, {{supplier}},\n\nPurchase order {{number}} (site {{unit}}) was scheduled for delivery on {{date}}{{lateNote}}.\n\nCould you please confirm the expected delivery date?\n\nThank you."
+  },
+  "deliveryCalendarPage": {
+    "cobradorDeEntregas": "Delivery Tracker",
+    "calendarioDePedidosDeCompra": "Purchase order calendar by site.",
+    "exportarAtrasados": "Export overdue",
+    "importarPcs": "Import POs",
+    "monitorDeNfSefaz": "Invoice monitor (SEFAZ)",
+    "totalAtivos": "Total active",
+    "atrasados": "Overdue",
+    "hoje": "Today",
+    "futuros": "Upcoming",
+    "mesAnterior": "Previous month",
+    "proximoMes": "Next month",
+    "buscarPorNDoPc": "Search by PO number or supplier",
+    "filtrarPorObra": "Filter by site",
+    "todasAsObras": "All sites"
+  },
+  "deliveryNotesField": {
+    "observacoes": "Notes",
+    "escreverObservacao": "Write a note...",
+    "add": "+ Add"
+  }
+}

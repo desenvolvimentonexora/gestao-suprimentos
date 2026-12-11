@@ -19,7 +19,9 @@ describe('ComingSoonButton', () => {
 
   it('repassa className extra para o botão', () => {
     render(<ComingSoonButton label="Copiar" className="text-slate-500" />)
-    expect(screen.getByRole('button', { name: 'Copiar' }).className).toContain('text-slate-500')
+    expect(screen.getByRole('button', { name: 'Copiar' }).className).toContain(
+      'text-slate-500',
+    )
   })
 
   it('fica desabilitado quando disabled é passado', () => {

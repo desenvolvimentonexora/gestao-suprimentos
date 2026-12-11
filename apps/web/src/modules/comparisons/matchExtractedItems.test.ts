@@ -3,8 +3,20 @@ import { matchExtractedItems } from './matchExtractedItems'
 import type { ComparisonRequestItemRow, ExtractedQuoteItem } from './types'
 
 const requestItems: ComparisonRequestItemRow[] = [
-  { id: 'ri1', materialName: 'Argamassa', materialDescription: null, quantity: 20, unitOfMeasure: 'sc' },
-  { id: 'ri2', materialName: 'Tinta', materialDescription: null, quantity: 5, unitOfMeasure: 'lt' },
+  {
+    id: 'ri1',
+    materialName: 'Argamassa',
+    materialDescription: null,
+    quantity: 20,
+    unitOfMeasure: 'sc',
+  },
+  {
+    id: 'ri2',
+    materialName: 'Tinta',
+    materialDescription: null,
+    quantity: 5,
+    unitOfMeasure: 'lt',
+  },
 ]
 
 describe('matchExtractedItems', () => {
@@ -26,7 +38,12 @@ describe('matchExtractedItems', () => {
 
   it('casa por inclusão parcial do nome, com confiança menor que 1', () => {
     const extracted: ExtractedQuoteItem[] = [
-      { description: 'Argamassa colante AC-III', quantity: 20, unitPrice: 32.5, leadTimeDays: 5 },
+      {
+        description: 'Argamassa colante AC-III',
+        quantity: 20,
+        unitPrice: 32.5,
+        leadTimeDays: 5,
+      },
     ]
     const result = matchExtractedItems(extracted, requestItems)
     expect(result[0]!.requestItemId).toBe('ri1')
@@ -36,7 +53,12 @@ describe('matchExtractedItems', () => {
 
   it('não casa quando não há nenhuma semelhança e marca requestItemId nulo', () => {
     const extracted: ExtractedQuoteItem[] = [
-      { description: 'Produto totalmente diferente xyz', quantity: 1, unitPrice: 10, leadTimeDays: null },
+      {
+        description: 'Produto totalmente diferente xyz',
+        quantity: 1,
+        unitPrice: 10,
+        leadTimeDays: null,
+      },
     ]
     const result = matchExtractedItems(extracted, requestItems)
     expect(result[0]!.requestItemId).toBeNull()
@@ -60,7 +82,12 @@ describe('matchExtractedItems', () => {
       },
     ]
     const extracted: ExtractedQuoteItem[] = [
-      { description: 'ABRAÇADEIRA TIPO "U" 6" X 200 MM', quantity: 90, unitPrice: 6.4, leadTimeDays: null },
+      {
+        description: 'ABRAÇADEIRA TIPO "U" 6" X 200 MM',
+        quantity: 90,
+        unitPrice: 6.4,
+        leadTimeDays: null,
+      },
     ]
     const result = matchExtractedItems(extracted, variants)
     expect(result[0]!).toMatchObject({ requestItemId: 'v6', confidence: 1 })

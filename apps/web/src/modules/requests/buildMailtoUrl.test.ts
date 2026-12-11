@@ -10,7 +10,11 @@ describe('buildMailtoUrl', () => {
   })
 
   it('inclui o destinatário quando informado', () => {
-    const url = buildMailtoUrl({ to: 'engenheiro@example.com', subject: 'Oi', body: 'Corpo' })
+    const url = buildMailtoUrl({
+      to: 'engenheiro@example.com',
+      subject: 'Oi',
+      body: 'Corpo',
+    })
     expect(url.startsWith('mailto:engenheiro@example.com?')).toBe(true)
   })
 })

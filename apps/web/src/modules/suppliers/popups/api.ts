@@ -14,7 +14,9 @@ export async function fetchReviews(supplierId: string): Promise<ReviewRow[]> {
 
   if (error) throw error
 
-  const authorIds = [...new Set(data.map((row) => row.created_by).filter(Boolean))] as string[]
+  const authorIds = [
+    ...new Set(data.map((row) => row.created_by).filter(Boolean)),
+  ] as string[]
   const namesByUserId = new Map<string, string>()
   if (authorIds.length > 0) {
     const { data: users, error: usersError } = await supabase
@@ -40,9 +42,12 @@ export async function createReview(
   rating: number,
   comment: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('supplier_reviews')
-    .insert({ tenant_id: tenantId, supplier_id: supplierId, rating, comment: comment || null })
+  const { error } = await supabase.from('supplier_reviews').insert({
+    tenant_id: tenantId,
+    supplier_id: supplierId,
+    rating,
+    comment: comment || null,
+  })
   if (error) throw error
 }
 
@@ -73,7 +78,11 @@ export async function fetchSupplierMaterialLinks(
 export async function updateSupplierMaterialLeadTimes(
   supplierId: string,
   materialVariantId: string,
-  leadTimes: { purchaseDays: number | null; pickingDays: number | null; deliveryDays: number | null },
+  leadTimes: {
+    purchaseDays: number | null
+    pickingDays: number | null
+    deliveryDays: number | null
+  },
 ): Promise<void> {
   const { error } = await supabase
     .from('supplier_materials')
@@ -92,9 +101,11 @@ export async function addSupplierMaterialLink(
   supplierId: string,
   materialVariantId: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('supplier_materials')
-    .upsert({ tenant_id: tenantId, supplier_id: supplierId, material_variant_id: materialVariantId })
+  const { error } = await supabase.from('supplier_materials').upsert({
+    tenant_id: tenantId,
+    supplier_id: supplierId,
+    material_variant_id: materialVariantId,
+  })
   if (error) throw error
 }
 
@@ -160,7 +171,10 @@ export async function uploadCertificate(
   if (error) throw error
 }
 
-export async function deleteCertificate(certificateId: string, filePath: string): Promise<void> {
+export async function deleteCertificate(
+  certificateId: string,
+  filePath: string,
+): Promise<void> {
   const { error: storageError } = await supabase.storage
     .from(CERTIFICATES_BUCKET)
     .remove([filePath])

@@ -79,7 +79,9 @@ describe('DisparoSolModal', () => {
   })
 
   it('usa "SOL {sequência}" sem duplicar a palavra SOL quando não há número externo', () => {
-    render(<DisparoSolModal {...baseProps()} request={{ ...request, externalRef: null }} />)
+    render(
+      <DisparoSolModal {...baseProps()} request={{ ...request, externalRef: null }} />,
+    )
     expect(screen.getByText('Disparar SOL 1')).toBeInTheDocument()
   })
 
@@ -100,7 +102,9 @@ describe('DisparoSolModal', () => {
     render(<DisparoSolModal {...baseProps()} />)
     expect(screen.getByText(/insumos relacionados a esta sol/i)).toBeInTheDocument()
     expect(
-      screen.getByText(/selecione os insumos da agenda que correspondem aos itens desta sol/i),
+      screen.getByText(
+        /selecione os insumos da agenda que correspondem aos itens desta sol/i,
+      ),
     ).toBeInTheDocument()
   })
 
@@ -162,8 +166,12 @@ describe('DisparoSolModal', () => {
     // que as duas variantes compartilham o nome.
     expect(screen.getByText('Abraçadeira Tipo U')).toBeInTheDocument()
     // Cada checkbox mostra a descrição específica, não o nome repetido.
-    expect(screen.getByText('027818-005 · ABRAÇADEIRA "U" 5" X 150 MM')).toBeInTheDocument()
-    expect(screen.getByText('027818-006 · ABRAÇADEIRA "U" 6" X 200 MM')).toBeInTheDocument()
+    expect(
+      screen.getByText('027818-005 · ABRAÇADEIRA "U" 5" X 150 MM'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('027818-006 · ABRAÇADEIRA "U" 6" X 200 MM'),
+    ).toBeInTheDocument()
   })
 
   it('não mostra subcabeçalho de material quando só há uma variante (nada a distinguir)', () => {
@@ -195,8 +203,13 @@ describe('DisparoSolModal', () => {
     render(<DisparoSolModal {...baseProps()} onSubmit={onSubmit} />)
 
     await user.type(screen.getByLabelText(/categoria do material/i), 'Elétrica')
-    await user.type(screen.getByLabelText(/observaç/i), 'Confirmar prazo com o fornecedor.')
-    await user.click(screen.getByRole('link', { name: /abrir gmail e marcar como enviada/i }))
+    await user.type(
+      screen.getByLabelText(/observaç/i),
+      'Confirmar prazo com o fornecedor.',
+    )
+    await user.click(
+      screen.getByRole('link', { name: /abrir gmail e marcar como enviada/i }),
+    )
 
     expect(onSubmit).toHaveBeenCalledWith({
       unitId: 'u1',

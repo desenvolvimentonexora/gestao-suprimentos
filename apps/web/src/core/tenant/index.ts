@@ -15,5 +15,9 @@ export function getTenant(): Promise<TenantConfig> {
 }
 
 export { extractSubdomain } from './extractSubdomain'
-export { resolveTenant, resolveTenantWithFallback, TenantNotFoundError } from './resolveTenant'
+export {
+  resolveTenant,
+  resolveTenantWithFallback,
+  TenantNotFoundError,
+} from './resolveTenant'
 export type { TenantConfig, TenantRow } from './types'

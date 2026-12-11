@@ -1,0 +1,74 @@
+{
+  "vocabularySection": {
+    "description": "What this customer calls each thing. Each language has its own text; anything left blank uses the system default (shown as a hint in the field).",
+    "languageGroup": "Vocabulary language",
+    "fieldUnit": "Unit",
+    "fieldRequest": "Request / SOL",
+    "fieldSupplier": "Supplier",
+    "fieldMaterial": "Material",
+    "vocabulario": "Vocabulary",
+    "salvarVocabulario": "Save vocabulary"
+  },
+  "defaultLanguageSection": {
+    "title": "Default language",
+    "help": "Used for users who have not chosen a language yet, on the login screen and in messages sent to suppliers.",
+    "label": "Customer default language",
+    "save": "Save default language"
+  },
+  "shared": {
+    "required": "Required field.",
+    "invalidEmail": "Invalid email.",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "tabs": {
+    "identity": "Identity and theme",
+    "vocabulary": "Vocabulary",
+    "users": "Users",
+    "modules": "Active modules"
+  },
+  "identity": {
+    "currentLogo": "Current logo"
+  },
+  "usersSection": {
+    "roleOf": "Role of {{name}}",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "deactivateUser": "Deactivate {{name}}",
+    "activateUser": "Activate {{name}}",
+    "usuarios": "Users",
+    "convidarUsuario": "+ Invite user",
+    "semPapel": "No role"
+  },
+  "adminPage": {
+    "inicio": "← Home",
+    "administracao": "Administration",
+    "carregando": "Loading…"
+  },
+  "identitySection": {
+    "identidadeETema": "Identity and theme",
+    "nomeDaMarca": "Brand name",
+    "subtituloDaMarca": "Brand subtitle",
+    "tagline": "Tagline",
+    "logo": "Logo",
+    "enviando": "Uploading…",
+    "corPrimaria": "Primary color",
+    "corPrimariaEscura": "Dark primary color",
+    "destaqueAcento": "Highlight/accent",
+    "salvarIdentidade": "Save identity"
+  },
+  "inviteUserModal": {
+    "convidarUsuario": "Invite user",
+    "nome": "Name",
+    "eMail": "Email",
+    "papel": "Role",
+    "selecione": "Select…",
+    "cancelar": "Cancel",
+    "enviarConvite": "Send invitation"
+  },
+  "modulesSection": {
+    "modulosAtivos": "Active modules",
+    "escolhaQuaisFerramentasDeSuprimentos": "Choose which Procurement tools appear for this customer's users.",
+    "aindaNaoImplementado": "Not implemented yet"
+  }
+}

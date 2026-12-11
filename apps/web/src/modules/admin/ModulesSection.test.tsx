@@ -5,7 +5,13 @@ import { ModulesSection } from './ModulesSection'
 
 describe('ModulesSection', () => {
   it('mostra um módulo implementado como ativável e marcado quando está na lista ativa', () => {
-    render(<ModulesSection activeModuleIds={['agenda-fornecedores']} onToggle={vi.fn()} isSaving={false} />)
+    render(
+      <ModulesSection
+        activeModuleIds={['agenda-fornecedores']}
+        onToggle={vi.fn()}
+        isSaving={false}
+      />,
+    )
     const toggle = screen.getByRole('checkbox', { name: /agenda de fornecedores/i })
     expect(toggle).toBeChecked()
     expect(toggle).not.toBeDisabled()

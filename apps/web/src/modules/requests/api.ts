@@ -43,8 +43,9 @@ export async function fetchRequests(): Promise<RequestRow[]> {
     // Só cotações recebidas contam pra liberar o "Enviar para negociação" —
     // uma cotação criada mas travada em 'pending' (falha no meio do
     // processamento automático) não deve contar como se já tivesse chegado.
-    quotationsCount: row.quotations.filter((quotation) => !quotation.deleted_at && quotation.status === 'received')
-      .length,
+    quotationsCount: row.quotations.filter(
+      (quotation) => !quotation.deleted_at && quotation.status === 'received',
+    ).length,
     items: row.request_items
       .filter((item) => !item.deleted_at)
       .map((item) => ({
@@ -63,7 +64,10 @@ export async function fetchRequests(): Promise<RequestRow[]> {
   }))
 }
 
-export async function updateRequestNotes(requestId: string, notes: string): Promise<void> {
+export async function updateRequestNotes(
+  requestId: string,
+  notes: string,
+): Promise<void> {
   const { error } = await supabase
     .from('requests')
     .update({ notes: notes || null })
@@ -71,7 +75,9 @@ export async function updateRequestNotes(requestId: string, notes: string): Prom
   if (error) throw error
 }
 
-export async function fetchMaterialsWithSupplierCount(): Promise<MaterialWithSupplierCount[]> {
+export async function fetchMaterialsWithSupplierCount(): Promise<
+  MaterialWithSupplierCount[]
+> {
   const { data, error } = await supabase
     .from('material_variants')
     .select(
@@ -101,7 +107,10 @@ export interface DispatchDetailsValues {
   notes: string
 }
 
-export async function dispatchRequest(requestId: string, values: DispatchDetailsValues): Promise<void> {
+export async function dispatchRequest(
+  requestId: string,
+  values: DispatchDetailsValues,
+): Promise<void> {
   const { error } = await supabase
     .from('requests')
     .update({
@@ -139,7 +148,10 @@ export async function fetchMaterialOptions(): Promise<MaterialOption[]> {
   }))
 }
 
-export async function createRequest(tenantId: string, values: RequestFormValues): Promise<string> {
+export async function createRequest(
+  tenantId: string,
+  values: RequestFormValues,
+): Promise<string> {
   const { data, error } = await supabase
     .from('requests')
     .insert({
@@ -209,27 +221,34 @@ export async function fetchImportMapping(): Promise<ImportColumnMapping | null> 
   return (data?.column_mapping as ImportColumnMapping | undefined) ?? null
 }
 
-export async function saveImportMapping(tenantId: string, mapping: ImportColumnMapping): Promise<void> {
-  const { error } = await supabase
-    .from('import_mappings')
-    .upsert(
-      {
-        tenant_id: tenantId,
-        import_type: IMPORT_TYPE_REQUESTS,
-        column_mapping: mapping as unknown as Record<string, string>,
-      },
-      { onConflict: 'tenant_id,import_type' },
-    )
+export async function saveImportMapping(
+  tenantId: string,
+  mapping: ImportColumnMapping,
+): Promise<void> {
+  const { error } = await supabase.from('import_mappings').upsert(
+    {
+      tenant_id: tenantId,
+      import_type: IMPORT_TYPE_REQUESTS,
+      column_mapping: mapping as unknown as Record<string, string>,
+    },
+    { onConflict: 'tenant_id,import_type' },
+  )
   if (error) throw error
 }
 
-export async function bulkCreateRequests(tenantId: string, requests: RequestFormValues[]): Promise<void> {
+export async function bulkCreateRequests(
+  tenantId: string,
+  requests: RequestFormValues[],
+): Promise<void> {
   for (const values of requests) {
     await createRequest(tenantId, values)
   }
 }
 
-export async function updateRequestStatus(requestId: string, status: RequestStatus): Promise<void> {
+export async function updateRequestStatus(
+  requestId: string,
+  status: RequestStatus,
+): Promise<void> {
   const { error } = await supabase.from('requests').update({ status }).eq('id', requestId)
   if (error) throw error
 }
@@ -254,7 +273,9 @@ async function parseReviewError(error: unknown): Promise<Error> {
       }
     }
   }
-  return error instanceof Error ? error : new Error('Não foi possível concluir a ação. Tente novamente.')
+  return error instanceof Error
+    ? error
+    : new Error('Não foi possível concluir a ação. Tente novamente.')
 }
 
 export async function requestExtension(
@@ -268,7 +289,9 @@ export async function requestExtension(
   if (error) throw await parseReviewError(error)
 }
 
-export async function releaseRequestToDispatch(requestId: string): Promise<{ dispatched: boolean }> {
+export async function releaseRequestToDispatch(
+  requestId: string,
+): Promise<{ dispatched: boolean }> {
   const { data, error } = await supabase.functions.invoke('review-request', {
     body: { requestId, action: 'release_to_dispatch' },
   })
@@ -291,12 +314,19 @@ export async function sendRequestToNegotiation(requestId: string): Promise<void>
   if (error) throw await parseReviewError(error)
 }
 
-export async function fetchRequestAttachments(requestId: string): Promise<RequestAttachmentRow[]> {
+export async function fetchRequestAttachments(
+  requestId: string,
+): Promise<RequestAttachmentRow[]> {
   const [solResult, quotationResult] = await Promise.all([
-    supabase.from('request_attachments').select('id, file_name').eq('request_id', requestId),
+    supabase
+      .from('request_attachments')
+      .select('id, file_name')
+      .eq('request_id', requestId),
     supabase
       .from('quotation_attachments')
-      .select('id, file_name, quotation_id, quotations!inner(request_id, status, suppliers(name))')
+      .select(
+        'id, file_name, quotation_id, quotations!inner(request_id, status, suppliers(name))',
+      )
       .eq('quotations.request_id', requestId)
       .neq('quotations.status', 'discarded'),
   ])
@@ -328,7 +358,10 @@ export async function fetchRequestAttachments(requestId: string): Promise<Reques
 // DELETE), e ela some da lista porque fetchRequestAttachments já filtra
 // quotations com status 'discarded'.
 export async function discardQuotationAttachment(quotationId: string): Promise<void> {
-  const { error } = await supabase.from('quotations').update({ status: 'discarded' }).eq('id', quotationId)
+  const { error } = await supabase
+    .from('quotations')
+    .update({ status: 'discarded' })
+    .eq('id', quotationId)
   if (error) throw error
 }
 
@@ -381,7 +414,9 @@ function fileToBase64(file: File): Promise<string> {
 
 export async function extractRequestPdf(file: File): Promise<ExtractedRequestData> {
   const pdfBase64 = await fileToBase64(file)
-  const { data, error } = await supabase.functions.invoke('extract-request-pdf', { body: { pdfBase64 } })
+  const { data, error } = await supabase.functions.invoke('extract-request-pdf', {
+    body: { pdfBase64 },
+  })
   if (error) throw await parseReviewError(error)
   return data as ExtractedRequestData
 }
@@ -389,7 +424,11 @@ export async function extractRequestPdf(file: File): Promise<ExtractedRequestDat
 // Anexa o PDF original da SOL (fonte, não gerado por nós) depois que a
 // requisição já foi criada — mesmo bucket/tabela usados pelo PDF gerado no
 // Disparo (review-request), só com source diferente.
-export async function attachUploadedRequestPdf(tenantId: string, requestId: string, file: File): Promise<void> {
+export async function attachUploadedRequestPdf(
+  tenantId: string,
+  requestId: string,
+  file: File,
+): Promise<void> {
   const storagePath = `${tenantId}/${requestId}/${file.name}`
 
   const { error: uploadError } = await supabase.storage

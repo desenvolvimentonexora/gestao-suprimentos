@@ -45,13 +45,19 @@ export const brandSchema = z
   })
   .partial()
 
-export const vocabularySchema = z.record(z.string(), z.string())
+// Formato novo (por idioma) ou antigo (plano, vale como pt-BR) — ver vocabulary.ts.
+export const vocabularySchema = z.union([
+  z.record(z.string(), z.string()),
+  z.record(z.string(), z.record(z.string(), z.string())),
+])
 
 export const settingsSchema = z.object({
   theme: themeSchema,
   brand: brandSchema,
   vocabulary: vocabularySchema,
   currency: z.string().length(3),
+  // Idioma padrão do tenant (usuários sem escolha própria e tela de login).
+  default_locale: z.enum(['pt-BR', 'en', 'es']).default('pt-BR'),
   modules: z.array(z.string()).default([]),
 })
 

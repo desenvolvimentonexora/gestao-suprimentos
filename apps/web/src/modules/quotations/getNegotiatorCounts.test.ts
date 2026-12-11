@@ -43,7 +43,9 @@ describe('getNegotiatorCounts', () => {
   })
 
   it('mostra contagem zero para negociador sem nenhuma requisição', () => {
-    const requests: NegotiatingRequestRow[] = [makeRequest({ id: 'r1', negotiatorId: 'n1' })]
+    const requests: NegotiatingRequestRow[] = [
+      makeRequest({ id: 'r1', negotiatorId: 'n1' }),
+    ]
     expect(getNegotiatorCounts(requests, negotiators)).toEqual([
       { id: 'n1', name: 'Lucas', count: 1 },
       { id: 'n2', name: 'Tais', count: 0 },

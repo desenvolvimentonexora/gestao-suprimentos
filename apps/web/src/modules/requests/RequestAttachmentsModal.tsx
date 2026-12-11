@@ -1,6 +1,7 @@
 import { FileText, Folder, Trash2 } from 'lucide-react'
 import { Button, Modal, Spinner } from '../../components'
 import type { RequestAttachmentRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface RequestAttachmentsModalProps {
   isOpen: boolean
@@ -21,25 +22,31 @@ export function RequestAttachmentsModal({
   onView,
   onDiscardQuotation,
 }: RequestAttachmentsModalProps) {
+  const { t } = useTranslation('requests')
   const solAttachments = attachments.filter((a) => a.kind === 'sol')
   const quotationAttachments = attachments.filter((a) => a.kind === 'quotation')
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={`Arquivos — ${requestLabel}`} icon={Folder}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`Arquivos — ${requestLabel}`}
+      icon={Folder}
+    >
       <div className="flex flex-col gap-4">
         {isLoading ? (
           <p className="flex items-center gap-2 text-sm text-ink-muted">
-            <Spinner /> Carregando arquivos...
+            <Spinner /> {t('requestAttachmentsModal.carregandoArquivos')}
           </p>
         ) : (
           <>
             <div className="flex flex-col gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                PDF da Solicitação
+                {t('requestAttachmentsModal.pdfDaSolicitacao')}
               </span>
               {solAttachments.length === 0 ? (
                 <p className="text-sm text-ink-muted">
-                  PDF da Solicitação ainda não gerado — disponível depois do Disparo.
+                  {t('requestAttachmentsModal.pdfDaSolicitacaoAindaNao')}
                 </p>
               ) : (
                 solAttachments.map((attachment) => (
@@ -51,8 +58,11 @@ export function RequestAttachmentsModal({
                       <FileText size={16} className="text-ink-muted" aria-hidden="true" />
                       {attachment.fileName}
                     </span>
-                    <Button variant="secondary" onClick={() => onView({ id: attachment.id, kind: 'sol' })}>
-                      Ver
+                    <Button
+                      variant="secondary"
+                      onClick={() => onView({ id: attachment.id, kind: 'sol' })}
+                    >
+                      {t('requestAttachmentsModal.ver')}
                     </Button>
                   </div>
                 ))
@@ -61,10 +71,12 @@ export function RequestAttachmentsModal({
 
             <div className="flex flex-col gap-2 border-t border-line pt-3">
               <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                Cotações recebidas
+                {t('requestAttachmentsModal.cotacoesRecebidas')}
               </span>
               {quotationAttachments.length === 0 ? (
-                <p className="text-sm text-ink-muted">Nenhuma cotação recebida ainda.</p>
+                <p className="text-sm text-ink-muted">
+                  {t('requestAttachmentsModal.nenhumaCotacaoRecebidaAinda')}
+                </p>
               ) : (
                 quotationAttachments.map((attachment) => (
                   <div
@@ -76,13 +88,18 @@ export function RequestAttachmentsModal({
                       {attachment.supplierName ?? attachment.fileName}
                     </span>
                     <div className="flex items-center gap-2">
-                      <Button variant="secondary" onClick={() => onView({ id: attachment.id, kind: 'quotation' })}>
-                        Ver
+                      <Button
+                        variant="secondary"
+                        onClick={() => onView({ id: attachment.id, kind: 'quotation' })}
+                      >
+                        {t('requestAttachmentsModal.ver')}
                       </Button>
                       {attachment.quotationId && (
                         <button
                           type="button"
-                          aria-label={`Descartar cotação de ${attachment.supplierName ?? attachment.fileName}`}
+                          aria-label={t('requestAttachmentsModal.discardQuotation', {
+                            name: attachment.supplierName ?? attachment.fileName,
+                          })}
                           onClick={() => onDiscardQuotation(attachment.quotationId!)}
                           className="text-ink-muted hover:text-accent"
                         >

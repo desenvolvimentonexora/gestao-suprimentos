@@ -1,5 +1,10 @@
 import { supabase } from '../../lib/supabase'
-import type { DeliveryOrderDetail, DeliveryOrderRow, DeliverySupplierDetail, UnitOption } from './types'
+import type {
+  DeliveryOrderDetail,
+  DeliveryOrderRow,
+  DeliverySupplierDetail,
+  UnitOption,
+} from './types'
 
 const DELIVERY_ORDER_COLUMNS =
   'id, order_number, status, expected_delivery_date, delivered_at, delivery_receipt_confirmed_at, delivery_notes, units(id, name), order_items(supplier_id, suppliers(name))'
@@ -44,7 +49,11 @@ export async function fetchActiveDeliveryOrders(): Promise<DeliveryOrderRow[]> {
 }
 
 export async function fetchUnitOptions(): Promise<UnitOption[]> {
-  const { data, error } = await supabase.from('units').select('id, name').is('deleted_at', null).order('name')
+  const { data, error } = await supabase
+    .from('units')
+    .select('id, name')
+    .is('deleted_at', null)
+    .order('name')
   if (error) throw error
   return data
 }
@@ -61,7 +70,9 @@ const DELIVERY_ORDER_DETAIL_COLUMNS = `
   )
 `
 
-export async function fetchDeliveryOrderDetail(orderId: string): Promise<DeliveryOrderDetail> {
+export async function fetchDeliveryOrderDetail(
+  orderId: string,
+): Promise<DeliveryOrderDetail> {
   const { data: row, error } = await supabase
     .from('orders')
     .select(DELIVERY_ORDER_DETAIL_COLUMNS)
@@ -123,7 +134,10 @@ export async function markOrderDelivered(orderId: string): Promise<void> {
   if (error) throw error
 }
 
-export async function markOrderItemDelivered(orderItemId: string, delivered: boolean): Promise<void> {
+export async function markOrderItemDelivered(
+  orderItemId: string,
+  delivered: boolean,
+): Promise<void> {
   const { error } = await supabase
     .from('order_items')
     .update({ delivered_at: delivered ? new Date().toISOString() : null })
@@ -152,14 +166,16 @@ export interface RescheduleDeliveryInput {
 // comparisons/api.ts:setComparisonWinner) — grava o histórico e só depois
 // atualiza a data combinada que deliveryStatus.ts (Etapa 1) já lê.
 export async function rescheduleDelivery(input: RescheduleDeliveryInput): Promise<void> {
-  const { error: insertError } = await supabase.from('order_delivery_reschedules').insert({
-    tenant_id: input.tenantId,
-    order_id: input.orderId,
-    previous_date: input.previousDate,
-    new_date: input.newDate,
-    reason: input.reason.trim() === '' ? null : input.reason,
-    created_by: input.createdBy,
-  })
+  const { error: insertError } = await supabase
+    .from('order_delivery_reschedules')
+    .insert({
+      tenant_id: input.tenantId,
+      order_id: input.orderId,
+      previous_date: input.previousDate,
+      new_date: input.newDate,
+      reason: input.reason.trim() === '' ? null : input.reason,
+      created_by: input.createdBy,
+    })
   if (insertError) throw insertError
 
   const { error: updateError } = await supabase

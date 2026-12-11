@@ -1,0 +1,117 @@
+{
+  "status": {
+    "atrasado": "Atrasado",
+    "hoje": "Hoy",
+    "no_prazo": "En plazo",
+    "chegou_ar_pendente": "Llegó · recepción pendiente"
+  },
+  "weekdays": {
+    "sun": "Dom",
+    "mon": "Lun",
+    "tue": "Mar",
+    "wed": "Mié",
+    "thu": "Jue",
+    "fri": "Vie",
+    "sat": "Sáb"
+  },
+  "shared": {
+    "subpedidos_one": "{{count}} subpedido",
+    "subpedidos_other": "{{count}} subpedidos",
+    "itens_one": "{{count}} ítem",
+    "itens_other": "{{count}} ítems"
+  },
+  "deliveryCalendarGrid": {
+    "more": "+{{count}} más",
+    "legenda": "Leyenda:"
+  },
+  "export": {
+    "sheet": "Atrasados",
+    "pc": "N.º OC",
+    "supplier": "Proveedor",
+    "unit": "Obra",
+    "expectedDate": "Entrega prevista",
+    "daysLate": "Días de atraso"
+  },
+  "deliveryDayOrdersModal": {
+    "title": "Pedidos del {{date}}",
+    "titleFallback": "Pedidos del día"
+  },
+  "deliveryOrderDetailModal": {
+    "orderTitle": "Pedido {{number}}",
+    "pcNumber": "OC {{number}}",
+    "deliveryOn": "Entrega el {{date}}",
+    "totalSummary": "{{orders}} en total ({{items}})",
+    "qty": "Cant. {{quantity}} {{unit}}",
+    "arrivedOn": "Llegó el {{date}}",
+    "noEmail": "Proveedor sin correo registrado",
+    "noPhone": "Proveedor sin teléfono registrado",
+    "pedido": "Pedido",
+    "obra": "Obra:",
+    "semContatoCadastrado": "Sin contacto registrado.",
+    "enviarCobranca": "Enviar seguimiento",
+    "whatsapp": "WhatsApp",
+    "verPedido": "Ver pedido",
+    "reagendar": "Reprogramar",
+    "entregaParcial": "Entrega parcial",
+    "pedidoChegou": "Pedido llegó"
+  },
+  "deliveryOrderViewModal": {
+    "center": "Centro",
+    "orderDate": "Fecha del pedido",
+    "requestedDelivery": "Entrega solicitada",
+    "orderDelivery": "Entrega del pedido",
+    "subOrders": "Subpedidos",
+    "pendingItems": "Ítems pendientes",
+    "totalValue": "Valor total",
+    "negotiatedBy": "Negociado por",
+    "detailedTitle": "Pedido {{number}} — detallado",
+    "pedido": "Pedido",
+    "insumosPendentes": "Insumos pendientes",
+    "nenhumItemPendenteTodosOs": "Ningún ítem pendiente: todos los subpedidos ya llegaron.",
+    "subpedido": "Subpedido",
+    "codigo": "Código",
+    "descricao": "Descripción",
+    "qtd": "Cant.",
+    "unidade": "Unidad",
+    "valor": "Valor"
+  },
+  "deliveryRescheduleModal": {
+    "currentDate": "Fecha de entrega actual: {{date}}",
+    "reagendarEntrega": "Reprogramar entrega",
+    "novaDataDeEntrega": "Nueva fecha de entrega",
+    "motivoOpcional": "Motivo (opcional)",
+    "cancelar": "Cancelar",
+    "confirmarReagendamento": "Confirmar reprogramación"
+  },
+  "validation": {
+    "newDateRequired": "Ingrese la nueva fecha de entrega.",
+    "newDateDifferent": "La nueva fecha debe ser distinta de la actual."
+  },
+  "cobranca": {
+    "subject": "Seguimiento de entrega — OC {{number}}",
+    "lateNote_one": " y ya lleva {{count}} día de atraso",
+    "lateNote_other": " y ya lleva {{count}} días de atraso",
+    "body": "Hola, {{supplier}}:\n\nEl pedido OC {{number}} (obra {{unit}}) tenía entrega acordada para el {{date}}{{lateNote}}.\n\n¿Podrían confirmar la fecha prevista de entrega?\n\nGracias."
+  },
+  "deliveryCalendarPage": {
+    "cobradorDeEntregas": "Seguimiento de Entregas",
+    "calendarioDePedidosDeCompra": "Calendario de órdenes de compra por obra.",
+    "exportarAtrasados": "Exportar atrasados",
+    "importarPcs": "Importar OC",
+    "monitorDeNfSefaz": "Monitor de facturas (SEFAZ)",
+    "totalAtivos": "Total activos",
+    "atrasados": "Atrasados",
+    "hoje": "Hoy",
+    "futuros": "Futuros",
+    "mesAnterior": "Mes anterior",
+    "proximoMes": "Mes siguiente",
+    "buscarPorNDoPc": "Buscar por n.º de OC o proveedor",
+    "filtrarPorObra": "Filtrar por obra",
+    "todasAsObras": "Todas las obras"
+  },
+  "deliveryNotesField": {
+    "observacoes": "Observaciones",
+    "escreverObservacao": "Escribir una observación...",
+    "add": "+ Agregar"
+  }
+}

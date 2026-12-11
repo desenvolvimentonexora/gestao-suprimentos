@@ -1,6 +1,7 @@
-function formatDateOnly(value: string): string {
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${value}T00:00:00`))
-}
+import { getTenantDefaultLocale, i18n, type Locale } from '../../core/i18n'
+import { formatIsoDateOnly } from '../../lib/formatters'
+// A mensagem vai ao fornecedor: usa o idioma padrão do tenant, não o do usuário logado.
+const tFor = (locale: Locale) => i18n.getFixedT(locale, 'requests')
 
 export interface ExtensionMessageInput {
   currentNeededBy: string | null
@@ -8,15 +9,21 @@ export interface ExtensionMessageInput {
   reason: string
 }
 
-export function buildExtensionMessage({ currentNeededBy, newNeededBy, reason }: ExtensionMessageInput): string {
-  const currentText = currentNeededBy ? formatDateOnly(currentNeededBy) : 'não informada'
+export function buildExtensionMessage(
+  { currentNeededBy, newNeededBy, reason }: ExtensionMessageInput,
+  locale: Locale = getTenantDefaultLocale(),
+): string {
+  const t = tFor(locale)
+  const currentText = currentNeededBy
+    ? formatIsoDateOnly(currentNeededBy, locale)
+    : t('extensionMessage.notInformed')
   return [
-    `Olá! O prazo atual de entrega desta SOL (${currentText}) não é viável.`,
+    t('extensionMessage.intro', { current: currentText }),
     '',
-    `Estamos propondo prorrogar a entrega para ${formatDateOnly(newNeededBy)}.`,
+    t('extensionMessage.proposing', { date: formatIsoDateOnly(newNeededBy, locale) }),
     '',
-    `Motivo: ${reason}`,
+    t('extensionMessage.reason', { reason }),
     '',
-    'Por favor, confirme se essa nova data funciona ou sugira uma alternativa.',
+    t('extensionMessage.confirm'),
   ].join('\n')
 }

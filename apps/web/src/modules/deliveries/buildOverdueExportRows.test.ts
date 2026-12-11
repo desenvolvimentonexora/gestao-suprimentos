@@ -23,7 +23,11 @@ describe('buildOverdueExportRows', () => {
 
   it('inclui só pedidos atrasados, com os dias de atraso calculados', () => {
     const orders = [
-      makeOrder({ id: 'o1', expectedDeliveryDate: '2026-09-15', supplierNames: ['Fornecedor Alfa'] }),
+      makeOrder({
+        id: 'o1',
+        expectedDeliveryDate: '2026-09-15',
+        supplierNames: ['Fornecedor Alfa'],
+      }),
       makeOrder({ id: 'o2', expectedDeliveryDate: '2026-09-25' }), // no prazo, não entra
     ]
     const rows = buildOverdueExportRows(orders, today)
@@ -40,14 +44,23 @@ describe('buildOverdueExportRows', () => {
 
   it('junta múltiplos fornecedores do mesmo pedido separados por vírgula', () => {
     const orders = [
-      makeOrder({ expectedDeliveryDate: '2026-09-10', supplierNames: ['Fornecedor Alfa', 'Fornecedor Beta'] }),
+      makeOrder({
+        expectedDeliveryDate: '2026-09-10',
+        supplierNames: ['Fornecedor Alfa', 'Fornecedor Beta'],
+      }),
     ]
-    expect(buildOverdueExportRows(orders, today)[0]!.Fornecedor).toBe('Fornecedor Alfa, Fornecedor Beta')
+    expect(buildOverdueExportRows(orders, today)[0]!.Fornecedor).toBe(
+      'Fornecedor Alfa, Fornecedor Beta',
+    )
   })
 
   it('exclui pedidos já chegados (AR pendente) e cancelados', () => {
     const orders = [
-      makeOrder({ id: 'o1', expectedDeliveryDate: '2026-09-10', deliveredAt: '2026-09-16T00:00:00Z' }),
+      makeOrder({
+        id: 'o1',
+        expectedDeliveryDate: '2026-09-10',
+        deliveredAt: '2026-09-16T00:00:00Z',
+      }),
       makeOrder({ id: 'o2', expectedDeliveryDate: '2026-09-10', apiStatus: 'cancelled' }),
     ]
     expect(buildOverdueExportRows(orders, today)).toEqual([])

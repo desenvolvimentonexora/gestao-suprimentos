@@ -1,0 +1,70 @@
+{
+  "emNegociacaoPage": {
+    "emNegociacao": "🤝 Em Negociação",
+    "requisicoesEnviadasAguardandoCotacaoDos": "Requisições enviadas, aguardando cotação dos fornecedores.",
+    "buscarSolCentroOuMaterial": "Buscar SOL, centro ou material",
+    "filtrarPorUnidade": "Filtrar por unidade",
+    "todosOsCentros": "Todos os centros",
+    "nenhumaRequisicaoEmNegociacaoNo": "Nenhuma requisição em negociação no momento.",
+    "queueCount_one": "{{count}} SOL na fila",
+    "queueCount_other": "{{count}} SOLs na fila"
+  },
+  "negotiatingAttachmentsModal": {
+    "carregandoArquivos": "Carregando arquivos...",
+    "pdfDaSolicitacao": "PDF da Solicitação",
+    "pdfDaSolicitacaoAindaNao": "PDF da Solicitação ainda não gerado — disponível depois do Disparo.",
+    "ver": "Ver",
+    "cotacoesRecebidas": "Cotações recebidas",
+    "nenhumaCotacaoRecebidaAinda": "Nenhuma cotação recebida ainda.",
+    "discardQuotation": "Descartar cotação de {{name}}"
+  },
+  "negotiatingNotesField": {
+    "observacoes": "Observações",
+    "ficamRegistradasAteASol": "(ficam registradas até a SOL ser aprovada)",
+    "adicionarObservacao": "Adicionar observação...",
+    "adicionar": "+ Adicionar"
+  },
+  "negotiatingRequestCard": {
+    "favorito": "Favorito",
+    "negociador": "Negociador",
+    "semResp": "Sem resp.",
+    "dataAlterada": "⚠ data alterada",
+    "soFaltaEqualizar": "Só falta equalizar",
+    "centro": "Centro",
+    "insumoSub": "Insumo-Sub",
+    "sit": "Sit",
+    "especificacao": "Especificação",
+    "unid": "Unid",
+    "qtd": "Qtd",
+    "solicitacao": "Solicitação",
+    "entregaSol": "Entrega SOL",
+    "dataSolic": "Data Solic.",
+    "dataAut": "Data Aut.",
+    "dias": "Dias",
+    "voltarProDisparo": "Voltar pro Disparo",
+    "finalizarNegociacao": "Finalizar negociação",
+    "liberarSemEqualizarItensA": "Liberar sem equalizar (itens A)",
+    "viewFilesOf": "Ver arquivos de {{number}}",
+    "requestedOn": "Solicitada em {{date}}",
+    "deliveryOn": "Entrega {{date}}",
+    "receivedQuotations": "{{count}}/{{min}} cotações recebidas",
+    "inNegotiationFor": "Em negociação há {{days}} dias"
+  },
+  "shared": {
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} itens"
+  },
+  "deadline": {
+    "late": "{{days}} dias atrasada",
+    "remaining": "{{days}} dias restantes"
+  },
+  "negotiatorCounts": {
+    "unassigned": "Sem resp."
+  },
+  "errors": {
+    "noPdf": "Nenhum PDF encontrado para esta cotação.",
+    "openPdfFailed": "Não foi possível abrir o PDF. Tente novamente.",
+    "fileNotFound": "Arquivo não encontrado.",
+    "openFileFailed": "Não foi possível abrir o arquivo. Tente novamente."
+  }
+}

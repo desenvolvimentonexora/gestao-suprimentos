@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CircleUserRound } from 'lucide-react'
 
@@ -19,6 +20,7 @@ export function UserMenu({
 }: UserMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (!menuOpen) return
@@ -36,7 +38,7 @@ export function UserMenu({
       <button
         type="button"
         onClick={() => setMenuOpen((open) => !open)}
-        aria-label={`Menu de ${userName}`}
+        aria-label={t('userMenu.label', { name: userName })}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
         className={triggerClassName}
@@ -48,7 +50,9 @@ export function UserMenu({
           role="menu"
           className="absolute right-0 z-10 mt-2 min-w-[160px] rounded border border-line bg-surface py-1 shadow-sm"
         >
-          <div className="border-b border-line px-3 py-2 text-sm font-medium text-ink">{userName}</div>
+          <div className="border-b border-line px-3 py-2 text-sm font-medium text-ink">
+            {userName}
+          </div>
           {children?.(() => setMenuOpen(false))}
           <button
             type="button"
@@ -59,7 +63,7 @@ export function UserMenu({
             }}
             className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-bg"
           >
-            Sair
+            {t('actions.signOut')}
           </button>
         </div>
       )}

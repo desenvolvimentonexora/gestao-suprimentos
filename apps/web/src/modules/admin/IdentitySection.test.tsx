@@ -34,7 +34,9 @@ describe('IdentitySection', () => {
 
   it('pré-preenche e permite editar o subtítulo da marca', () => {
     render(<IdentitySection {...baseProps()} />)
-    expect(screen.getByLabelText('Subtítulo da marca')).toHaveValue('Gestão de Suprimentos')
+    expect(screen.getByLabelText('Subtítulo da marca')).toHaveValue(
+      'Gestão de Suprimentos',
+    )
   })
 
   it('aplica o tema ao vivo assim que uma cor muda, sem precisar salvar', async () => {
@@ -45,7 +47,9 @@ describe('IdentitySection', () => {
     await user.clear(primaryInput)
     await user.type(primaryInput, '#112233')
 
-    expect(applyTheme).toHaveBeenCalledWith(expect.objectContaining({ primary: '#112233' }))
+    expect(applyTheme).toHaveBeenCalledWith(
+      expect.objectContaining({ primary: '#112233' }),
+    )
   })
 
   it('chama onSave com marca e tema atualizados ao enviar', async () => {

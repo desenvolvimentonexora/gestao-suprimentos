@@ -77,7 +77,44 @@ export function formatRequestNumber(externalRef: string | null, sequenceNumber: 
   return '—'
 }
 
+export type EmailLocale = 'pt-BR' | 'en' | 'es'
+
+// E-mail vai a fornecedor: idioma base do tenant (settings.default_locale).
+const EMAIL_TEXT = {
+  'pt-BR': {
+    subject: (n: string) => `Cotação — ${n}`,
+    greeting: (s: string) => `Olá, ${s}.`,
+    intro: (n: string, label: string, unit: string) =>
+      `Pedimos uma cotação para os itens abaixo, referente à ${n} (${label}: ${unit}):`,
+    deadline: (d: string) => `Prazo de entrega desejado: ${d}.`,
+    tbd: 'a definir',
+    reply: 'Por favor, responda este e-mail com sua cotação (preço, prazo de entrega e condição de pagamento).',
+    thanks: 'Obrigado,',
+  },
+  en: {
+    subject: (n: string) => `Quote — ${n}`,
+    greeting: (s: string) => `Hello, ${s}.`,
+    intro: (n: string, label: string, unit: string) =>
+      `We are requesting a quote for the items below, regarding ${n} (${label}: ${unit}):`,
+    deadline: (d: string) => `Desired delivery date: ${d}.`,
+    tbd: 'to be defined',
+    reply: 'Please reply to this email with your quote (price, lead time and payment terms).',
+    thanks: 'Thank you,',
+  },
+  es: {
+    subject: (n: string) => `Cotización — ${n}`,
+    greeting: (s: string) => `Hola, ${s}.`,
+    intro: (n: string, label: string, unit: string) =>
+      `Solicitamos una cotización para los ítems a continuación, referente a ${n} (${label}: ${unit}):`,
+    deadline: (d: string) => `Plazo de entrega deseado: ${d}.`,
+    tbd: 'por definir',
+    reply: 'Por favor, responda a este correo con su cotización (precio, plazo de entrega y condición de pago).',
+    thanks: 'Gracias,',
+  },
+} as const
+
 export interface DispatchEmailContext {
+  locale?: EmailLocale
   requestNumber: string
   unitLabel: string
   unitName: string
@@ -90,28 +127,30 @@ export interface DispatchEmail {
   body: string
 }
 
-function formatNeededBy(neededBy: string | null): string {
-  if (!neededBy) return 'a definir'
-  return new Intl.DateTimeFormat('pt-BR').format(new Date(`${neededBy}T00:00:00`))
+function formatNeededBy(neededBy: string | null, locale: EmailLocale): string {
+  if (!neededBy) return EMAIL_TEXT[locale].tbd
+  return new Intl.DateTimeFormat(locale).format(new Date(`${neededBy}T00:00:00`))
 }
 
 export function buildDispatchEmail(group: SupplierEmailGroup, context: DispatchEmailContext): DispatchEmail {
-  const subject = `Cotação — ${context.requestNumber}`
+  const locale = context.locale ?? 'pt-BR'
+  const text = EMAIL_TEXT[locale]
+  const subject = text.subject(context.requestNumber)
   const itemLines = group.items
     .map((item) => `- ${item.materialName}: ${item.quantity} ${item.unitOfMeasure ?? ''}`.trim())
     .join('\n')
   const body = [
-    `Olá, ${group.supplierName}.`,
+    text.greeting(group.supplierName),
     '',
-    `Pedimos uma cotação para os itens abaixo, referente à ${context.requestNumber} (${context.unitLabel}: ${context.unitName}):`,
+    text.intro(context.requestNumber, context.unitLabel, context.unitName),
     '',
     itemLines,
     '',
-    `Prazo de entrega desejado: ${formatNeededBy(context.neededBy)}.`,
+    text.deadline(formatNeededBy(context.neededBy, locale)),
     '',
-    'Por favor, responda este e-mail com sua cotação (preço, prazo de entrega e condição de pagamento).',
+    text.reply,
     '',
-    'Obrigado,',
+    text.thanks,
     'Nexora',
   ].join('\n')
   return { to: group.email, subject, body }

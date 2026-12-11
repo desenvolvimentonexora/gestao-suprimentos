@@ -4,8 +4,16 @@ import { Button, Modal } from '../../components'
 import { buildMaterialLookup } from './buildMaterialLookup'
 import { ImportMappingForm } from './ImportMappingForm'
 import { parseImportRows } from './parseImportRows'
-import { useBulkCreateRequests, useImportMapping, useMaterialOptions, useSaveImportMapping, useUnitOptions } from './queries'
+import {
+  useBulkCreateRequests,
+  useImportMapping,
+  useMaterialOptions,
+  useSaveImportMapping,
+  useUnitOptions,
+} from './queries'
 import type { ImportColumnMapping, ImportParseResult } from './types'
+import { useTranslation } from 'react-i18next'
+import { i18n } from '../../core/i18n'
 
 export interface ImportRequestsModalProps {
   isOpen: boolean
@@ -38,11 +46,20 @@ function exportErrorsToExcel(errors: ImportParseResult['errors']) {
   const sheetRows = errors.map((error) => ({ Linha: error.row, Motivo: error.reason }))
   const worksheet = XLSX.utils.json_to_sheet(sheetRows)
   const workbook = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Erros')
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    i18n.t('importResult.errorsSheet', { ns: 'requests' }),
+  )
   XLSX.writeFile(workbook, 'requisicoes-erros.xlsx')
 }
 
-export function ImportRequestsModal({ isOpen, onClose, tenantId }: ImportRequestsModalProps) {
+export function ImportRequestsModal({
+  isOpen,
+  onClose,
+  tenantId,
+}: ImportRequestsModalProps) {
+  const { t } = useTranslation('requests')
   const [step, setStep] = useState<Step>({ name: 'upload' })
 
   const mappingQuery = useImportMapping()
@@ -79,7 +96,11 @@ export function ImportRequestsModal({ isOpen, onClose, tenantId }: ImportRequest
     setStep({ name: 'mapping', columns, rows })
   }
 
-  function runImport(mapping: ImportColumnMapping, rows: Record<string, unknown>[], auto: boolean) {
+  function runImport(
+    mapping: ImportColumnMapping,
+    rows: Record<string, unknown>[],
+    auto: boolean,
+  ) {
     const units = unitsQuery.data ?? []
     const materials = materialsQuery.data ?? []
     const unitsByName = new Map(units.map((unit) => [normalizeName(unit.name), unit.id]))
@@ -93,7 +114,8 @@ export function ImportRequestsModal({ isOpen, onClose, tenantId }: ImportRequest
     const result = parseImportRows(rows, mapping, {
       findUnitId: (name) => unitsByName.get(normalizeName(name)) ?? null,
       findMaterialId: ({ name, code }) =>
-        (code ? materialLookup.findByCode(code) : null) ?? materialLookup.findByName(name),
+        (code ? materialLookup.findByCode(code) : null) ??
+        materialLookup.findByName(name),
     })
 
     if (result.successes.length > 0) {
@@ -110,11 +132,15 @@ export function ImportRequestsModal({ isOpen, onClose, tenantId }: ImportRequest
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Importar requisições">
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t('importRequestsModal.importarRequisicoes')}
+    >
       {step.name === 'upload' && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-ink-muted">
-            Selecione a planilha (.xlsx) com as requisições do dia.
+            {t('importRequestsModal.selecioneAPlanilhaXlsxCom')}
           </p>
           <input type="file" accept=".xlsx,.xls" onChange={handleFileChange} />
         </div>
@@ -133,29 +159,38 @@ export function ImportRequestsModal({ isOpen, onClose, tenantId }: ImportRequest
         <div className="flex flex-col gap-3">
           {step.auto && (
             <p className="text-xs text-ink-muted">
-              Mapeamento de colunas aplicado automaticamente (igual ao da última importação).
+              {t('importRequestsModal.mapeamentoDeColunasAplicadoAutomaticamen')}
             </p>
           )}
           <p className="text-sm text-ink">
-            {step.result.successes.length} requisições criadas (
-            {step.result.successes.reduce((total, request) => total + request.items.length, 0)} itens).
-            {step.result.errors.length > 0 && ` ${step.result.errors.length} linhas com erro.`}
+            {t('importResult.created', {
+              count: step.result.successes.length,
+              items: step.result.successes.reduce(
+                (total, request) => total + request.items.length,
+                0,
+              ),
+            })}
+            {step.result.errors.length > 0 &&
+              t('importResult.errorsCount', { count: step.result.errors.length })}
           </p>
           {step.result.errors.length > 0 && (
             <>
               <ul className="max-h-40 overflow-y-auto text-sm text-ink-muted">
                 {step.result.errors.map((error) => (
                   <li key={error.row}>
-                    Linha {error.row}: {error.reason}
+                    {t('importResult.rowError', { row: error.row, reason: error.reason })}
                   </li>
                 ))}
               </ul>
-              <Button variant="secondary" onClick={() => exportErrorsToExcel(step.result.errors)}>
-                Baixar linhas com erro
+              <Button
+                variant="secondary"
+                onClick={() => exportErrorsToExcel(step.result.errors)}
+              >
+                {t('importRequestsModal.baixarLinhasComErro')}
               </Button>
             </>
           )}
-          <Button onClick={handleClose}>Concluir</Button>
+          <Button onClick={handleClose}>{t('importRequestsModal.concluir')}</Button>
         </div>
       )}
     </Modal>

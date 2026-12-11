@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { UserMenu } from '../components'
+import { useTranslation } from 'react-i18next'
+import { LanguageSwitcher, UserMenu } from '../components'
+import { useChangeLocale } from '../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../modules/tasks/TaskBoardContainer'
 
 export interface AppShellProps {
@@ -29,6 +31,8 @@ export function AppShell({
   onSignOut,
   children,
 }: AppShellProps) {
+  const changeLocale = useChangeLocale()
+  const { t } = useTranslation()
   const searchRef = useRef<HTMLInputElement>(null)
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
   const location = useLocation()
@@ -62,21 +66,25 @@ export function AppShell({
           <input
             ref={searchRef}
             type="search"
-            placeholder="Buscar…"
-            aria-label="Buscar"
+            placeholder={t('nav.search')}
+            aria-label={t('nav.searchLabel')}
             className="w-full rounded border border-white/20 bg-white/10 py-1.5 pl-9 pr-3 text-sm text-on-primary placeholder:text-on-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
-            aria-label="Abrir suporte"
+            aria-label={t('nav.openSupport')}
             onClick={() => setTaskBoardOpen(true)}
             className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-on-primary hover:bg-white/20"
           >
             <Paperclip size={16} aria-hidden="true" />
-            Suporte
+            {t('nav.support')}
           </button>
 
           {showSuprimentosBack && (
@@ -84,7 +92,7 @@ export function AppShell({
               to="/suprimentos"
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-on-primary hover:bg-white/20"
             >
-              ← Suprimentos
+              {t('nav.backToSuprimentos')}
             </Link>
           )}
         </div>
@@ -99,7 +107,7 @@ export function AppShell({
                   onClick={closeMenu}
                   className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-bg"
                 >
-                  Administração
+                  {t('nav.admin')}
                 </Link>
               )}
               <button
@@ -112,7 +120,7 @@ export function AppShell({
                 className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-ink hover:bg-bg"
               >
                 <Paperclip size={14} aria-hidden="true" />
-                Suporte
+                {t('nav.support')}
               </button>
             </>
           )}

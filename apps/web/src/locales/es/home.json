@@ -1,0 +1,11 @@
+{
+  "greeting": {
+    "morning": "Buenos días, {{name}} 👋",
+    "afternoon": "Buenas tardes, {{name}} 👋",
+    "evening": "Buenas noches, {{name}} 👋"
+  },
+  "pendingWork": {
+    "dueToday_one": "{{count}} solicitud vence hoy",
+    "dueToday_other": "{{count}} solicitudes vencen hoy"
+  }
+}

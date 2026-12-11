@@ -56,7 +56,9 @@ describe('AwaitingOrderList', () => {
 
   it('mostra a nota verde de liberação com quem liberou e quando', () => {
     render(<AwaitingOrderList rows={[makeRow()]} />)
-    expect(screen.getByText(/Liberada p\/ pedido por Admin Construtora Beta em/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Liberada p\/ pedido por Admin Construtora Beta em/),
+    ).toBeInTheDocument()
   })
 
   it('mostra o resumo com valor, itens e fornecedores', () => {
@@ -67,7 +69,9 @@ describe('AwaitingOrderList', () => {
   })
 
   it('mostra a observação quando presente', () => {
-    render(<AwaitingOrderList rows={[makeRow({ note: 'Entrega combinada para sábado.' })]} />)
+    render(
+      <AwaitingOrderList rows={[makeRow({ note: 'Entrega combinada para sábado.' })]} />,
+    )
     expect(screen.getByText(/Entrega combinada para sábado\./)).toBeInTheDocument()
   })
 
@@ -78,14 +82,18 @@ describe('AwaitingOrderList', () => {
 
   it('mostra mensagem de estado vazio quando não há comparações liberadas aguardando pedido', () => {
     render(<AwaitingOrderList rows={[]} />)
-    expect(screen.getByText(/nenhuma comparação liberada aguardando pedido/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/nenhuma comparação liberada aguardando pedido/i),
+    ).toBeInTheDocument()
   })
 
   it('mostra só o botão Ver, sem geração manual de pedido — o pedido vem do ERP por importação', async () => {
     const user = userEvent.setup()
     render(<AwaitingOrderList rows={[makeRow()]} />)
 
-    expect(screen.queryByRole('button', { name: /gerar pedido/i })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /gerar pedido/i }),
+    ).not.toBeInTheDocument()
     expect(screen.getAllByRole('button')).toHaveLength(1)
 
     await user.click(screen.getByRole('button', { name: 'Ver' }))

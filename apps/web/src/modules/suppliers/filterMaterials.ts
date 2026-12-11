@@ -13,7 +13,8 @@ export function filterMaterials(
 
   return materials.filter((material) => {
     if (categoryId && material.categoryId !== categoryId) return false
-    if (normalizedSearch && !material.name.toLowerCase().includes(normalizedSearch)) return false
+    if (normalizedSearch && !material.name.toLowerCase().includes(normalizedSearch))
+      return false
     return true
   })
 }

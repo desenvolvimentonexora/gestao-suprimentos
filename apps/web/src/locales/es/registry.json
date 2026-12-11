@@ -1,0 +1,86 @@
+{
+  "suprimentos": {
+    "label": "Suministros",
+    "description": "Solicitudes, presupuestos, nivelación de ofertas y seguimiento"
+  },
+  "engenharia": {
+    "label": "Ingeniería",
+    "description": "EPP, herramientas y control de inventario de la cerrajería"
+  },
+  "recursos-humanos": {
+    "label": "Recursos Humanos",
+    "description": "Solicitud de personal, movimientos y comunicados"
+  },
+  "arquitetura": {
+    "label": "Arquitectura",
+    "description": "Solicitudes de cotización de Decoración y Áreas Comunes"
+  },
+  "marketing": {
+    "label": "Marketing",
+    "description": "Campañas y comunicación institucional"
+  },
+  "financeiro": {
+    "label": "Finanzas",
+    "description": "Gestión financiera y control de pagos"
+  },
+  "tecnologia-da-informacao": {
+    "label": "Tecnología de la Información",
+    "description": "Soluciones y soporte de tecnología de la información"
+  },
+  "comercial": {
+    "label": "Comercial",
+    "description": "Gestión comercial y relación con clientes"
+  },
+  "agenda-fornecedores": {
+    "label": "Agenda de Proveedores",
+    "description": "Registre y gestione proveedores por insumo"
+  },
+  "analise-solicitacoes": {
+    "label": "Análisis de Solicitudes",
+    "description": "Triaje de las SOL recibidas antes del Envío"
+  },
+  "disparo-solicitacoes": {
+    "label": "Envío de Solicitudes",
+    "description": "Importe el Excel diario y envíe correos de cotización"
+  },
+  "documentos": {
+    "label": "Documentos",
+    "description": "PDF de las SOL y cotizaciones recibidas, por obra"
+  },
+  "em-negociacao": {
+    "label": "En Negociación",
+    "description": "SOL con 3 presupuestos listas para negociar y nivelar"
+  },
+  "equalizacao-orcamentos": {
+    "label": "Nivelación de Presupuestos",
+    "description": "Compare cotizaciones y genere órdenes de compra"
+  },
+  "cobrador-entregas": {
+    "label": "Seguimiento de Entregas",
+    "description": "Calendario de órdenes de compra por obra"
+  },
+  "logistica-interna": {
+    "label": "Logística Interna",
+    "description": "Solicitudes de transporte y rutas"
+  },
+  "gerador-fretes": {
+    "label": "Generador de Fletes",
+    "description": "Calcule y genere fletes para las entregas"
+  },
+  "dashboard-interativo": {
+    "label": "Panel Interactivo",
+    "description": "KPI y métricas en tiempo real"
+  },
+  "leitor-nota-fiscal": {
+    "label": "Lector de Factura",
+    "description": "Lea la factura, identifique ítems y prepare el pedido"
+  },
+  "dados-cadastrais-obras": {
+    "label": "Datos Registrales de Obras",
+    "description": "Central con la información y documentación de todas las obras"
+  },
+  "concorrencia-rfq-rfp": {
+    "label": "Concurrencia (RFQ/RFP)",
+    "description": "Cotización de listas de insumos con proveedores"
+  }
+}

@@ -1,9 +1,11 @@
+import { i18n } from '../../core/i18n'
 import { useState } from 'react'
 import { ClipboardList, FileText } from 'lucide-react'
 import { Button, Card, ComingSoonButton } from '../../components'
 import { formatCurrency, formatDateTime } from '../../lib/formatters'
 import { formatSolNumber } from './formatSolNumber'
 import type { PendingApprovalRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface PendingApprovalsListProps {
   rows: PendingApprovalRow[]
@@ -12,7 +14,13 @@ export interface PendingApprovalsListProps {
   isSubmitting: boolean
 }
 
-export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }: PendingApprovalsListProps) {
+export function PendingApprovalsList({
+  rows,
+  onApprove,
+  onReject,
+  isSubmitting,
+}: PendingApprovalsListProps) {
+  const { t } = useTranslation('comparisons')
   const [reasons, setReasons] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [rejectingId, setRejectingId] = useState<string | null>(null)
@@ -30,7 +38,12 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
   function handleReject(comparisonId: string) {
     const reason = (reasons[comparisonId] ?? '').trim()
     if (!reason) {
-      setErrors((current) => ({ ...current, [comparisonId]: 'Informe o motivo da rejeição.' }))
+      setErrors((current) => ({
+        ...current,
+        [comparisonId]: i18n.t('pendingApprovalsList.rejectionReasonRequired', {
+          ns: 'comparisons',
+        }),
+      }))
       return
     }
     setErrors((current) => ({ ...current, [comparisonId]: '' }))
@@ -42,16 +55,18 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
     <div className="flex flex-col gap-4">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800">
         <FileText size={14} aria-hidden="true" />
-        {rows.length} aguardando aprovação
+        {t('pendingApprovalsList.count', { count: rows.length })}
       </span>
 
       <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-ink-muted">
         <ClipboardList size={14} aria-hidden="true" />
-        Aguardando sua decisão · Aprovar ou rejeitar
+        {t('pendingApprovalsList.aguardandoSuaDecisaoAprovarOu')}
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-ink-muted">Nenhuma comparação aguardando aprovação.</p>
+        <p className="text-sm text-ink-muted">
+          {t('pendingApprovalsList.nenhumaComparacaoAguardandoAprovacao')}
+        </p>
       ) : (
         <div className="flex flex-col gap-3">
           {rows.map((row) => (
@@ -61,36 +76,58 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
             >
               <div className="flex flex-1 flex-col gap-1">
                 <p className="font-semibold text-ink">
-                  {formatSolNumber(row.externalRef, row.sequenceNumber)}   {row.unitName}
+                  {formatSolNumber(row.externalRef, row.sequenceNumber)} {row.unitName}
                 </p>
 
-                {row.paymentConditionNote && <p className="text-sm text-ink-muted">{row.paymentConditionNote}</p>}
+                {row.paymentConditionNote && (
+                  <p className="text-sm text-ink-muted">{row.paymentConditionNote}</p>
+                )}
 
                 {row.submittedByName && row.submittedAt && (
                   <p className="text-xs text-ink-muted">
-                    por {row.submittedByName} em {formatDateTime(new Date(row.submittedAt))}
+                    {t('shared.byOn', {
+                      name: row.submittedByName,
+                      date: formatDateTime(new Date(row.submittedAt)),
+                    })}
                   </p>
                 )}
 
                 <p className="text-sm text-ink">
-                  {formatCurrency(row.totalValue, 'BRL')} • {row.itemCount} {row.itemCount === 1 ? 'item' : 'itens'} •{' '}
-                  {row.supplierCount} {row.supplierCount === 1 ? 'fornecedor' : 'fornecedores'}
+                  {t('shared.summary', {
+                    total: formatCurrency(row.totalValue, 'BRL'),
+                    items: t('shared.itens', { count: row.itemCount }),
+                    suppliers: t('shared.fornecedores', { count: row.supplierCount }),
+                  })}
                 </p>
 
-                {row.note && <p className="text-sm text-blue-700">💬 Obs.: {row.note}</p>}
+                {row.note && (
+                  <p className="text-sm text-blue-700">
+                    {t('shared.note', { note: row.note })}
+                  </p>
+                )}
 
                 {rejectingId === row.comparisonId && (
                   <div className="flex flex-col gap-1 pt-1">
-                    <label htmlFor={`reject-reason-${row.comparisonId}`} className="text-xs text-ink-muted">
-                      Motivo da rejeição (obrigatório para rejeitar)
+                    <label
+                      htmlFor={`reject-reason-${row.comparisonId}`}
+                      className="text-xs text-ink-muted"
+                    >
+                      {t('pendingApprovalsList.motivoDaRejeicaoObrigatorioPara')}
                     </label>
                     <input
                       id={`reject-reason-${row.comparisonId}`}
                       value={reasons[row.comparisonId] ?? ''}
-                      onChange={(e) => setReasons((current) => ({ ...current, [row.comparisonId]: e.target.value }))}
+                      onChange={(e) =>
+                        setReasons((current) => ({
+                          ...current,
+                          [row.comparisonId]: e.target.value,
+                        }))
+                      }
                       className="rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink"
                     />
-                    {errors[row.comparisonId] && <p className="text-xs text-accent">{errors[row.comparisonId]}</p>}
+                    {errors[row.comparisonId] && (
+                      <p className="text-xs text-accent">{errors[row.comparisonId]}</p>
+                    )}
                   </div>
                 )}
               </div>
@@ -104,7 +141,7 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
                       disabled={isSubmitting}
                       onClick={() => handleReject(row.comparisonId)}
                     >
-                      Confirmar rejeição
+                      {t('pendingApprovalsList.confirmarRejeicao')}
                     </Button>
                     <Button
                       variant="secondary"
@@ -112,14 +149,22 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
                       disabled={isSubmitting}
                       onClick={() => cancelReject(row.comparisonId)}
                     >
-                      Cancelar
+                      {t('pendingApprovalsList.cancelar')}
                     </Button>
                   </>
                 ) : (
                   <>
-                    <ComingSoonButton label="Ver" variant="info" className="w-full" />
-                    <Button className="w-full" disabled={isSubmitting} onClick={() => onApprove(row.comparisonId)}>
-                      Aprovar
+                    <ComingSoonButton
+                      label={t('pendingApprovalsList.ver')}
+                      variant="info"
+                      className="w-full"
+                    />
+                    <Button
+                      className="w-full"
+                      disabled={isSubmitting}
+                      onClick={() => onApprove(row.comparisonId)}
+                    >
+                      {t('pendingApprovalsList.aprovar')}
                     </Button>
                     <Button
                       variant="warning"
@@ -127,7 +172,7 @@ export function PendingApprovalsList({ rows, onApprove, onReject, isSubmitting }
                       disabled={isSubmitting}
                       onClick={() => startReject(row.comparisonId)}
                     >
-                      Rejeitar
+                      {t('pendingApprovalsList.rejeitar')}
                     </Button>
                   </>
                 )}

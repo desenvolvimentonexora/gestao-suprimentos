@@ -97,7 +97,9 @@ describe('InsumosModal', () => {
     const onDeleteVariant = vi.fn()
     render(<InsumosModal {...baseProps()} onDeleteVariant={onDeleteVariant} />)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Excluir Cimento — CP-II — 50kg' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Excluir Cimento — CP-II — 50kg' }),
+    )
 
     expect(onDeleteVariant).toHaveBeenCalledWith('v1')
   })
@@ -105,7 +107,9 @@ describe('InsumosModal', () => {
   it('desabilita os botões de excluir enquanto isDeleting é true', () => {
     render(<InsumosModal {...baseProps()} isDeleting />)
 
-    expect(screen.getByRole('button', { name: 'Excluir Cimento — CP-II — 50kg' })).toBeDisabled()
+    expect(
+      screen.getByRole('button', { name: 'Excluir Cimento — CP-II — 50kg' }),
+    ).toBeDisabled()
   })
 
   it('mostra a unidade junto com o insumo quando cadastrada', () => {

@@ -52,7 +52,12 @@ describe('filterAnalysisRequests', () => {
       makeRequest({ id: 'r4', status: 'released_to_dispatch' }),
       makeRequest({ id: 'r5', status: 'negotiating' }),
     ]
-    const result = filterAnalysisRequests(requests, { search: '', unitId: null, tier: null, today })
+    const result = filterAnalysisRequests(requests, {
+      search: '',
+      unitId: null,
+      tier: null,
+      today,
+    })
     expect(result.map((r) => r.id)).toEqual(['r1', 'r2', 'r3'])
   })
 
@@ -61,25 +66,51 @@ describe('filterAnalysisRequests', () => {
       makeRequest({ id: 'r1', neededBy: '2026-09-16' }), // urgente
       makeRequest({ id: 'r2', neededBy: '2026-09-30' }), // tranquila
     ]
-    const result = filterAnalysisRequests(requests, { search: '', unitId: null, tier: 'urgente', today })
+    const result = filterAnalysisRequests(requests, {
+      search: '',
+      unitId: null,
+      tier: 'urgente',
+      today,
+    })
     expect(result.map((r) => r.id)).toEqual(['r1'])
   })
 
   it('busca por número da SOL, centro ou material', () => {
     const requests: RequestRow[] = [
-      makeRequest({ id: 'r1', unitName: 'Serralheria', items: [makeItem({ materialName: 'Porta' })] }),
-      makeRequest({ id: 'r2', unitName: 'UP Graça', items: [makeItem({ materialName: 'Cimento' })] }),
+      makeRequest({
+        id: 'r1',
+        unitName: 'Serralheria',
+        items: [makeItem({ materialName: 'Porta' })],
+      }),
+      makeRequest({
+        id: 'r2',
+        unitName: 'UP Graça',
+        items: [makeItem({ materialName: 'Cimento' })],
+      }),
     ]
     expect(
-      filterAnalysisRequests(requests, { search: 'porta', unitId: null, tier: null, today }).map((r) => r.id),
+      filterAnalysisRequests(requests, {
+        search: 'porta',
+        unitId: null,
+        tier: null,
+        today,
+      }).map((r) => r.id),
     ).toEqual(['r1'])
     expect(
-      filterAnalysisRequests(requests, { search: 'serralheria', unitId: null, tier: null, today }).map(
-        (r) => r.id,
-      ),
+      filterAnalysisRequests(requests, {
+        search: 'serralheria',
+        unitId: null,
+        tier: null,
+        today,
+      }).map((r) => r.id),
     ).toEqual(['r1'])
     expect(
-      filterAnalysisRequests(requests, { search: 'sol 42', unitId: null, tier: null, today }).map((r) => r.id),
+      filterAnalysisRequests(requests, {
+        search: 'sol 42',
+        unitId: null,
+        tier: null,
+        today,
+      }).map((r) => r.id),
     ).toEqual(['r1', 'r2'])
   })
 })

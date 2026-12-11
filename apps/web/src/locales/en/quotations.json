@@ -1,0 +1,70 @@
+{
+  "shared": {
+    "itens_one": "{{count}} item",
+    "itens_other": "{{count}} items"
+  },
+  "deadline": {
+    "late": "{{days}} days overdue",
+    "remaining": "{{days}} days left"
+  },
+  "negotiatorCounts": {
+    "unassigned": "Unassigned"
+  },
+  "errors": {
+    "noPdf": "No PDF found for this quote.",
+    "openPdfFailed": "Could not open the PDF. Please try again.",
+    "fileNotFound": "File not found.",
+    "openFileFailed": "Could not open the file. Please try again."
+  },
+  "emNegociacaoPage": {
+    "queueCount_one": "{{count}} SOL in the queue",
+    "queueCount_other": "{{count}} SOLs in the queue",
+    "emNegociacao": "🤝 In Negotiation",
+    "requisicoesEnviadasAguardandoCotacaoDos": "Requests sent, awaiting quotes from suppliers.",
+    "buscarSolCentroOuMaterial": "Search SOL, site or material",
+    "filtrarPorUnidade": "Filter by unit",
+    "todosOsCentros": "All sites",
+    "nenhumaRequisicaoEmNegociacaoNo": "No requests in negotiation at the moment."
+  },
+  "negotiatingAttachmentsModal": {
+    "discardQuotation": "Discard quote from {{name}}",
+    "carregandoArquivos": "Loading files...",
+    "pdfDaSolicitacao": "Request PDF",
+    "pdfDaSolicitacaoAindaNao": "Request PDF not generated yet — available after Dispatch.",
+    "ver": "View",
+    "cotacoesRecebidas": "Quotes received",
+    "nenhumaCotacaoRecebidaAinda": "No quotes received yet."
+  },
+  "negotiatingRequestCard": {
+    "viewFilesOf": "View files for {{number}}",
+    "requestedOn": "Requested on {{date}}",
+    "deliveryOn": "Delivery {{date}}",
+    "receivedQuotations": "{{count}}/{{min}} quotes received",
+    "inNegotiationFor": "In negotiation for {{days}} days",
+    "favorito": "Favorite",
+    "negociador": "Negotiator",
+    "semResp": "Unassigned",
+    "dataAlterada": "⚠ date changed",
+    "soFaltaEqualizar": "Only leveling left",
+    "centro": "Site",
+    "insumoSub": "Supply-Sub",
+    "sit": "Status",
+    "especificacao": "Specification",
+    "unid": "Unit",
+    "qtd": "Qty",
+    "solicitacao": "Request",
+    "entregaSol": "SOL delivery",
+    "dataSolic": "Request date",
+    "dataAut": "Approval date",
+    "dias": "Days",
+    "voltarProDisparo": "Back to Dispatch",
+    "finalizarNegociacao": "Finish negotiation",
+    "liberarSemEqualizarItensA": "Release without leveling (A items)"
+  },
+  "negotiatingNotesField": {
+    "observacoes": "Notes",
+    "ficamRegistradasAteASol": "(kept until the SOL is approved)",
+    "adicionarObservacao": "Add a note...",
+    "adicionar": "+ Add"
+  }
+}

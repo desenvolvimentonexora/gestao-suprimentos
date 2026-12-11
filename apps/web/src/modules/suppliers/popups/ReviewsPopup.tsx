@@ -3,6 +3,7 @@ import { Star } from 'lucide-react'
 import { Button, Modal } from '../../../components'
 import { formatDate } from '../../../lib/formatters'
 import type { ReviewRow } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface ReviewsPopupProps {
   isOpen: boolean
@@ -12,7 +13,13 @@ export interface ReviewsPopupProps {
   isSubmitting: boolean
 }
 
-function StarPicker({ rating, onChange }: { rating: number; onChange: (rating: number) => void }) {
+function StarPicker({
+  rating,
+  onChange,
+}: {
+  rating: number
+  onChange: (rating: number) => void
+}) {
   return (
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((value) => (
@@ -23,7 +30,11 @@ function StarPicker({ rating, onChange }: { rating: number; onChange: (rating: n
           onClick={() => onChange(value)}
           className="text-accent"
         >
-          <Star size={20} fill={value <= rating ? 'currentColor' : 'none'} aria-hidden="true" />
+          <Star
+            size={20}
+            fill={value <= rating ? 'currentColor' : 'none'}
+            aria-hidden="true"
+          />
         </button>
       ))}
     </div>
@@ -37,6 +48,7 @@ export function ReviewsPopup({
   onSubmitReview,
   isSubmitting,
 }: ReviewsPopupProps) {
+  const { t } = useTranslation('suppliers')
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
 
@@ -48,10 +60,12 @@ export function ReviewsPopup({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Avaliações">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('reviewsPopup.avaliacoes')}>
       <div className="flex flex-col gap-3">
         {reviews.length === 0 ? (
-          <p className="text-sm text-ink-muted">Nenhuma avaliação ainda.</p>
+          <p className="text-sm text-ink-muted">
+            {t('reviewsPopup.nenhumaAvaliacaoAinda')}
+          </p>
         ) : (
           reviews.map((review) => (
             <div key={review.id} className="border-b border-line pb-2">
@@ -77,7 +91,7 @@ export function ReviewsPopup({
       <div className="flex flex-col gap-2 border-t border-line pt-3">
         <StarPicker rating={rating} onChange={setRating} />
         <label htmlFor="review-comment" className="text-sm font-medium text-ink">
-          Comentário
+          {t('reviewsPopup.comentario')}
         </label>
         <textarea
           id="review-comment"
@@ -86,7 +100,7 @@ export function ReviewsPopup({
           className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
         />
         <Button onClick={handleSubmit} disabled={isSubmitting || rating === 0}>
-          Enviar avaliação
+          {t('reviewsPopup.enviarAvaliacao')}
         </Button>
       </div>
     </Modal>

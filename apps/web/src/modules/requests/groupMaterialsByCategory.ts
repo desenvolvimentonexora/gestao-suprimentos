@@ -8,20 +8,29 @@ export interface MaterialCategoryGroup {
   materials: MaterialWithSupplierCount[]
 }
 
-export function groupMaterialsByCategory(materials: MaterialWithSupplierCount[]): MaterialCategoryGroup[] {
+export function groupMaterialsByCategory(
+  materials: MaterialWithSupplierCount[],
+): MaterialCategoryGroup[] {
   const groups = new Map<string, MaterialCategoryGroup>()
 
   for (const material of materials) {
     let group = groups.get(material.categoryId)
     if (!group) {
-      group = { categoryId: material.categoryId, categoryName: material.categoryName, supplierCount: 0, materials: [] }
+      group = {
+        categoryId: material.categoryId,
+        categoryName: material.categoryName,
+        supplierCount: 0,
+        materials: [],
+      }
       groups.set(material.categoryId, group)
     }
     group.materials.push(material)
   }
 
   for (const group of groups.values()) {
-    group.supplierCount = new Set(group.materials.flatMap((material) => material.supplierIds)).size
+    group.supplierCount = new Set(
+      group.materials.flatMap((material) => material.supplierIds),
+    ).size
     group.materials.sort((a, b) => a.name.localeCompare(b.name))
   }
 

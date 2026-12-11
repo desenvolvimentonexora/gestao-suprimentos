@@ -8,7 +8,9 @@ describe('getPendingWorkMessage', () => {
 
   it('mostra a frase de vencimento quando há dados', () => {
     const result = getPendingWorkMessage({ dueTodayCount: 3 })
-    expect(result).toEqual([{ text: '3 requisições vencem hoje', href: '/suprimentos/disparo-solicitacoes' }])
+    expect(result).toEqual([
+      { text: '3 requisições vencem hoje', href: '/suprimentos/disparo-solicitacoes' },
+    ])
   })
 
   it('usa singular quando a contagem é 1', () => {

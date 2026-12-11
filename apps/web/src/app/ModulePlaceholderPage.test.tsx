@@ -26,7 +26,11 @@ describe('ModulePlaceholderPage', () => {
   it('aceita uma rota e rótulo de volta customizados', () => {
     render(
       <MemoryRouter>
-        <ModulePlaceholderPage label="Agenda de Fornecedores" backTo="/suprimentos" backLabel="Suprimentos" />
+        <ModulePlaceholderPage
+          label="Agenda de Fornecedores"
+          backTo="/suprimentos"
+          backLabel="Suprimentos"
+        />
       </MemoryRouter>,
     )
     expect(screen.getByRole('link', { name: /Suprimentos/ })).toHaveAttribute(

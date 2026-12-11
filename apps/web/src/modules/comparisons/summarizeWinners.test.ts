@@ -28,6 +28,10 @@ describe('summarizeWinners', () => {
   })
 
   it('retorna zeros para uma comparação sem vencedores definidos', () => {
-    expect(summarizeWinners([])).toEqual({ totalValue: 0, itemCount: 0, supplierCount: 0 })
+    expect(summarizeWinners([])).toEqual({
+      totalValue: 0,
+      itemCount: 0,
+      supplierCount: 0,
+    })
   })
 })

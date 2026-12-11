@@ -16,8 +16,18 @@ describe('parseSettings', () => {
       brand: { name: 'Nexora', tagline: 'Sistema de Gestão Integrado' },
       vocabulary: { unit: 'Obra' },
       currency: 'BRL',
+      default_locale: 'pt-BR',
       modules: ['agenda-fornecedores'],
     })
+  })
+
+  it('aceita default_locale e assume pt-BR quando ausente', () => {
+    const base = { theme: {}, brand: {}, vocabulary: {}, currency: 'BRL' }
+    expect(parseSettings({ ...base, default_locale: 'es' }).default_locale).toBe('es')
+    expect(parseSettings(base).default_locale).toBe('pt-BR')
+    expect(() => parseSettings({ ...base, default_locale: 'fr' })).toThrow(
+      InvalidSettingsError,
+    )
   })
 
   it('assume lista vazia de módulos quando a coluna não vem preenchida', () => {

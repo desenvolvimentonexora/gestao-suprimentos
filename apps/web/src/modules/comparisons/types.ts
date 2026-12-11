@@ -1,10 +1,5 @@
 export type ComparisonStatus =
-  | 'draft'
-  | 'pending_approval'
-  | 'approved'
-  | 'pending_release'
-  | 'released'
-  | 'rejected'
+  'draft' | 'pending_approval' | 'approved' | 'pending_release' | 'released' | 'rejected'
 
 export interface ComparisonRequestItemRow {
   id: string
@@ -221,4 +216,3 @@ export interface OrderImportContext {
   materials: OrderImportMaterialOption[]
   requestItems: OrderImportRequestItemOption[]
 }
-

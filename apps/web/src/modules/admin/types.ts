@@ -26,6 +26,8 @@ export interface BrandValues {
 }
 
 export type VocabularyValues = Record<string, string>
+// Sobrescritas do tenant por idioma: { 'pt-BR': { unit: 'Obra' }, en: { unit: 'Site' } }
+export type VocabularyByLocale = Record<string, Record<string, string>>
 
 export interface ModuleToggleRow {
   id: string

@@ -27,7 +27,9 @@ describe('ExtensionModal', () => {
 
     await user.click(screen.getByRole('button', { name: /enviar/i }))
 
-    expect(await screen.findByText('Informe a nova data de entrega proposta.')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Informe a nova data de entrega proposta.'),
+    ).toBeInTheDocument()
     expect(screen.getByText('Informe o motivo da prorrogação.')).toBeInTheDocument()
     expect(onSubmit).not.toHaveBeenCalled()
   })

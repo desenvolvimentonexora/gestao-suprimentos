@@ -1,5 +1,7 @@
+import { getTenantDefaultLocale, i18n } from '../../../core/i18n'
 import { useState } from 'react'
 import { Input, Modal } from '../../../components'
+import { useTranslation } from 'react-i18next'
 
 export interface QuoteRequestSupplier {
   id: string
@@ -27,26 +29,37 @@ export function QuoteRequestModal({
   suppliersWithEmail,
   units,
 }: QuoteRequestModalProps) {
+  const { t } = useTranslation('suppliers')
   const [unitId, setUnitId] = useState(units[0]?.id ?? '')
   const [solNumber, setSolNumber] = useState('')
 
   const unitName = units.find((unit) => unit.id === unitId)?.name ?? ''
 
-  const subject = `Solicitação de cotação — ${materialName}`
+  // O e-mail vai a fornecedores: usa o idioma padrão do tenant.
+  const tt = i18n.getFixedT(getTenantDefaultLocale(), 'suppliers')
+  const subject = tt('quoteRequest.subject', { material: materialName })
   const bodyLines = [
-    `Obra: ${unitName}`,
-    `Material: ${materialName}`,
-    solNumber ? `N° da SOL: ${solNumber}` : null,
+    tt('quoteRequest.bodyUnit', { unit: unitName }),
+    tt('quoteRequest.bodyMaterial', { material: materialName }),
+    solNumber ? tt('quoteRequest.bodySol', { sol: solNumber }) : null,
   ].filter(Boolean)
   const bcc = suppliersWithEmail.map((supplier) => supplier.email).join(',')
   const mailtoHref = `mailto:?bcc=${encodeURIComponent(bcc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Pedir Orçamento">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('quoteRequestModal.pedirOrcamento')}
+    >
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-sm font-medium text-ink">Fornecedores</p>
-          <p className="text-xs text-ink-muted">Vão via cópia oculta (BCC).</p>
+          <p className="text-sm font-medium text-ink">
+            {t('quoteRequestModal.fornecedores')}
+          </p>
+          <p className="text-xs text-ink-muted">
+            {t('quoteRequestModal.vaoViaCopiaOcultaBcc')}
+          </p>
           <ul className="mt-1 text-sm text-ink-muted">
             {suppliersWithEmail.map((supplier) => (
               <li key={supplier.id}>{supplier.name}</li>
@@ -56,7 +69,7 @@ export function QuoteRequestModal({
 
         <div className="flex flex-col gap-1">
           <label htmlFor="quote-unit" className="text-sm font-medium text-ink">
-            Obra
+            {t('quoteRequestModal.obra')}
           </label>
           <select
             id="quote-unit"
@@ -72,10 +85,10 @@ export function QuoteRequestModal({
           </select>
         </div>
 
-        <Input label="Material" value={materialName} readOnly />
+        <Input label={t('quoteRequestModal.material')} value={materialName} readOnly />
 
         <Input
-          label="N° da SOL"
+          label={t('quoteRequestModal.nDaSol')}
           value={solNumber}
           onChange={(e) => setSolNumber(e.target.value)}
         />
@@ -86,13 +99,13 @@ export function QuoteRequestModal({
             onClick={onClose}
             className="rounded border border-line px-4 py-2 text-sm text-ink hover:bg-bg"
           >
-            Cancelar
+            {t('quoteRequestModal.cancelar')}
           </button>
           <a
             href={mailtoHref}
             className="rounded bg-primary px-4 py-2 text-sm text-white hover:opacity-90"
           >
-            Abrir no Outlook
+            {t('quoteRequestModal.abrirNoOutlook')}
           </a>
         </div>
       </div>

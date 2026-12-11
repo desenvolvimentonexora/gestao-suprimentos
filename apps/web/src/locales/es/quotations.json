@@ -1,0 +1,70 @@
+{
+  "shared": {
+    "itens_one": "{{count}} ítem",
+    "itens_other": "{{count}} ítems"
+  },
+  "deadline": {
+    "late": "{{days}} días de atraso",
+    "remaining": "{{days}} días restantes"
+  },
+  "negotiatorCounts": {
+    "unassigned": "Sin resp."
+  },
+  "errors": {
+    "noPdf": "No se encontró ningún PDF para esta cotización.",
+    "openPdfFailed": "No fue posible abrir el PDF. Inténtelo de nuevo.",
+    "fileNotFound": "Archivo no encontrado.",
+    "openFileFailed": "No fue posible abrir el archivo. Inténtelo de nuevo."
+  },
+  "emNegociacaoPage": {
+    "queueCount_one": "{{count}} SOL en la cola",
+    "queueCount_other": "{{count}} SOL en la cola",
+    "emNegociacao": "🤝 En Negociación",
+    "requisicoesEnviadasAguardandoCotacaoDos": "Solicitudes enviadas, a la espera de las cotizaciones de los proveedores.",
+    "buscarSolCentroOuMaterial": "Buscar SOL, centro o material",
+    "filtrarPorUnidade": "Filtrar por unidad",
+    "todosOsCentros": "Todos los centros",
+    "nenhumaRequisicaoEmNegociacaoNo": "Ninguna solicitud en negociación por ahora."
+  },
+  "negotiatingAttachmentsModal": {
+    "discardQuotation": "Descartar cotización de {{name}}",
+    "carregandoArquivos": "Cargando archivos...",
+    "pdfDaSolicitacao": "PDF de la solicitud",
+    "pdfDaSolicitacaoAindaNao": "PDF de la solicitud aún no generado: disponible después del Envío.",
+    "ver": "Ver",
+    "cotacoesRecebidas": "Cotizaciones recibidas",
+    "nenhumaCotacaoRecebidaAinda": "Aún no se recibieron cotizaciones."
+  },
+  "negotiatingRequestCard": {
+    "viewFilesOf": "Ver archivos de {{number}}",
+    "requestedOn": "Solicitada el {{date}}",
+    "deliveryOn": "Entrega {{date}}",
+    "receivedQuotations": "{{count}}/{{min}} cotizaciones recibidas",
+    "inNegotiationFor": "En negociación desde hace {{days}} días",
+    "favorito": "Favorito",
+    "negociador": "Negociador",
+    "semResp": "Sin resp.",
+    "dataAlterada": "⚠ fecha modificada",
+    "soFaltaEqualizar": "Solo falta nivelar",
+    "centro": "Centro",
+    "insumoSub": "Insumo-Sub",
+    "sit": "Est.",
+    "especificacao": "Especificación",
+    "unid": "Unid.",
+    "qtd": "Cant.",
+    "solicitacao": "Solicitud",
+    "entregaSol": "Entrega SOL",
+    "dataSolic": "Fecha solic.",
+    "dataAut": "Fecha aut.",
+    "dias": "Días",
+    "voltarProDisparo": "Volver al Envío",
+    "finalizarNegociacao": "Finalizar negociación",
+    "liberarSemEqualizarItensA": "Liberar sin nivelar (ítems A)"
+  },
+  "negotiatingNotesField": {
+    "observacoes": "Observaciones",
+    "ficamRegistradasAteASol": "(se conservan hasta que se apruebe la SOL)",
+    "adicionarObservacao": "Agregar una observación...",
+    "adicionar": "+ Agregar"
+  }
+}

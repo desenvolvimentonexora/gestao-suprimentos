@@ -47,12 +47,18 @@ export function SupplierPopups({
   const reviewsQuery = useReviews(supplierId, activePopup?.kind === 'avaliacoes')
   const createReview = useCreateReview(tenantId)
 
-  const linksQuery = useSupplierMaterialLinks(supplierId, activePopup?.kind === 'materiais')
+  const linksQuery = useSupplierMaterialLinks(
+    supplierId,
+    activePopup?.kind === 'materiais',
+  )
   const addLink = useAddSupplierMaterialLink(tenantId)
   const removeLink = useRemoveSupplierMaterialLink()
   const updateLeadTimes = useUpdateSupplierMaterialLeadTimes()
 
-  const certificatesQuery = useCertificates(supplierId, activePopup?.kind === 'certificados')
+  const certificatesQuery = useCertificates(
+    supplierId,
+    activePopup?.kind === 'certificados',
+  )
   const uploadCertificate = useUploadCertificate(tenantId)
   const deleteCertificate = useDeleteCertificate(supplierId)
 
@@ -62,7 +68,9 @@ export function SupplierPopups({
         isOpen={activePopup?.kind === 'avaliacoes'}
         onClose={onClose}
         reviews={reviewsQuery.data ?? []}
-        onSubmitReview={(rating, comment) => createReview.mutate({ supplierId, rating, comment })}
+        onSubmitReview={(rating, comment) =>
+          createReview.mutate({ supplierId, rating, comment })
+        }
         isSubmitting={createReview.isPending}
       />
 
@@ -72,8 +80,12 @@ export function SupplierPopups({
         links={linksQuery.data ?? []}
         allMaterials={allMaterials}
         allMaterialVariants={allMaterialVariants}
-        onAddLink={(materialVariantId) => addLink.mutate({ supplierId, materialVariantId })}
-        onRemoveLink={(materialVariantId) => removeLink.mutate({ supplierId, materialVariantId })}
+        onAddLink={(materialVariantId) =>
+          addLink.mutate({ supplierId, materialVariantId })
+        }
+        onRemoveLink={(materialVariantId) =>
+          removeLink.mutate({ supplierId, materialVariantId })
+        }
         onCreateVariant={onCreateMaterialVariant}
         onUpdateLeadTimes={(materialVariantId, leadTimes) =>
           updateLeadTimes.mutate({ supplierId, materialVariantId, leadTimes })
@@ -86,7 +98,9 @@ export function SupplierPopups({
         certificates={certificatesQuery.data ?? []}
         onUpload={(file) => uploadCertificate.mutate({ supplierId, file })}
         onDelete={(certificateId) => {
-          const certificate = certificatesQuery.data?.find((row) => row.id === certificateId)
+          const certificate = certificatesQuery.data?.find(
+            (row) => row.id === certificateId,
+          )
           if (certificate) {
             deleteCertificate.mutate({ certificateId, filePath: certificate.filePath })
           }

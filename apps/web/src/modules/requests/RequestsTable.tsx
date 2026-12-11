@@ -1,18 +1,8 @@
 import { Button } from '../../components'
 import { RequestCard } from './RequestCard'
+import { STATUS_KEYS } from './requestStatusLabels'
 import type { RequestRow, RequestStatus, UnitOption } from './types'
-
-const STATUS_LABELS: Record<RequestStatus, string> = {
-  draft: 'Rascunho',
-  open: 'Aberta',
-  negotiating: 'Em negociação',
-  quoted: 'Cotada',
-  cancelled: 'Cancelada',
-  pending_review: 'Em análise',
-  clarification_requested: 'Aguardando esclarecimento',
-  extension_requested: 'Prorrogação solicitada',
-  released_to_dispatch: 'Liberada pro Disparo',
-}
+import { useTranslation } from 'react-i18next'
 
 // SOLs em análise não aparecem nesta tela (a página já as filtra fora antes
 // de chegar aqui), então não faz sentido oferecê-las como opção de filtro.
@@ -67,8 +57,9 @@ export function RequestsTable({
   isRetryingDispatch,
   onOpenAttachments,
 }: RequestsTableProps) {
+  const { t } = useTranslation('requests')
   function handleCancel(request: RequestRow) {
-    if (window.confirm(`Cancelar a requisição de "${request.unitName}"?`)) {
+    if (window.confirm(t('requestsTable.confirmCancel', { unit: request.unitName }))) {
       onCancelRequest(request.id)
     }
   }
@@ -79,31 +70,33 @@ export function RequestsTable({
         <div className="flex flex-1 flex-wrap gap-2">
           <input
             type="search"
-            placeholder="Buscar por unidade ou n° externo"
+            placeholder={t('requestsTable.buscarPorUnidadeOuN')}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="flex-1 rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
           <select
-            aria-label="Filtrar por status"
+            aria-label={t('requestsTable.filtrarPorStatus')}
             value={statusFilter ?? ''}
-            onChange={(e) => onStatusFilterChange((e.target.value || null) as RequestStatus | null)}
+            onChange={(e) =>
+              onStatusFilterChange((e.target.value || null) as RequestStatus | null)
+            }
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todos os status</option>
+            <option value="">{t('requestsTable.todosOsStatus')}</option>
             {DISPATCH_STATUS_FILTER_OPTIONS.map((status) => (
               <option key={status} value={status}>
-                {STATUS_LABELS[status]}
+                {t(STATUS_KEYS[status])}
               </option>
             ))}
           </select>
           <select
-            aria-label="Filtrar por unidade"
+            aria-label={t('requestsTable.filtrarPorUnidade')}
             value={unitFilter ?? ''}
             onChange={(e) => onUnitFilterChange(e.target.value || null)}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Todos os centros</option>
+            <option value="">{t('requestsTable.todosOsCentros')}</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name}
@@ -111,12 +104,12 @@ export function RequestsTable({
             ))}
           </select>
         </div>
-        <Button onClick={onAddRequest}>+ Nova requisição</Button>
+        <Button onClick={onAddRequest}>{t('requestsTable.novaRequisicao')}</Button>
       </div>
 
       {requests.length === 0 ? (
         <p className="text-sm text-ink-muted">
-          Nenhuma requisição ainda. Importe uma planilha ou crie a primeira.
+          {t('requestsTable.nenhumaRequisicaoAindaImporteUma')}
         </p>
       ) : (
         <div className="flex flex-col gap-3">

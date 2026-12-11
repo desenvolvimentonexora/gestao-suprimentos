@@ -27,5 +27,7 @@ export function useSettings(tenantId: string | undefined) {
   })
 }
 
+export { getVocabularyOverrides, useVocabulary, VOCABULARY_KEYS } from './vocabulary'
+export type { ResolvedVocabulary, VocabularyKey } from './vocabulary'
 export { InvalidSettingsError, parseSettings } from './parseSettings'
 export type { Brand, Settings, Theme, Vocabulary } from './settingsSchema'

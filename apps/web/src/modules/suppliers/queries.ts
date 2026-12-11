@@ -1,4 +1,9 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import {
   createMaterial,
   createMaterialVariant,
@@ -25,6 +30,7 @@ import {
 } from './api'
 import type { SupplierFormValues } from './SupplierFormModal'
 import type { SupplierFilter } from './api'
+import type { MaterialFormValues } from './types'
 
 export function useCategories() {
   return useQuery({ queryKey: ['supply-categories'], queryFn: fetchCategories })
@@ -72,7 +78,10 @@ export function useDeleteMaterialVariant() {
   })
 }
 
-export function useSuppliersByMaterial(materialId: string | null, filter: SupplierFilter) {
+export function useSuppliersByMaterial(
+  materialId: string | null,
+  filter: SupplierFilter,
+) {
   return useQuery({
     queryKey: ['suppliers-by-material', materialId, filter],
     queryFn: () => fetchSuppliersByMaterial(materialId!, filter),
@@ -123,8 +132,13 @@ export function useCreateSupplier(tenantId: string) {
 export function useUpdateSupplier(tenantId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ supplierId, values }: { supplierId: string; values: SupplierFormValues }) =>
-      updateSupplier(tenantId, supplierId, values),
+    mutationFn: ({
+      supplierId,
+      values,
+    }: {
+      supplierId: string
+      values: SupplierFormValues
+    }) => updateSupplier(tenantId, supplierId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers-by-material'] })
       queryClient.invalidateQueries({ queryKey: ['materials'] })
@@ -136,15 +150,7 @@ export function useCreateMaterial(tenantId: string) {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({
-      name,
-      categoryId,
-      icon,
-    }: {
-      name: string
-      categoryId: string
-      icon: string
-    }) => createMaterial(tenantId, name, categoryId, icon),
+    mutationFn: (values: MaterialFormValues) => createMaterial(tenantId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['materials'] })
     },
@@ -160,7 +166,7 @@ export function useUpdateMaterial() {
       values,
     }: {
       materialId: string
-      values: { name: string; categoryId: string; icon: string }
+      values: MaterialFormValues
     }) => updateMaterial(materialId, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['materials'] })
@@ -224,7 +230,8 @@ export function useResolveSupplierCnae() {
 
 export function useDiscoverSimilarSuppliers() {
   return useMutation({
-    mutationFn: ({ cnae, uf }: { cnae: string; uf: string }) => discoverSimilarSuppliers(cnae, uf),
+    mutationFn: ({ cnae, uf }: { cnae: string; uf: string }) =>
+      discoverSimilarSuppliers(cnae, uf),
   })
 }
 

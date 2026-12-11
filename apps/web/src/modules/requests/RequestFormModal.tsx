@@ -1,25 +1,29 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMemo } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
+import type { TFunction } from 'i18next'
 import { Trash2 } from 'lucide-react'
 import { z } from 'zod'
 import { Button, Input, Modal } from '../../components'
 import { groupMaterialOptionsByName } from './groupMaterialOptionsByName'
 import type { MaterialOption, RequestFormValues, UnitOption } from './types'
+import { useTranslation } from 'react-i18next'
 
-const itemSchema = z.object({
-  materialId: z.string().min(1, 'Selecione o material.'),
-  quantity: z.coerce.number().positive('Informe uma quantidade válida.'),
-  unitOfMeasure: z.string(),
-})
+const makeRequestFormSchema = (t: TFunction<'requests'>) => {
+  const itemSchema = z.object({
+    materialId: z.string().min(1, t('requestFormModal.selectMaterial')),
+    quantity: z.coerce.number().positive(t('requestFormModal.invalidQuantity')),
+    unitOfMeasure: z.string(),
+  })
+  return z.object({
+    unitId: z.string().min(1, t('requestFormModal.selectUnit')),
+    neededBy: z.string(),
+    externalRef: z.string(),
+    items: z.array(itemSchema).min(1, t('requestFormModal.addItem')),
+  })
+}
 
-const requestFormSchema = z.object({
-  unitId: z.string().min(1, 'Selecione a unidade.'),
-  neededBy: z.string(),
-  externalRef: z.string(),
-  items: z.array(itemSchema).min(1, 'Adicione ao menos um item.'),
-})
-
-type FormShape = z.infer<typeof requestFormSchema>
+type FormShape = z.infer<ReturnType<typeof makeRequestFormSchema>>
 
 export interface RequestFormModalProps {
   isOpen: boolean
@@ -54,8 +58,10 @@ export function RequestFormModal({
   materials,
   onSubmit,
   isSubmitting,
-  unitLabel = 'Unidade',
+  unitLabel,
 }: RequestFormModalProps) {
+  const { t } = useTranslation('requests')
+  const requestFormSchema = useMemo(() => makeRequestFormSchema(t), [t])
   const {
     register,
     control,
@@ -76,47 +82,62 @@ export function RequestFormModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={mode === 'create' ? 'Nova requisição' : 'Editar requisição'}
+      title={
+        mode === 'create'
+          ? t('requestFormModal.newRequest')
+          : t('requestFormModal.editRequest')
+      }
     >
       <form onSubmit={handleSubmit(submit)} noValidate className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <label htmlFor="request-unit" className="text-sm font-medium text-ink">
-            {unitLabel}
+            {unitLabel ?? t('requestFormModal.unit')}
           </label>
           <select
             id="request-unit"
             {...register('unitId')}
             className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
           >
-            <option value="">Selecione…</option>
+            <option value="">{t('requestFormModal.selecione')}</option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
                 {unit.name}
               </option>
             ))}
           </select>
-          {errors.unitId && <p className="text-xs text-accent">{errors.unitId.message}</p>}
+          {errors.unitId && (
+            <p className="text-xs text-accent">{errors.unitId.message}</p>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Input label="Prazo" type="date" {...register('neededBy')} />
-          <Input label="N° externo" {...register('externalRef')} />
+          <Input
+            label={t('requestFormModal.prazo')}
+            type="date"
+            {...register('neededBy')}
+          />
+          <Input label={t('requestFormModal.nExterno')} {...register('externalRef')} />
         </div>
 
         <div className="flex flex-col gap-2 border-t border-line pt-3">
-          <span className="text-sm font-medium text-ink">Itens</span>
+          <span className="text-sm font-medium text-ink">
+            {t('requestFormModal.itens')}
+          </span>
           {fields.map((field, index) => (
             <div key={field.id} className="flex items-end gap-2">
               <div className="flex flex-1 flex-col gap-1">
-                <label htmlFor={`item-material-${index}`} className="text-xs text-ink-muted">
-                  Material
+                <label
+                  htmlFor={`item-material-${index}`}
+                  className="text-xs text-ink-muted"
+                >
+                  {t('requestFormModal.material')}
                 </label>
                 <select
                   id={`item-material-${index}`}
                   {...register(`items.${index}.materialId` as const)}
                   className="rounded border border-line bg-surface px-3 py-2 text-sm text-ink"
                 >
-                  <option value="">Selecione…</option>
+                  <option value="">{t('requestFormModal.selecione')}</option>
                   {groupMaterialOptionsByName(materials).map((group) => (
                     <optgroup key={group.materialName} label={group.materialName}>
                       {group.options.map((material) => {
@@ -138,8 +159,11 @@ export function RequestFormModal({
                 </select>
               </div>
               <div className="flex w-24 flex-col gap-1">
-                <label htmlFor={`item-quantity-${index}`} className="text-xs text-ink-muted">
-                  Quantidade
+                <label
+                  htmlFor={`item-quantity-${index}`}
+                  className="text-xs text-ink-muted"
+                >
+                  {t('requestFormModal.quantidade')}
                 </label>
                 <input
                   id={`item-quantity-${index}`}
@@ -151,7 +175,7 @@ export function RequestFormModal({
               </div>
               <div className="flex w-24 flex-col gap-1">
                 <label htmlFor={`item-unit-${index}`} className="text-xs text-ink-muted">
-                  Unidade de medida
+                  {t('requestFormModal.unidadeDeMedida')}
                 </label>
                 <input
                   id={`item-unit-${index}`}
@@ -162,7 +186,7 @@ export function RequestFormModal({
               {fields.length > 1 && (
                 <button
                   type="button"
-                  aria-label={`Remover item ${index + 1}`}
+                  aria-label={t('requestFormModal.removeItem', { n: index + 1 })}
                   onClick={() => remove(index)}
                   className="mb-2 text-ink-muted hover:text-accent"
                 >
@@ -171,18 +195,22 @@ export function RequestFormModal({
               )}
             </div>
           ))}
-          {errors.items?.message && <p className="text-xs text-accent">{errors.items.message}</p>}
+          {errors.items?.message && (
+            <p className="text-xs text-accent">{errors.items.message}</p>
+          )}
           <Button
             type="button"
             variant="secondary"
             onClick={() => append({ materialId: '', quantity: 0, unitOfMeasure: '' })}
           >
-            + Adicionar item
+            {t('requestFormModal.adicionarItem')}
           </Button>
         </div>
 
         <Button type="submit" disabled={isSubmitting}>
-          {mode === 'create' ? 'Criar requisição' : 'Salvar alterações'}
+          {mode === 'create'
+            ? t('requestFormModal.createRequest')
+            : t('requestFormModal.saveChanges')}
         </Button>
       </form>
     </Modal>

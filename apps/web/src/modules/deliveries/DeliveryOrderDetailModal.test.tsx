@@ -27,7 +27,14 @@ function makeOrder(overrides: Partial<DeliveryOrderDetail> = {}): DeliveryOrderD
         id: 's1',
         name: 'Fornecedor Alfa',
         city: 'Salvador',
-        contacts: [{ id: 'c1', name: 'Contato Alfa', phone: '71999998888', email: 'alfa@example.com' }],
+        contacts: [
+          {
+            id: 'c1',
+            name: 'Contato Alfa',
+            phone: '71999998888',
+            email: 'alfa@example.com',
+          },
+        ],
       },
     ],
     items: [
@@ -46,7 +53,9 @@ function makeOrder(overrides: Partial<DeliveryOrderDetail> = {}): DeliveryOrderD
   }
 }
 
-function baseProps(overrides: Partial<ComponentProps<typeof DeliveryOrderDetailModal>> = {}) {
+function baseProps(
+  overrides: Partial<ComponentProps<typeof DeliveryOrderDetailModal>> = {},
+) {
   return {
     isOpen: true,
     order: makeOrder(),
@@ -116,8 +125,14 @@ describe('DeliveryOrderDetailModal', () => {
   })
 
   it('mostra "Chegou em {data}" em vez do botão quando o pedido já chegou', () => {
-    render(<DeliveryOrderDetailModal {...baseProps({ order: makeOrder({ deliveredAt: '2026-09-18T00:00:00Z' }) })} />)
-    expect(screen.queryByRole('button', { name: 'Pedido Chegou' })).not.toBeInTheDocument()
+    render(
+      <DeliveryOrderDetailModal
+        {...baseProps({ order: makeOrder({ deliveredAt: '2026-09-18T00:00:00Z' }) })}
+      />,
+    )
+    expect(
+      screen.queryByRole('button', { name: 'Pedido Chegou' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByText(/Chegou em/)).toBeInTheDocument()
   })
 
@@ -131,7 +146,14 @@ describe('DeliveryOrderDetailModal', () => {
 
   it('desabilita Enviar Cobrança/WhatsApp quando o fornecedor não tem e-mail/telefone', () => {
     const order = makeOrder({
-      suppliers: [{ id: 's1', name: 'Fornecedor Alfa', city: null, contacts: [{ id: 'c1', name: 'Contato', phone: null, email: null }] }],
+      suppliers: [
+        {
+          id: 's1',
+          name: 'Fornecedor Alfa',
+          city: null,
+          contacts: [{ id: 'c1', name: 'Contato', phone: null, email: null }],
+        },
+      ],
     })
     render(<DeliveryOrderDetailModal {...baseProps({ order })} />)
     expect(screen.getByRole('button', { name: 'Enviar Cobrança' })).toBeDisabled()
@@ -143,7 +165,10 @@ describe('DeliveryOrderDetailModal', () => {
     render(<DeliveryOrderDetailModal {...baseProps()} />)
     await user.click(screen.getByRole('button', { name: 'Enviar Cobrança' }))
     expect(openMailto).toHaveBeenCalledWith(
-      expect.objectContaining({ to: 'alfa@example.com', subject: expect.stringContaining('PC-100') }),
+      expect.objectContaining({
+        to: 'alfa@example.com',
+        subject: expect.stringContaining('PC-100'),
+      }),
     )
   })
 })

@@ -1,0 +1,217 @@
+{
+  "shared": {
+    "genericActionError": "No fue posible completar la acción. Inténtelo de nuevo.",
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "agendaPage": {
+    "searchMaterial": "Buscar {{label}}",
+    "materialFallback": "material"
+  },
+  "supplierCard": {
+    "certificates": "Certificados",
+    "materials": "Materiales",
+    "evaluations": "Valoraciones",
+    "removeFavorite": "Quitar de favoritos",
+    "markFavorite": "Marcar como favorito",
+    "createdBy": "Registrado por {{name}}",
+    "contatosDaEmpresa": "Contactos de la empresa",
+    "adicionar": "+ Agregar",
+    "nenhumContatoExtraCliqueEm": "Ningún contacto adicional. Haga clic en + Agregar.",
+    "editar": "Editar",
+    "avaliar": "Valorar",
+    "semelhantes": "Similares",
+    "copiar": "Copiar",
+    "mover": "Mover",
+    "excluir": "Eliminar"
+  },
+  "supplierColumn": {
+    "add": "+ Agregar {{label}}",
+    "supplierFallback": "Proveedor",
+    "pageOf": "Página {{page}} de {{total}}",
+    "selecioneUmMaterialParaVer": "Seleccione un material para ver sus proveedores.",
+    "pedirOrcamento": "📋 Pedir cotización",
+    "buscarFornecedor": "Buscar proveedor",
+    "filtrarPorTipo": "Filtrar por tipo",
+    "todosOsTipos": "Todos los tipos",
+    "nenhumFornecedorCadastradoParaEste": "Aún no hay proveedores registrados para este material. Agregue el primero.",
+    "anterior": "Anterior",
+    "proxima": "Siguiente"
+  },
+  "materialsPopup": {
+    "seeLess": "Ver menos",
+    "seeMore": "Ver más",
+    "seeLessInline": "ver menos",
+    "seeMoreInline": "ver más",
+    "toggleLabel": "{{action}} {{label}}",
+    "purchase": "Compra {{name}}",
+    "picking": "Picking {{name}}",
+    "delivery": "Entrega {{name}}",
+    "remove": "Quitar {{name}}",
+    "add": "Agregar {{name}}",
+    "materiais": "Materiales",
+    "codigo": "Código",
+    "descricao": "Descripción",
+    "unidade": "Unidad",
+    "compra": "Compra",
+    "entrega": "Entrega",
+    "total": "Total",
+    "buscarPorCodigoOuDescricao": "Buscar por código o descripción",
+    "novaVariacao": "+ Nueva variante",
+    "link": "Vínculo",
+    "cadastrarNovaVariacao": "Registrar una nueva variante:",
+    "material": "Material",
+    "adicionarVariante": "+ Agregar variante",
+    "cancelar": "Cancelar"
+  },
+  "insumosModal": {
+    "deleteItem": "Eliminar {{name}}",
+    "insumos": "Insumos",
+    "buscarPorMaterialCodigoOu": "Buscar por material, código o descripción",
+    "novoInsumo": "+ Nuevo insumo",
+    "material": "Material",
+    "codigo": "Código",
+    "descricao": "Descripción",
+    "unidade": "Unidad",
+    "adicionarInsumo": "Agregar insumo",
+    "cancelar": "Cancelar",
+    "nenhumInsumoEncontrado": "No se encontraron insumos."
+  },
+  "materialColumn": {
+    "edit": "Editar {{name}}",
+    "delete": "Eliminar {{name}}",
+    "nomeDoMaterial": "Nombre del material",
+    "categoria": "Categoría",
+    "cancelar": "Cancelar",
+    "criarMaterial": "Crear material",
+    "relatorioDeFornecedores": "📋 Informe de proveedores",
+    "salvar": "Guardar"
+  },
+  "certificatesPopup": {
+    "delete": "Eliminar {{name}}",
+    "certificados": "Certificados",
+    "nenhumCertificadoEnviadoAinda": "Aún no se ha subido ningún certificado.",
+    "enviarCertificadoPdf": "Subir certificado (PDF)"
+  },
+  "quoteRequest": {
+    "subject": "Solicitud de cotización — {{material}}",
+    "bodyUnit": "Obra: {{unit}}",
+    "bodyMaterial": "Material: {{material}}",
+    "bodySol": "N.º de SOL: {{sol}}"
+  },
+  "report": {
+    "sheet": "Proveedores",
+    "name": "Nombre",
+    "materials": "Materiales",
+    "city": "Ciudad",
+    "contact": "Contacto"
+  },
+  "similarSuppliers": {
+    "searchFailed": "No fue posible completar la búsqueda.",
+    "search": "Buscar proveedores similares",
+    "phoneFound": "Teléfono encontrado: {{phone}}",
+    "noPhone": "No se encontró teléfono público: puede completarlo manualmente en el registro.",
+    "register": "Registrar"
+  },
+  "supplierFormModal": {
+    "nameRequired": "Ingrese el nombre.",
+    "newSupplier": "Nuevo proveedor",
+    "editSupplier": "Editar proveedor",
+    "removeCnpj": "Quitar CNPJ {{n}}",
+    "createSupplier": "Registrar proveedor",
+    "saveChanges": "Guardar cambios",
+    "nome": "Nombre",
+    "tipo": "Tipo",
+    "cidade": "Ciudad",
+    "status": "Estado",
+    "ativo": "Activo",
+    "inativo": "Inactivo",
+    "cnpj": "CNPJ (identificación fiscal)",
+    "adicionarCnpj": "+ Agregar CNPJ",
+    "observacoesInternas": "Observaciones internas",
+    "contatoPrincipal": "Contacto principal",
+    "nomeDoContato": "Nombre del contacto",
+    "telefone": "Teléfono",
+    "eMail": "Correo electrónico",
+    "materiaisFornecidos": "Materiales suministrados",
+    "buscarPorCodigoOuDescricao": "Buscar por código o descripción"
+  },
+  "agendaFornecedoresPage": {
+    "agendaDeFornecedores": "Agenda de Proveedores",
+    "novo": "+ Nuevo",
+    "buscarFornecedor": "Buscar proveedor",
+    "insumos": "Insumos"
+  },
+  "categoryColumn": {
+    "todos": "Todos"
+  },
+  "cnpjLookupBlock": {
+    "empresasDoMesmoRamo": "Empresas del mismo rubro",
+    "sugestoesAPartirDoCnae": "Sugerencias a partir del CNAE de un CNPJ conocido",
+    "cnpjConhecido": "CNPJ conocido",
+    "buscar": "Buscar"
+  },
+  "moveToMaterialPopup": {
+    "moverParaOutroMaterial": "Mover a otro material",
+    "oFornecedorDeixaraDeAparecer": "El proveedor dejará de aparecer en",
+    "ePassaraAAparecerNo": "y pasará a aparecer en el material elegido abajo.",
+    "materialDeDestino": "Material de destino",
+    "variacao": "Variante",
+    "cancelar": "Cancelar",
+    "mover": "Mover"
+  },
+  "quoteRequestModal": {
+    "pedirOrcamento": "Pedir cotización",
+    "fornecedores": "Proveedores",
+    "vaoViaCopiaOcultaBcc": "Se envían con copia oculta (CCO).",
+    "obra": "Obra",
+    "material": "Material",
+    "nDaSol": "N.º de SOL",
+    "cancelar": "Cancelar",
+    "abrirNoOutlook": "Abrir en Outlook"
+  },
+  "reviewsPopup": {
+    "avaliacoes": "Valoraciones",
+    "nenhumaAvaliacaoAinda": "Aún no hay valoraciones.",
+    "comentario": "Comentario",
+    "enviarAvaliacao": "Enviar valoración"
+  },
+  "reportModal": {
+    "relatorioDeFornecedores": "Informe de proveedores",
+    "nome": "Nombre",
+    "materiais": "Materiales",
+    "cidade": "Ciudad",
+    "contato": "Contacto",
+    "exportarExcel": "Exportar Excel"
+  },
+  "similarSuppliersModal": {
+    "fornecedoresSemelhantes": "Proveedores similares",
+    "carregandoCnpjsDoFornecedor": "Cargando los CNPJ del proveedor...",
+    "esteFornecedorNaoTemCnpj": "Este proveedor no tiene CNPJ registrado. Edite el registro y agregue un CNPJ para usar la búsqueda de similares.",
+    "esteFornecedorTemMaisDe": "Este proveedor tiene más de un CNPJ. ¿Cuál usar como referencia?",
+    "buscando": "Buscando...",
+    "nenhumaEmpresaAtivaEncontradaPara": "No se encontró ninguna empresa activa para este rubro.",
+    "continuarCadastro": "Continuar registro",
+    "cadastrar": "Registrar"
+  },
+  "materialTranslation": {
+    "translateThis": "Traducir este material",
+    "nameEn": "Nombre en inglés",
+    "nameEs": "Nombre en español",
+    "suggest": "Sugerir traducción",
+    "suggesting": "Generando sugerencias…",
+    "stale": "El nombre cambió desde la última traducción. Genere una nueva sugerencia o edite los campos; si no los modifica, la traducción anterior seguirá marcada como desactualizada.",
+    "staleBadge": "Traducción desactualizada",
+    "translateSelected": "Traducir seleccionados ({{count}})",
+    "selectMaterial": "Seleccionar {{name}}",
+    "modalTitle": "Traducir materiales",
+    "modalIntro": "Revise las sugerencias antes de guardar. Las medidas, códigos y unidades deben quedar iguales al original.",
+    "warningTokens": "Medida o código distinto del original ({{tokens}}). Verifique antes de guardar.",
+    "warningMissing": "La IA no devolvió traducción para este ítem; se mantuvo el nombre original.",
+    "confirm": "Guardar traducciones",
+    "cancel": "Cancelar",
+    "failed": "No fue posible generar las traducciones. Inténtelo de nuevo.",
+    "nameEnOf": "Nombre en inglés de {{name}}",
+    "nameEsOf": "Nombre en español de {{name}}"
+  }
+}

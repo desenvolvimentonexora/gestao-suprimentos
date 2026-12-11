@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../components'
 import type { ComparisonRequestItemRow, ExtractedItemReview } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface ExtractedQuotationTerms {
   freight: number | null
@@ -37,17 +38,20 @@ export function ExtractedItemsReview({
   isSubmitting,
   hideTerms = false,
 }: ExtractedItemsReviewProps) {
+  const { t } = useTranslation('comparisons')
   const [rows, setRows] = useState(items)
   const [terms, setTerms] = useState<ExtractedQuotationTerms>({ freight, paymentTerms })
   const [error, setError] = useState<string | null>(null)
 
   function updateRow(index: number, updates: Partial<ExtractedItemReview>) {
-    setRows((current) => current.map((row, i) => (i === index ? { ...row, ...updates } : row)))
+    setRows((current) =>
+      current.map((row, i) => (i === index ? { ...row, ...updates } : row)),
+    )
   }
 
   function handleConfirm() {
     if (rows.some((row) => !row.requestItemId)) {
-      setError('Selecione o item do sistema para todas as linhas.')
+      setError(t('extractedItemsReview.selectAll'))
       return
     }
     setError(null)
@@ -57,27 +61,32 @@ export function ExtractedItemsReview({
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-ink-muted">
-        Confira os itens extraídos do PDF. Corrija o item, o preço ou o prazo se a IA errou.
+        {t('extractedItemsReview.confiraOsItensExtraidosDo')}
       </p>
 
       {!hideTerms && (
         <div className="flex gap-2 border-b border-line pb-3">
           <div className="flex w-32 flex-col gap-1">
             <label htmlFor="review-freight" className="text-xs text-ink-muted">
-              Frete
+              {t('extractedItemsReview.frete')}
             </label>
             <input
               id="review-freight"
               type="number"
               step="any"
               value={terms.freight ?? ''}
-              onChange={(e) => setTerms((current) => ({ ...current, freight: parseNumberInput(e.target.value) }))}
+              onChange={(e) =>
+                setTerms((current) => ({
+                  ...current,
+                  freight: parseNumberInput(e.target.value),
+                }))
+              }
               className="rounded border border-line bg-surface px-2 py-1 text-sm text-ink"
             />
           </div>
           <div className="flex flex-1 flex-col gap-1">
             <label htmlFor="review-payment-terms" className="text-xs text-ink-muted">
-              Condição de pagamento
+              {t('extractedItemsReview.condicaoDePagamento')}
             </label>
             <input
               id="review-payment-terms"
@@ -100,21 +109,25 @@ export function ExtractedItemsReview({
           <div className="flex-1">
             <p className="text-sm text-ink">{row.description}</p>
             <p className="text-xs text-ink-muted">
-              Confiança: {Math.round(row.confidence * 100)}%
+              {t('extractedItemsReview.confidence', {
+                percent: Math.round(row.confidence * 100),
+              })}
             </p>
           </div>
 
           <div className="flex w-40 flex-col gap-1">
             <label htmlFor={`review-item-${index}`} className="text-xs text-ink-muted">
-              Item do sistema
+              {t('extractedItemsReview.itemDoSistema')}
             </label>
             <select
               id={`review-item-${index}`}
               value={row.requestItemId ?? ''}
-              onChange={(e) => updateRow(index, { requestItemId: e.target.value || null })}
+              onChange={(e) =>
+                updateRow(index, { requestItemId: e.target.value || null })
+              }
               className="rounded border border-line bg-surface px-2 py-1 text-sm text-ink"
             >
-              <option value="">Selecione…</option>
+              <option value="">{t('extractedItemsReview.selecione')}</option>
               {requestItems.map((requestItem) => (
                 <option key={requestItem.id} value={requestItem.id}>
                   {requestItem.materialDescription ?? requestItem.materialName}
@@ -125,7 +138,7 @@ export function ExtractedItemsReview({
 
           <div className="flex w-28 flex-col gap-1">
             <label htmlFor={`review-price-${index}`} className="text-xs text-ink-muted">
-              Preço unitário
+              {t('extractedItemsReview.precoUnitario')}
             </label>
             <input
               id={`review-price-${index}`}
@@ -138,15 +151,20 @@ export function ExtractedItemsReview({
           </div>
 
           <div className="flex w-24 flex-col gap-1">
-            <label htmlFor={`review-lead-time-${index}`} className="text-xs text-ink-muted">
-              Prazo (dias)
+            <label
+              htmlFor={`review-lead-time-${index}`}
+              className="text-xs text-ink-muted"
+            >
+              {t('extractedItemsReview.prazoDias')}
             </label>
             <input
               id={`review-lead-time-${index}`}
               type="number"
               value={row.leadTimeDays ?? ''}
               onChange={(e) =>
-                updateRow(index, { leadTimeDays: e.target.value ? Number(e.target.value) : null })
+                updateRow(index, {
+                  leadTimeDays: e.target.value ? Number(e.target.value) : null,
+                })
               }
               className="rounded border border-line bg-surface px-2 py-1 text-sm text-ink"
             />
@@ -158,10 +176,10 @@ export function ExtractedItemsReview({
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="secondary" onClick={onCancel}>
-          Cancelar
+          {t('extractedItemsReview.cancelar')}
         </Button>
         <Button type="button" onClick={handleConfirm} disabled={isSubmitting}>
-          Confirmar itens
+          {t('extractedItemsReview.confirmarItens')}
         </Button>
       </div>
     </div>

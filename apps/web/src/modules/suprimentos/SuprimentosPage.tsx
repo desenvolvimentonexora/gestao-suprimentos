@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Paperclip, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
-import { useSettings } from '../../core/config'
+import { useTranslation } from 'react-i18next'
+import { LanguageSwitcher, ModuleCard, ModuleGrid, UserMenu } from '../../components'
+import { useChangeLocale } from '../../core/i18n/useChangeLocale'
+import { useSettings, useVocabulary } from '../../core/config'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { getGreeting } from '../home/getGreeting'
 import { suprimentosRegistry } from '../registry'
@@ -25,9 +27,13 @@ export function SuprimentosPage({
   isAdmin = false,
   now = new Date(),
 }: SuprimentosPageProps) {
+  const changeLocale = useChangeLocale()
+  const { t } = useTranslation()
+  const { t: tRegistry } = useTranslation('registry')
+  const { t: tPage } = useTranslation('suprimentos')
   const settingsQuery = useSettings(tenantId)
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
-  const requestLabel = settingsQuery.data?.vocabulary.request ?? 'SOL'
+  const requestLabel = useVocabulary(settingsQuery.data?.vocabulary).request
   const visibleModules = settingsQuery.data
     ? filterActiveModules(suprimentosRegistry, settingsQuery.data.modules)
     : suprimentosRegistry
@@ -42,8 +48,8 @@ export function SuprimentosPage({
           />
           <input
             type="search"
-            placeholder={`Buscar ${requestLabel}`}
-            aria-label={`Buscar ${requestLabel}`}
+            placeholder={tPage('searchRequest', { label: requestLabel })}
+            aria-label={tPage('searchRequest', { label: requestLabel })}
             className="w-full rounded-full border border-white/20 bg-white/10 py-2 pl-9 pr-4 text-sm text-on-primary placeholder:text-on-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
         </div>
@@ -53,20 +59,24 @@ export function SuprimentosPage({
         </h1>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher
+            variant="on-primary"
+            onChange={(next) => changeLocale.mutate(next)}
+          />
           <button
             type="button"
-            aria-label="Abrir suporte"
+            aria-label={t('nav.openSupport')}
             onClick={() => setTaskBoardOpen(true)}
             className="flex items-center gap-1.5 rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
           >
             <Paperclip size={16} aria-hidden="true" />
-            Suporte
+            {t('nav.support')}
           </button>
           <Link
             to="/"
             className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
           >
-            ← Setores
+            {t('nav.backToSectors')}
           </Link>
           <UserMenu
             userName={fullName}
@@ -81,7 +91,7 @@ export function SuprimentosPage({
                   onClick={closeMenu}
                   className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-bg"
                 >
-                  Administração
+                  {t('nav.admin')}
                 </Link>
               )
             }
@@ -92,7 +102,14 @@ export function SuprimentosPage({
       <div className="mx-auto mt-10 max-w-[960px]">
         <ModuleGrid>
           {visibleModules.map((item) => (
-            <ModuleCard key={item.id} {...item} />
+            <ModuleCard
+              key={item.id}
+              icon={item.icon}
+              status={item.status}
+              route={item.route}
+              label={tRegistry(`${item.id}.label`)}
+              description={tRegistry(`${item.id}.description`)}
+            />
           ))}
         </ModuleGrid>
       </div>
@@ -103,7 +120,7 @@ export function SuprimentosPage({
           onClick={onSignOut}
           className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
         >
-          ↩ Sair da conta
+          {t('nav.signOutAccount')}
         </button>
       </div>
 

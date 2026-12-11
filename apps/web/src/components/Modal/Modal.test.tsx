@@ -57,12 +57,20 @@ describe('Modal', () => {
         <p>Conteúdo</p>
       </Modal>,
     )
-    expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement)
+    expect(screen.getByRole('dialog')).toContainElement(
+      document.activeElement as HTMLElement,
+    )
   })
 
   it('mostra o ícone e a cor de título quando informados, sem afetar o nome acessível', () => {
     render(
-      <Modal isOpen onClose={vi.fn()} title="Fila de Alterações" icon={Pencil} titleClassName="text-blue-700">
+      <Modal
+        isOpen
+        onClose={vi.fn()}
+        title="Fila de Alterações"
+        icon={Pencil}
+        titleClassName="text-blue-700"
+      >
         <p>Conteúdo</p>
       </Modal>,
     )
@@ -81,7 +89,12 @@ describe('Modal', () => {
 
   it('com headerClassName, pinta a faixa inteira do título de ponta a ponta', () => {
     render(
-      <Modal isOpen onClose={vi.fn()} title="Pedido PC-100" headerClassName="bg-status-atrasado/10">
+      <Modal
+        isOpen
+        onClose={vi.fn()}
+        title="Pedido PC-100"
+        headerClassName="bg-status-atrasado/10"
+      >
         <p>Conteúdo</p>
       </Modal>,
     )

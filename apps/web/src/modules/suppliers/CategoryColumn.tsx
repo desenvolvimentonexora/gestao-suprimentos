@@ -1,5 +1,8 @@
 import { getIconComponent } from './iconMap'
 import type { CategoryRow } from './types'
+import { useLocale } from '../../core/i18n'
+import { getDisplayName } from '../../lib/displayName'
+import { useTranslation } from 'react-i18next'
 
 export interface CategoryColumnProps {
   categories: CategoryRow[]
@@ -29,17 +32,27 @@ function CategoryItem({
       }`}
     >
       {/* eslint-disable-next-line react-hooks/static-components -- ICON_MAP é um mapa estático; o mesmo nome sempre resolve ao mesmo componente. */}
-      <Icon size={16} className={selected ? 'text-white' : 'text-ink-muted'} aria-hidden="true" />
+      <Icon
+        size={16}
+        className={selected ? 'text-white' : 'text-ink-muted'}
+        aria-hidden="true"
+      />
       {label}
     </button>
   )
 }
 
-export function CategoryColumn({ categories, selectedCategoryId, onSelect }: CategoryColumnProps) {
+export function CategoryColumn({
+  categories,
+  selectedCategoryId,
+  onSelect,
+}: CategoryColumnProps) {
+  const { t } = useTranslation('suppliers')
+  const locale = useLocale()
   return (
     <div className="flex flex-col gap-1">
       <CategoryItem
-        label="Todos"
+        label={t('categoryColumn.todos')}
         icon="layout-grid"
         selected={selectedCategoryId === null}
         onClick={() => onSelect(null)}
@@ -47,7 +60,7 @@ export function CategoryColumn({ categories, selectedCategoryId, onSelect }: Cat
       {categories.map((category) => (
         <CategoryItem
           key={category.id}
-          label={category.name}
+          label={getDisplayName(category, locale)}
           icon={category.icon}
           selected={selectedCategoryId === category.id}
           onClick={() => onSelect(category.id)}

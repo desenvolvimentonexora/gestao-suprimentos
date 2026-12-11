@@ -5,8 +5,20 @@ import { ExtractedItemsReview } from './ExtractedItemsReview'
 import type { ComparisonRequestItemRow, ExtractedItemReview } from './types'
 
 const requestItems: ComparisonRequestItemRow[] = [
-  { id: 'ri1', materialName: 'Argamassa', materialDescription: null, quantity: 20, unitOfMeasure: 'sc' },
-  { id: 'ri2', materialName: 'Tinta', materialDescription: null, quantity: 5, unitOfMeasure: 'lt' },
+  {
+    id: 'ri1',
+    materialName: 'Argamassa',
+    materialDescription: null,
+    quantity: 20,
+    unitOfMeasure: 'sc',
+  },
+  {
+    id: 'ri2',
+    materialName: 'Tinta',
+    materialDescription: null,
+    quantity: 5,
+    unitOfMeasure: 'lt',
+  },
 ]
 
 const initialItems: ExtractedItemReview[] = [
@@ -82,7 +94,9 @@ describe('ExtractedItemsReview', () => {
 
     await user.click(screen.getByRole('button', { name: /confirmar itens/i }))
 
-    expect(await screen.findByText(/selecione o item do sistema para todas as linhas/i)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/selecione o item do sistema para todas as linhas/i),
+    ).toBeInTheDocument()
     expect(onConfirm).not.toHaveBeenCalled()
   })
 
@@ -95,7 +109,9 @@ describe('ExtractedItemsReview', () => {
   })
 
   it('pré-preenche frete e condição de pagamento extraídos pela IA', () => {
-    render(<ExtractedItemsReview {...baseProps()} freight={150.75} paymentTerms="30 DDL" />)
+    render(
+      <ExtractedItemsReview {...baseProps()} freight={150.75} paymentTerms="30 DDL" />,
+    )
     expect(screen.getByLabelText(/frete/i)).toHaveValue(150.75)
     expect(screen.getByLabelText(/condição de pagamento/i)).toHaveValue('30 DDL')
   })
@@ -121,6 +137,9 @@ describe('ExtractedItemsReview', () => {
     await user.type(screen.getByLabelText(/condição de pagamento/i), 'à vista')
     await user.click(screen.getByRole('button', { name: /confirmar itens/i }))
 
-    expect(onConfirm).toHaveBeenCalledWith(expect.anything(), { freight: 200, paymentTerms: 'à vista' })
+    expect(onConfirm).toHaveBeenCalledWith(expect.anything(), {
+      freight: 200,
+      paymentTerms: 'à vista',
+    })
   })
 })

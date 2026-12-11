@@ -39,7 +39,9 @@ function baseProps(rows: PendingReleaseRow[] = [makeRow()]) {
 
 describe('PendingReleaseList', () => {
   it('mostra o chip com a contagem de comparações aguardando liberação', () => {
-    render(<PendingReleaseList {...baseProps([makeRow(), makeRow({ comparisonId: 'c2' })])} />)
+    render(
+      <PendingReleaseList {...baseProps([makeRow(), makeRow({ comparisonId: 'c2' })])} />,
+    )
     expect(screen.getByText('2 aguardando liberação')).toBeInTheDocument()
   })
 
@@ -68,7 +70,11 @@ describe('PendingReleaseList', () => {
   })
 
   it('não mostra a tag quando o comprovante já foi confirmado', () => {
-    render(<PendingReleaseList {...baseProps([makeRow({ paymentProofConfirmedAt: '2026-09-16T14:00:00Z' })])} />)
+    render(
+      <PendingReleaseList
+        {...baseProps([makeRow({ paymentProofConfirmedAt: '2026-09-16T14:00:00Z' })])}
+      />,
+    )
     expect(screen.queryByText(/aguardando comprovante/i)).not.toBeInTheDocument()
   })
 
@@ -95,7 +101,11 @@ describe('PendingReleaseList', () => {
   })
 
   it('mostra a observação quando presente, sem inventar autor', () => {
-    render(<PendingReleaseList {...baseProps([makeRow({ note: 'Fornecedor pediu 2 dias a mais.' })])} />)
+    render(
+      <PendingReleaseList
+        {...baseProps([makeRow({ note: 'Fornecedor pediu 2 dias a mais.' })])}
+      />,
+    )
     expect(screen.getByText(/Fornecedor pediu 2 dias a mais\./)).toBeInTheDocument()
   })
 
@@ -107,25 +117,40 @@ describe('PendingReleaseList', () => {
   it('estado aguardando comprovante: mostra Ver, Confirmar comprovante, Não liberar e Cobrar financeiro', () => {
     render(<PendingReleaseList {...baseProps()} />)
     expect(screen.getByRole('button', { name: 'Ver' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirmar comprovante' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Confirmar comprovante' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Não liberar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Cobrar financeiro' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Liberar' })).not.toBeInTheDocument()
   })
 
   it('estado comprovante confirmado: mostra só Ver e Liberar', () => {
-    render(<PendingReleaseList {...baseProps([makeRow({ paymentProofConfirmedAt: '2026-09-16T14:00:00Z' })])} />)
+    render(
+      <PendingReleaseList
+        {...baseProps([makeRow({ paymentProofConfirmedAt: '2026-09-16T14:00:00Z' })])}
+      />,
+    )
     expect(screen.getByRole('button', { name: 'Ver' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Liberar' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Confirmar comprovante' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Confirmar comprovante' }),
+    ).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Não liberar' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Cobrar financeiro' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Cobrar financeiro' }),
+    ).not.toBeInTheDocument()
   })
 
   it('chama onConfirmPaymentProof ao clicar em Confirmar comprovante', async () => {
     const user = userEvent.setup()
     const onConfirmPaymentProof = vi.fn()
-    render(<PendingReleaseList {...baseProps()} onConfirmPaymentProof={onConfirmPaymentProof} />)
+    render(
+      <PendingReleaseList
+        {...baseProps()}
+        onConfirmPaymentProof={onConfirmPaymentProof}
+      />,
+    )
     await user.click(screen.getByRole('button', { name: 'Confirmar comprovante' }))
     expect(onConfirmPaymentProof).toHaveBeenCalledWith('c1')
   })
@@ -133,7 +158,12 @@ describe('PendingReleaseList', () => {
   it('chama onRequestFinancialCharge ao clicar em Cobrar financeiro', async () => {
     const user = userEvent.setup()
     const onRequestFinancialCharge = vi.fn()
-    render(<PendingReleaseList {...baseProps()} onRequestFinancialCharge={onRequestFinancialCharge} />)
+    render(
+      <PendingReleaseList
+        {...baseProps()}
+        onRequestFinancialCharge={onRequestFinancialCharge}
+      />,
+    )
     await user.click(screen.getByRole('button', { name: 'Cobrar financeiro' }))
     expect(onRequestFinancialCharge).toHaveBeenCalledWith('c1')
   })
@@ -163,7 +193,9 @@ describe('PendingReleaseList', () => {
     await user.click(screen.getByRole('button', { name: 'Não liberar' }))
 
     expect(screen.getByLabelText(/motivo/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirmar não liberar' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Confirmar não liberar' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Cancelar' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Não liberar' })).not.toBeInTheDocument()
   })
@@ -186,7 +218,10 @@ describe('PendingReleaseList', () => {
     render(<PendingReleaseList {...baseProps()} onReject={onReject} />)
 
     await user.click(screen.getByRole('button', { name: 'Não liberar' }))
-    await user.type(screen.getByLabelText(/motivo/i), 'Fornecedor ainda não confirmou o prazo.')
+    await user.type(
+      screen.getByLabelText(/motivo/i),
+      'Fornecedor ainda não confirmou o prazo.',
+    )
     await user.click(screen.getByRole('button', { name: 'Confirmar não liberar' }))
 
     expect(onReject).toHaveBeenCalledWith('c1', 'Fornecedor ainda não confirmou o prazo.')
@@ -205,6 +240,8 @@ describe('PendingReleaseList', () => {
 
   it('mostra mensagem de estado vazio quando não há comparações aguardando liberação', () => {
     render(<PendingReleaseList {...baseProps([])} />)
-    expect(screen.getByText(/nenhuma comparação aprovada aguardando liberação/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/nenhuma comparação aprovada aguardando liberação/i),
+    ).toBeInTheDocument()
   })
 })

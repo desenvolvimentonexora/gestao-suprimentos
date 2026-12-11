@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import { useState } from 'react'
 import * as XLSX from 'xlsx'
 import { Button, Modal } from '../../components'
@@ -10,6 +11,7 @@ import {
   useSaveOrderImportMapping,
 } from './queries'
 import type { OrderImportColumnMapping, OrderImportParseResult } from './types'
+import { useTranslation } from 'react-i18next'
 
 export interface OrderImportModalProps {
   isOpen: boolean
@@ -30,11 +32,16 @@ function exportErrorsToExcel(errors: OrderImportParseResult['errors']) {
   const sheetRows = errors.map((error) => ({ Linha: error.row, Motivo: error.reason }))
   const worksheet = XLSX.utils.json_to_sheet(sheetRows)
   const workbook = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Erros')
+  XLSX.utils.book_append_sheet(
+    workbook,
+    worksheet,
+    i18n.t('orderImport.errorsSheet', { ns: 'comparisons' }),
+  )
   XLSX.writeFile(workbook, 'pedidos-erros.xlsx')
 }
 
 export function OrderImportModal({ isOpen, onClose, tenantId }: OrderImportModalProps) {
+  const { t } = useTranslation('comparisons')
   const [step, setStep] = useState<Step>({ name: 'upload' })
 
   const mappingQuery = useOrderImportMapping()
@@ -73,18 +80,30 @@ export function OrderImportModal({ isOpen, onClose, tenantId }: OrderImportModal
     if (!context) return
 
     const comparisonsByRef = new Map(
-      context.comparisons.map((comparison) => [normalizeName(comparison.externalRef), comparison]),
+      context.comparisons.map((comparison) => [
+        normalizeName(comparison.externalRef),
+        comparison,
+      ]),
     )
-    const unitsByName = new Map(context.units.map((unit) => [normalizeName(unit.name), unit.id]))
-    const suppliersByName = new Map(context.suppliers.map((supplier) => [normalizeName(supplier.name), supplier.id]))
-    const materialsByName = new Map(context.materials.map((material) => [normalizeName(material.name), material.id]))
+    const unitsByName = new Map(
+      context.units.map((unit) => [normalizeName(unit.name), unit.id]),
+    )
+    const suppliersByName = new Map(
+      context.suppliers.map((supplier) => [normalizeName(supplier.name), supplier.id]),
+    )
+    const materialsByName = new Map(
+      context.materials.map((material) => [normalizeName(material.name), material.id]),
+    )
     const materialsByCode = new Map(
       context.materials
         .filter((material) => material.code)
         .map((material) => [normalizeName(material.code!), material.id]),
     )
     const requestItemsByRequestAndMaterial = new Map(
-      context.requestItems.map((item) => [`${item.requestId}:${item.materialId}`, item.id]),
+      context.requestItems.map((item) => [
+        `${item.requestId}:${item.materialId}`,
+        item.id,
+      ]),
     )
 
     const lookup: OrderImportLookup = {
@@ -106,7 +125,9 @@ export function OrderImportModal({ isOpen, onClose, tenantId }: OrderImportModal
         materialsByName.get(normalizeName(name)) ??
         null,
       findRequestItemId: ({ requestId, materialId }) =>
-        materialId ? (requestItemsByRequestAndMaterial.get(`${requestId}:${materialId}`) ?? null) : null,
+        materialId
+          ? (requestItemsByRequestAndMaterial.get(`${requestId}:${materialId}`) ?? null)
+          : null,
     }
 
     const result = parseOrderImportRows(step.rows, mapping, lookup)
@@ -119,13 +140,15 @@ export function OrderImportModal({ isOpen, onClose, tenantId }: OrderImportModal
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Importar pedidos">
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={t('orderImportModal.importarPedidos')}
+    >
       {step.name === 'upload' && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-ink-muted">
-            Selecione a planilha (.xlsx) do pedido de compra exportada do ERP. Quando a linha traz o número
-            da SOL e ela bate com uma comparação já liberada, o pedido fica amarrado a ela; senão, vira um
-            pedido avulso.
+            {t('orderImportModal.selecioneAPlanilhaXlsxDo')}
           </p>
           <input type="file" accept=".xlsx,.xls" onChange={handleFileChange} />
         </div>
@@ -143,24 +166,28 @@ export function OrderImportModal({ isOpen, onClose, tenantId }: OrderImportModal
       {step.name === 'report' && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-ink">
-            {step.result.successes.length} pedidos importados.
-            {step.result.errors.length > 0 && ` ${step.result.errors.length} linhas com erro.`}
+            {t('orderImport.imported', { count: step.result.successes.length })}
+            {step.result.errors.length > 0 &&
+              t('orderImport.errorsCount', { count: step.result.errors.length })}
           </p>
           {step.result.errors.length > 0 && (
             <>
               <ul className="max-h-40 overflow-y-auto text-sm text-ink-muted">
                 {step.result.errors.map((error) => (
                   <li key={error.row}>
-                    Linha {error.row}: {error.reason}
+                    {t('orderImport.rowError', { row: error.row, reason: error.reason })}
                   </li>
                 ))}
               </ul>
-              <Button variant="secondary" onClick={() => exportErrorsToExcel(step.result.errors)}>
-                Baixar linhas com erro
+              <Button
+                variant="secondary"
+                onClick={() => exportErrorsToExcel(step.result.errors)}
+              >
+                {t('orderImportModal.baixarLinhasComErro')}
               </Button>
             </>
           )}
-          <Button onClick={handleClose}>Concluir</Button>
+          <Button onClick={handleClose}>{t('orderImportModal.concluir')}</Button>
         </div>
       )}
     </Modal>

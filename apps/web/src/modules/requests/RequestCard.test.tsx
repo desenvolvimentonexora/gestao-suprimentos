@@ -67,7 +67,9 @@ function baseProps() {
 
 describe('RequestCard', () => {
   it('nunca exibe o uuid da requisição — usa "SOL {sequência}" quando não há número externo', () => {
-    render(<RequestCard {...baseProps()} request={{ ...baseRequest, externalRef: null }} />)
+    render(
+      <RequestCard {...baseProps()} request={{ ...baseRequest, externalRef: null }} />,
+    )
     expect(screen.getByText('SOL 42')).toBeInTheDocument()
     expect(screen.queryByText('r1')).not.toBeInTheDocument()
   })
@@ -92,11 +94,18 @@ describe('RequestCard', () => {
 
   it('borda lateral em âmbar quando o badge é de prazo restante, igual à cor do badge', () => {
     render(<RequestCard {...baseProps()} />)
-    expect(screen.getByTestId('request-card-r1').className).toContain('border-l-amber-500')
+    expect(screen.getByTestId('request-card-r1').className).toContain(
+      'border-l-amber-500',
+    )
   })
 
   it('borda lateral em vermelho quando o badge é de atraso, igual à cor do badge', () => {
-    render(<RequestCard {...baseProps()} request={{ ...baseRequest, neededBy: '2026-09-10' }} />)
+    render(
+      <RequestCard
+        {...baseProps()}
+        request={{ ...baseRequest, neededBy: '2026-09-10' }}
+      />,
+    )
     expect(screen.getByTestId('request-card-r1').className).toContain('border-l-red-500')
   })
 
@@ -176,7 +185,9 @@ describe('RequestCard', () => {
 
   it('mostra Editar/Cancelar só no rodapé expandido, não no cabeçalho fechado', () => {
     render(<RequestCard {...baseProps()} />)
-    expect(screen.queryByRole('button', { name: /editar requisição/i })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /editar requisição/i }),
+    ).not.toBeInTheDocument()
   })
 
   it('chama onEditRequest ao clicar em Editar no rodapé expandido', async () => {
@@ -196,7 +207,10 @@ describe('RequestCard', () => {
     render(<RequestCard {...baseProps()} onUpdateNotes={onUpdateNotes} />)
     await user.click(screen.getByText('1243'))
 
-    await user.type(screen.getByPlaceholderText('Adicionar observação...'), 'Confirmar com o fornecedor')
+    await user.type(
+      screen.getByPlaceholderText('Adicionar observação...'),
+      'Confirmar com o fornecedor',
+    )
     await user.tab()
 
     expect(onUpdateNotes).toHaveBeenCalledWith('r1', 'Confirmar com o fornecedor')
@@ -223,7 +237,9 @@ describe('RequestCard', () => {
 
   it('não mostra o atalho de negociar com menos de 3 cotações recebidas', async () => {
     const user = userEvent.setup()
-    render(<RequestCard {...baseProps()} request={{ ...baseRequest, quotationsCount: 2 }} />)
+    render(
+      <RequestCard {...baseProps()} request={{ ...baseRequest, quotationsCount: 2 }} />,
+    )
     await user.click(screen.getByText('1243'))
 
     expect(screen.queryByText(/negociação/i)).not.toBeInTheDocument()
@@ -258,13 +274,24 @@ describe('RequestCard', () => {
         }}
       />,
     )
-    expect(screen.getByText('Sem fornecedor cadastrado para: Cimento CP-32')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /tentar disparo automático novamente/i })).toBeInTheDocument()
+    expect(
+      screen.getByText('Sem fornecedor cadastrado para: Cimento CP-32'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /tentar disparo automático novamente/i }),
+    ).toBeInTheDocument()
   })
 
   it('não mostra o banner de bloqueio quando não há motivo', () => {
-    render(<RequestCard {...baseProps()} request={{ ...baseRequest, dispatchBlockedReason: null }} />)
-    expect(screen.queryByRole('button', { name: /tentar disparo automático novamente/i })).not.toBeInTheDocument()
+    render(
+      <RequestCard
+        {...baseProps()}
+        request={{ ...baseRequest, dispatchBlockedReason: null }}
+      />,
+    )
+    expect(
+      screen.queryByRole('button', { name: /tentar disparo automático novamente/i }),
+    ).not.toBeInTheDocument()
   })
 
   it('chama onRetryDispatch ao clicar em tentar disparo automático novamente', async () => {
@@ -281,7 +308,9 @@ describe('RequestCard', () => {
         }}
       />,
     )
-    await user.click(screen.getByRole('button', { name: /tentar disparo automático novamente/i }))
+    await user.click(
+      screen.getByRole('button', { name: /tentar disparo automático novamente/i }),
+    )
     expect(onRetryDispatch).toHaveBeenCalledWith('r1')
   })
 

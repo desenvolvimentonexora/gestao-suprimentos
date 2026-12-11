@@ -14,8 +14,12 @@ export function filterDeliveryOrders(
   return orders.filter((order) => {
     if (unitId && order.unitId !== unitId) return false
     if (normalizedSearch) {
-      const matchesOrderNumber = order.orderNumber.toLowerCase().includes(normalizedSearch)
-      const matchesSupplier = order.supplierNames.some((name) => name.toLowerCase().includes(normalizedSearch))
+      const matchesOrderNumber = order.orderNumber
+        .toLowerCase()
+        .includes(normalizedSearch)
+      const matchesSupplier = order.supplierNames.some((name) =>
+        name.toLowerCase().includes(normalizedSearch),
+      )
       if (!matchesOrderNumber && !matchesSupplier) return false
     }
     return true

@@ -64,7 +64,9 @@ describe('ModuleCard', () => {
     unmountButton()
 
     renderCard({ status: 'em-breve' })
-    const emBreveHeight = screen.getByText('Suprimentos').closest('[aria-disabled]')!.className
+    const emBreveHeight = screen
+      .getByText('Suprimentos')
+      .closest('[aria-disabled]')!.className
 
     expect(linkHeight).toMatch(/\bh-\d+\b/)
     expect(buttonCardHeight).toMatch(/\bh-\d+\b/)
@@ -80,6 +82,8 @@ describe('ModuleCard', () => {
       description:
         'Uma descrição bem mais longa do que o normal, para verificar que o card não cresce além da altura fixa quando o texto não cabe.',
     })
-    expect(screen.getByText(/Uma descrição bem mais longa/).className).toContain('line-clamp')
+    expect(screen.getByText(/Uma descrição bem mais longa/).className).toContain(
+      'line-clamp',
+    )
   })
 })

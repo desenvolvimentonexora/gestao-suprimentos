@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { X, type LucideIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export interface ModalProps {
   isOpen: boolean
@@ -30,6 +31,7 @@ export function Modal({
   maxWidthClassName = 'max-w-lg',
   children,
 }: ModalProps) {
+  const { t } = useTranslation()
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
 
@@ -64,15 +66,20 @@ export function Modal({
               : 'flex items-center justify-between'
           }
         >
-          <h2 id={titleId} className={`flex items-center gap-2 text-lg font-semibold ${titleClassName ?? 'text-ink'}`}>
+          <h2
+            id={titleId}
+            className={`flex items-center gap-2 text-lg font-semibold ${titleClassName ?? 'text-ink'}`}
+          >
             {Icon && <Icon size={20} aria-hidden="true" />}
             {title}
           </h2>
           <button
             type="button"
-            aria-label="Fechar"
+            aria-label={t('modal.close')}
             onClick={onClose}
-            className={headerClassName ? 'hover:opacity-70' : 'text-ink-muted hover:text-ink'}
+            className={
+              headerClassName ? 'hover:opacity-70' : 'text-ink-muted hover:text-ink'
+            }
           >
             <X size={18} aria-hidden="true" />
           </button>
