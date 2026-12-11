@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher, ModuleCard, ModuleGrid, UserMenu } from '../../components'
 import { useChangeLocale } from '../../core/i18n/useChangeLocale'
-import { useSettings } from '../../core/config'
+import { useSettings, useVocabulary } from '../../core/config'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
 import { getGreeting } from '../home/getGreeting'
 import { suprimentosRegistry } from '../registry'
@@ -33,7 +33,7 @@ export function SuprimentosPage({
   const { t: tPage } = useTranslation('suprimentos')
   const settingsQuery = useSettings(tenantId)
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
-  const requestLabel = settingsQuery.data?.vocabulary.request ?? 'SOL'
+  const requestLabel = useVocabulary(settingsQuery.data?.vocabulary).request
   const visibleModules = settingsQuery.data
     ? filterActiveModules(suprimentosRegistry, settingsQuery.data.modules)
     : suprimentosRegistry

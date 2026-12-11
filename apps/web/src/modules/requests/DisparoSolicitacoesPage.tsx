@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ComingSoonButton, Toast, type ToastVariant } from '../../components'
-import { useSettings } from '../../core/config'
+import { useSettings, useVocabulary } from '../../core/config'
 import { DisparoSolModal } from './DisparoSolModal'
 import { ANALYSIS_STATUSES } from './filterAnalysisRequests'
 import { filterRequests } from './filterRequests'
@@ -62,7 +62,7 @@ export function DisparoSolicitacoesPage({ tenantId }: DisparoSolicitacoesPagePro
   }, [toast])
 
   const settingsQuery = useSettings(tenantId)
-  const unitLabel = settingsQuery.data?.vocabulary.unit
+  const unitLabel = useVocabulary(settingsQuery.data?.vocabulary).unit
 
   const requestsQuery = useRequests()
   const unitsQuery = useUnitOptions()

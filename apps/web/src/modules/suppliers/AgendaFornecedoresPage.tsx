@@ -1,7 +1,7 @@
 import { i18n } from '../../core/i18n'
 import { useEffect, useState } from 'react'
 import { Button, Toast, type ToastVariant } from '../../components'
-import { useSettings } from '../../core/config'
+import { useSettings, useVocabulary } from '../../core/config'
 import { CategoryColumn } from './CategoryColumn'
 import { CnpjLookupBlock } from './CnpjLookupBlock'
 import { InsumosModal } from './InsumosModal'
@@ -78,8 +78,9 @@ export function AgendaFornecedoresPage({
   }, [toast])
 
   const settingsQuery = useSettings(tenantId)
-  const supplierLabel = settingsQuery.data?.vocabulary.supplier
-  const materialLabel = settingsQuery.data?.vocabulary.material?.toLowerCase()
+  const vocabulary = useVocabulary(settingsQuery.data?.vocabulary)
+  const supplierLabel = vocabulary.supplier
+  const materialLabel = vocabulary.material.toLowerCase()
 
   const categoriesQuery = useCategories()
   const materialsQuery = useMaterials()
@@ -145,7 +146,7 @@ export function AgendaFornecedoresPage({
           <input
             type="search"
             placeholder={t('agendaPage.searchMaterial', {
-              label: materialLabel ?? t('agendaPage.materialFallback'),
+              label: materialLabel,
             })}
             value={materialSearch}
             onChange={(e) => setMaterialSearch(e.target.value)}

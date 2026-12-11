@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button, ComingSoonButton, Toast, type ToastVariant } from '../../components'
-import { loadSettings } from '../../core/config'
+import { loadSettings, useVocabulary } from '../../core/config'
 import { useUserPermissions } from '../../core/permissions'
 import { subscribeToTableChanges } from '../../core/realtime'
 import { AnalysisIndicatorCards } from './AnalysisIndicatorCards'
@@ -75,7 +75,7 @@ export function AnaliseSolicitacoesPage({
     queryKey: ['settings', tenantId],
     queryFn: () => loadSettings(tenantId),
   })
-  const requestLabel = settingsQuery.data?.vocabulary.request ?? 'SOL'
+  const requestLabel = useVocabulary(settingsQuery.data?.vocabulary).request
 
   const requestsQuery = useRequests()
   const unitsQuery = useUnitOptions()

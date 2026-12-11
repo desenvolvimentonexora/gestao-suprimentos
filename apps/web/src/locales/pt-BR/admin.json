@@ -1,1 +1,74 @@
-{}
+{
+  "adminPage": {
+    "inicio": "← Início",
+    "administracao": "Administração",
+    "carregando": "Carregando…"
+  },
+  "identitySection": {
+    "identidadeETema": "Identidade e tema",
+    "nomeDaMarca": "Nome da marca",
+    "subtituloDaMarca": "Subtítulo da marca",
+    "tagline": "Tagline",
+    "logo": "Logo",
+    "enviando": "Enviando…",
+    "corPrimaria": "Cor primária",
+    "corPrimariaEscura": "Cor primária escura",
+    "destaqueAcento": "Destaque/acento",
+    "salvarIdentidade": "Salvar identidade"
+  },
+  "inviteUserModal": {
+    "convidarUsuario": "Convidar usuário",
+    "nome": "Nome",
+    "eMail": "E-mail",
+    "papel": "Papel",
+    "selecione": "Selecione…",
+    "cancelar": "Cancelar",
+    "enviarConvite": "Enviar convite"
+  },
+  "modulesSection": {
+    "modulosAtivos": "Módulos ativos",
+    "escolhaQuaisFerramentasDeSuprimentos": "Escolha quais ferramentas de Suprimentos aparecem para os usuários deste cliente.",
+    "aindaNaoImplementado": "Ainda não implementado"
+  },
+  "usersSection": {
+    "usuarios": "Usuários",
+    "convidarUsuario": "+ Convidar usuário",
+    "semPapel": "Sem papel",
+    "roleOf": "Papel de {{name}}",
+    "deactivate": "Desativar",
+    "activate": "Ativar",
+    "deactivateUser": "Desativar {{name}}",
+    "activateUser": "Ativar {{name}}"
+  },
+  "vocabularySection": {
+    "vocabulario": "Vocabulário",
+    "salvarVocabulario": "Salvar vocabulário",
+    "description": "Como este cliente chama cada coisa. Cada idioma tem o seu texto; o que ficar em branco usa o texto padrão do sistema (mostrado como sugestão no campo).",
+    "languageGroup": "Idioma do vocabulário",
+    "fieldUnit": "Unidade",
+    "fieldRequest": "Requisição / SOL",
+    "fieldSupplier": "Fornecedor",
+    "fieldMaterial": "Material"
+  },
+  "defaultLanguageSection": {
+    "title": "Idioma padrão",
+    "help": "Usado para usuários que ainda não escolheram um idioma, na tela de login e nas mensagens enviadas a fornecedores.",
+    "label": "Idioma padrão do cliente",
+    "save": "Salvar idioma padrão"
+  },
+  "shared": {
+    "required": "Campo obrigatório.",
+    "invalidEmail": "E-mail inválido.",
+    "active": "Ativo",
+    "inactive": "Inativo"
+  },
+  "tabs": {
+    "identity": "Identidade e tema",
+    "vocabulary": "Vocabulário",
+    "users": "Usuários",
+    "modules": "Módulos ativos"
+  },
+  "identity": {
+    "currentLogo": "Logo atual"
+  }
+}

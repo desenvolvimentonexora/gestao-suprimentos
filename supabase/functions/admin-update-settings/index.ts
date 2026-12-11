@@ -5,7 +5,9 @@ import { userHasPermission } from '../_shared/checkPermission.ts'
 interface UpdateSettingsBody {
   theme?: Record<string, string>
   brand?: Record<string, string>
-  vocabulary?: Record<string, string>
+  // Formato por idioma: { "pt-BR": { unit: "Obra" }, en: { ... } }; o plano antigo também é aceito.
+  vocabulary?: Record<string, string> | Record<string, Record<string, string>>
+  default_locale?: string
   modules?: string[]
 }
 
@@ -19,10 +21,14 @@ Deno.serve(async (req) => {
     if (!authHeader) return jsonResponse({ error: 'Não autenticado.' }, 401)
 
     const body = (await req.json()) as UpdateSettingsBody
-    const { theme, brand, vocabulary, modules } = body
+    const { theme, brand, vocabulary, modules, default_locale } = body
 
-    if (!theme && !brand && !vocabulary && !modules) {
+    if (!theme && !brand && !vocabulary && !modules && !default_locale) {
       return jsonResponse({ error: 'Nada para salvar.' }, 400)
+    }
+
+    if (default_locale && !['pt-BR', 'en', 'es'].includes(default_locale)) {
+      return jsonResponse({ error: 'Idioma não suportado.' }, 400)
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!
@@ -53,6 +59,7 @@ Deno.serve(async (req) => {
     if (brand) updates.brand = brand
     if (vocabulary) updates.vocabulary = vocabulary
     if (modules) updates.modules = modules
+    if (default_locale) updates.default_locale = default_locale
 
     const { error: updateError } = await adminClient
       .from('settings')

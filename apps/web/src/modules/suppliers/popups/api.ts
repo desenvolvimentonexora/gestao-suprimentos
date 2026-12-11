@@ -42,14 +42,12 @@ export async function createReview(
   rating: number,
   comment: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('supplier_reviews')
-    .insert({
-      tenant_id: tenantId,
-      supplier_id: supplierId,
-      rating,
-      comment: comment || null,
-    })
+  const { error } = await supabase.from('supplier_reviews').insert({
+    tenant_id: tenantId,
+    supplier_id: supplierId,
+    rating,
+    comment: comment || null,
+  })
   if (error) throw error
 }
 
@@ -103,13 +101,11 @@ export async function addSupplierMaterialLink(
   supplierId: string,
   materialVariantId: string,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('supplier_materials')
-    .upsert({
-      tenant_id: tenantId,
-      supplier_id: supplierId,
-      material_variant_id: materialVariantId,
-    })
+  const { error } = await supabase.from('supplier_materials').upsert({
+    tenant_id: tenantId,
+    supplier_id: supplierId,
+    material_variant_id: materialVariantId,
+  })
   if (error) throw error
 }
 

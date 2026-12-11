@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components'
 import { useSettings } from '../../core/config'
+import { DefaultLanguageSection } from './DefaultLanguageSection'
 import { IdentitySection } from './IdentitySection'
 import { InviteUserModal } from './InviteUserModal'
 import { ModulesSection } from './ModulesSection'
@@ -16,6 +17,7 @@ import {
 } from './queries'
 import { UsersSection } from './UsersSection'
 import { VocabularySection } from './VocabularySection'
+import { useTranslation } from 'react-i18next'
 
 export interface AdminPageProps {
   tenantId: string
@@ -23,14 +25,15 @@ export interface AdminPageProps {
 
 type Tab = 'identidade' | 'vocabulario' | 'usuarios' | 'modulos'
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'identidade', label: 'Identidade e tema' },
-  { id: 'vocabulario', label: 'Vocabulário' },
-  { id: 'usuarios', label: 'Usuários' },
-  { id: 'modulos', label: 'Módulos ativos' },
-]
+const TABS = [
+  { id: 'identidade', labelKey: 'tabs.identity' },
+  { id: 'vocabulario', labelKey: 'tabs.vocabulary' },
+  { id: 'usuarios', labelKey: 'tabs.users' },
+  { id: 'modulos', labelKey: 'tabs.modules' },
+] as const satisfies { id: Tab; labelKey: string }[]
 
 export function AdminPage({ tenantId }: AdminPageProps) {
+  const { t } = useTranslation('admin')
   const [tab, setTab] = useState<Tab>('identidade')
   const [inviteOpen, setInviteOpen] = useState(false)
 
@@ -52,9 +55,11 @@ export function AdminPage({ tenantId }: AdminPageProps) {
       <div className="bg-gradient-to-b from-primary-dark to-primary px-6 py-8">
         <div className="mx-auto max-w-5xl">
           <Link to="/" className="text-sm text-on-primary hover:underline">
-            ← Início
+            {t('adminPage.inicio')}
           </Link>
-          <h1 className="mt-4 text-2xl font-semibold text-on-primary">Administração</h1>
+          <h1 className="mt-4 text-2xl font-semibold text-on-primary">
+            {t('adminPage.administracao')}
+          </h1>
           <div className="mt-4 flex flex-wrap gap-2">
             {TABS.map((item) => (
               <Button
@@ -62,7 +67,7 @@ export function AdminPage({ tenantId }: AdminPageProps) {
                 variant={tab === item.id ? 'primary' : 'on-primary'}
                 onClick={() => setTab(item.id)}
               >
-                {item.label}
+                {t(item.labelKey)}
               </Button>
             ))}
           </div>
@@ -71,7 +76,7 @@ export function AdminPage({ tenantId }: AdminPageProps) {
 
       <div className="mx-auto max-w-5xl px-6 py-8">
         {!settings ? (
-          <p className="text-sm text-ink-muted">Carregando…</p>
+          <p className="text-sm text-ink-muted">{t('adminPage.carregando')}</p>
         ) : (
           <>
             {tab === 'identidade' && (
@@ -94,11 +99,19 @@ export function AdminPage({ tenantId }: AdminPageProps) {
             )}
 
             {tab === 'vocabulario' && (
-              <VocabularySection
-                vocabulary={settings.vocabulary}
-                onSave={(vocabulary) => updateSettings.mutate({ vocabulary })}
-                isSaving={updateSettings.isPending}
-              />
+              <>
+                <DefaultLanguageSection
+                  defaultLocale={settings.default_locale}
+                  onSave={(locale) => updateSettings.mutate({ default_locale: locale })}
+                  isSaving={updateSettings.isPending}
+                />
+                <div className="mt-4" />
+                <VocabularySection
+                  vocabulary={settings.vocabulary}
+                  onSave={(vocabulary) => updateSettings.mutate({ vocabulary })}
+                  isSaving={updateSettings.isPending}
+                />
+              </>
             )}
 
             {tab === 'usuarios' && (
@@ -107,8 +120,12 @@ export function AdminPage({ tenantId }: AdminPageProps) {
                   users={usersQuery.data ?? []}
                   roles={roles}
                   onOpenInvite={() => setInviteOpen(true)}
-                  onChangeRole={(userId, roleId) => updateUserRole.mutate({ userId, roleId })}
-                  onToggleActive={(userId, isActive) => setUserActive.mutate({ userId, isActive })}
+                  onChangeRole={(userId, roleId) =>
+                    updateUserRole.mutate({ userId, roleId })
+                  }
+                  onToggleActive={(userId, isActive) =>
+                    setUserActive.mutate({ userId, isActive })
+                  }
                   isSaving={updateUserRole.isPending || setUserActive.isPending}
                 />
                 <InviteUserModal

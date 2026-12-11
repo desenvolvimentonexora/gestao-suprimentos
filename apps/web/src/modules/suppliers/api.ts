@@ -458,13 +458,11 @@ async function writeSupplierRelations(
   }
 
   for (const materialVariantId of values.materialVariantIds) {
-    const { error } = await supabase
-      .from('supplier_materials')
-      .insert({
-        tenant_id: tenantId,
-        supplier_id: supplierId,
-        material_variant_id: materialVariantId,
-      })
+    const { error } = await supabase.from('supplier_materials').insert({
+      tenant_id: tenantId,
+      supplier_id: supplierId,
+      material_variant_id: materialVariantId,
+    })
     if (error) throw error
   }
 }

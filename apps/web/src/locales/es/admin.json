@@ -1,1 +1,74 @@
-{}
+{
+  "vocabularySection": {
+    "description": "Cómo llama este cliente a cada cosa. Cada idioma tiene su propio texto; lo que quede en blanco usa el texto predeterminado del sistema (se muestra como sugerencia en el campo).",
+    "languageGroup": "Idioma del vocabulario",
+    "fieldUnit": "Unidad",
+    "fieldRequest": "Solicitud / SOL",
+    "fieldSupplier": "Proveedor",
+    "fieldMaterial": "Material",
+    "vocabulario": "Vocabulario",
+    "salvarVocabulario": "Guardar vocabulario"
+  },
+  "defaultLanguageSection": {
+    "title": "Idioma predeterminado",
+    "help": "Se usa para los usuarios que aún no eligieron un idioma, en la pantalla de inicio de sesión y en los mensajes enviados a proveedores.",
+    "label": "Idioma predeterminado del cliente",
+    "save": "Guardar idioma predeterminado"
+  },
+  "shared": {
+    "required": "Campo obligatorio.",
+    "invalidEmail": "Correo electrónico inválido.",
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "tabs": {
+    "identity": "Identidad y tema",
+    "vocabulary": "Vocabulario",
+    "users": "Usuarios",
+    "modules": "Módulos activos"
+  },
+  "identity": {
+    "currentLogo": "Logo actual"
+  },
+  "usersSection": {
+    "roleOf": "Rol de {{name}}",
+    "deactivate": "Desactivar",
+    "activate": "Activar",
+    "deactivateUser": "Desactivar {{name}}",
+    "activateUser": "Activar {{name}}",
+    "usuarios": "Usuarios",
+    "convidarUsuario": "+ Invitar usuario",
+    "semPapel": "Sin rol"
+  },
+  "adminPage": {
+    "inicio": "← Inicio",
+    "administracao": "Administración",
+    "carregando": "Cargando…"
+  },
+  "identitySection": {
+    "identidadeETema": "Identidad y tema",
+    "nomeDaMarca": "Nombre de la marca",
+    "subtituloDaMarca": "Subtítulo de la marca",
+    "tagline": "Eslogan",
+    "logo": "Logo",
+    "enviando": "Subiendo…",
+    "corPrimaria": "Color primario",
+    "corPrimariaEscura": "Color primario oscuro",
+    "destaqueAcento": "Destacado/acento",
+    "salvarIdentidade": "Guardar identidad"
+  },
+  "inviteUserModal": {
+    "convidarUsuario": "Invitar usuario",
+    "nome": "Nombre",
+    "eMail": "Correo electrónico",
+    "papel": "Rol",
+    "selecione": "Seleccione…",
+    "cancelar": "Cancelar",
+    "enviarConvite": "Enviar invitación"
+  },
+  "modulesSection": {
+    "modulosAtivos": "Módulos activos",
+    "escolhaQuaisFerramentasDeSuprimentos": "Elija qué herramientas de Suministros aparecen para los usuarios de este cliente.",
+    "aindaNaoImplementado": "Aún no implementado"
+  }
+}

@@ -45,7 +45,11 @@ export const brandSchema = z
   })
   .partial()
 
-export const vocabularySchema = z.record(z.string(), z.string())
+// Formato novo (por idioma) ou antigo (plano, vale como pt-BR) — ver vocabulary.ts.
+export const vocabularySchema = z.union([
+  z.record(z.string(), z.string()),
+  z.record(z.string(), z.record(z.string(), z.string())),
+])
 
 export const settingsSchema = z.object({
   theme: themeSchema,
