@@ -1,3 +1,4 @@
+import { i18n } from '../../core/i18n'
 import { suprimentosRegistry } from '../registry'
 import type { ModuleToggleRow } from './types'
 
@@ -9,7 +10,7 @@ export function getModuleToggleList(activeModuleIds: string[]): ModuleToggleRow[
     const implemented = Boolean(item.route)
     return {
       id: item.id,
-      label: item.label,
+      label: i18n.t(`${item.id}.label`, { ns: 'registry' }),
       implemented,
       active: implemented && activeModuleIds.includes(item.id),
     }

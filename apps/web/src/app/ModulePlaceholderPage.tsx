@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 export interface ModulePlaceholderPageProps {
   label: string
@@ -9,17 +10,16 @@ export interface ModulePlaceholderPageProps {
 export function ModulePlaceholderPage({
   label,
   backTo = '/',
-  backLabel = 'Setores',
+  backLabel,
 }: ModulePlaceholderPageProps) {
+  const { t } = useTranslation()
   return (
     <div className="p-6">
       <Link to={backTo} className="text-sm text-ink-muted hover:text-ink">
-        ← {backLabel}
+        ← {backLabel ?? t('nav.sectors')}
       </Link>
       <h1 className="mt-4 text-2xl font-semibold text-ink">{label}</h1>
-      <p className="mt-2 text-ink-muted">
-        Este módulo está em construção e chega em uma próxima fase.
-      </p>
+      <p className="mt-2 text-ink-muted">{t('placeholder.underConstruction')}</p>
     </div>
   )
 }

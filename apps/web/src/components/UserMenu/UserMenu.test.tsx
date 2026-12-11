@@ -72,8 +72,13 @@ describe('UserMenu', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo' }))
     expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 
-    rerender(<UserMenu userName="Marcelo" onSignOut={vi.fn()} onLocaleChange={onLocaleChange} />)
-    expect(screen.getByRole('menuitemradio', { name: /Português/ })).toHaveAttribute('aria-checked', 'true')
+    rerender(
+      <UserMenu userName="Marcelo" onSignOut={vi.fn()} onLocaleChange={onLocaleChange} />,
+    )
+    expect(screen.getByRole('menuitemradio', { name: /Português/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
 
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'English' }))
     expect(onLocaleChange).toHaveBeenCalledWith('en')

@@ -16,7 +16,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={inputId} className={`text-sm font-medium text-ink ${labelClassName}`}>
+      <label
+        htmlFor={inputId}
+        className={`text-sm font-medium text-ink ${labelClassName}`}
+      >
         {label}
       </label>
       <input

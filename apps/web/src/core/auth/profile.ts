@@ -9,7 +9,9 @@ export interface UserProfile {
   locale: string
 }
 
-export async function fetchCurrentUserProfile(userId: string): Promise<UserProfile | null> {
+export async function fetchCurrentUserProfile(
+  userId: string,
+): Promise<UserProfile | null> {
   const { data, error } = await supabase
     .from('users')
     .select('id, tenant_id, full_name, email, locale')

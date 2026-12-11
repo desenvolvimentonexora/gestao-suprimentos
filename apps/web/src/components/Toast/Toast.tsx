@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export type ToastVariant = 'info' | 'success' | 'error'
 
@@ -15,6 +16,7 @@ const VARIANT_CLASSES: Record<ToastVariant, string> = {
 }
 
 export function Toast({ variant, message, onDismiss }: ToastProps) {
+  const { t } = useTranslation()
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
@@ -25,7 +27,7 @@ export function Toast({ variant, message, onDismiss }: ToastProps) {
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Fechar aviso"
+          aria-label={t('toast.dismiss')}
           className="text-ink-muted hover:text-ink"
         >
           <X size={16} aria-hidden="true" />

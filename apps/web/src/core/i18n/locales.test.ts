@@ -3,7 +3,9 @@ import { matchLocale, resolveLocale } from './locales'
 
 describe('resolveLocale', () => {
   it('prioriza a escolha do usuário', () => {
-    expect(resolveLocale({ userLocale: 'es', tenantDefault: 'en', browserLocale: 'pt-BR' })).toBe('es')
+    expect(
+      resolveLocale({ userLocale: 'es', tenantDefault: 'en', browserLocale: 'pt-BR' }),
+    ).toBe('es')
   })
   it('usa o padrão do tenant sem escolha do usuário', () => {
     expect(resolveLocale({ tenantDefault: 'en', browserLocale: 'es' })).toBe('en')

@@ -82,7 +82,9 @@ describe('SuprimentosPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo Souza' }))
 
-    expect(screen.queryByRole('menuitem', { name: 'Administração' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('menuitem', { name: 'Administração' }),
+    ).not.toBeInTheDocument()
   })
 
   it('mostra o item Administração no menu para admins', async () => {
@@ -90,6 +92,9 @@ describe('SuprimentosPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo Souza' }))
 
-    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute(
+      'href',
+      '/admin',
+    )
   })
 })

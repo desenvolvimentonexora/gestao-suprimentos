@@ -1,0 +1,86 @@
+{
+  "suprimentos": {
+    "label": "Suprimentos",
+    "description": "Solicitações, orçamentos, equalização e Follow up"
+  },
+  "engenharia": {
+    "label": "Engenharia",
+    "description": "EPI, ferramentas e controle de estoque da serralheria"
+  },
+  "recursos-humanos": {
+    "label": "Recursos Humanos",
+    "description": "Requisição de pessoal, movimentação e comunicado"
+  },
+  "arquitetura": {
+    "label": "Arquitetura",
+    "description": "Solicitações de cotação de Decoração e Área Comum"
+  },
+  "marketing": {
+    "label": "Marketing",
+    "description": "Campanhas e comunicação institucional"
+  },
+  "financeiro": {
+    "label": "Financeiro",
+    "description": "Gestão financeira e controle de pagamentos"
+  },
+  "tecnologia-da-informacao": {
+    "label": "Tecnologia da Informação",
+    "description": "Soluções e suporte de tecnologia da informação"
+  },
+  "comercial": {
+    "label": "Comercial",
+    "description": "Gestão comercial e relacionamento com clientes"
+  },
+  "agenda-fornecedores": {
+    "label": "Agenda de Fornecedores",
+    "description": "Cadastre e gerencie fornecedores por insumo"
+  },
+  "analise-solicitacoes": {
+    "label": "Análise de Solicitações",
+    "description": "Triagem das SOLs recebidas antes do Disparo"
+  },
+  "disparo-solicitacoes": {
+    "label": "Disparo de Solicitações",
+    "description": "Importe o Excel diário e dispare e-mails de cotação"
+  },
+  "documentos": {
+    "label": "Documentos",
+    "description": "PDF das SOLs e cotações recebidas, por obra"
+  },
+  "em-negociacao": {
+    "label": "Em Negociação",
+    "description": "SOLs com 3 orçamentos prontas para negociar e equalizar"
+  },
+  "equalizacao-orcamentos": {
+    "label": "Equalização de Orçamentos",
+    "description": "Compare cotações e gere pedidos de compra"
+  },
+  "cobrador-entregas": {
+    "label": "Cobrador de Entregas",
+    "description": "Calendário de pedidos de compra por obra"
+  },
+  "logistica-interna": {
+    "label": "Logística Interna",
+    "description": "Solicitações de transporte e rotas"
+  },
+  "gerador-fretes": {
+    "label": "Gerador de Fretes",
+    "description": "Calcule e gere fretes para as entregas"
+  },
+  "dashboard-interativo": {
+    "label": "Dashboard Interativo",
+    "description": "KPIs e métricas em tempo real"
+  },
+  "leitor-nota-fiscal": {
+    "label": "Leitor de Nota Fiscal",
+    "description": "Leia a NF, identifique itens e prepare o pedido"
+  },
+  "dados-cadastrais-obras": {
+    "label": "Dados Cadastrais Obras",
+    "description": "Central com as informações e documentações de todas as obras"
+  },
+  "concorrencia-rfq-rfp": {
+    "label": "Concorrência (RFQ/RFP)",
+    "description": "Cotação de listas de insumos com fornecedores"
+  }
+}

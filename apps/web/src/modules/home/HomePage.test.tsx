@@ -54,10 +54,9 @@ describe('HomePage', () => {
 
   it('mostra a faixa de trabalho pendente com links quando há dados', () => {
     renderHome({ pendingWork: { dueTodayCount: 3 } })
-    expect(screen.getByRole('link', { name: '3 requisições vencem hoje' })).toHaveAttribute(
-      'href',
-      '/suprimentos/disparo-solicitacoes',
-    )
+    expect(
+      screen.getByRole('link', { name: '3 requisições vencem hoje' }),
+    ).toHaveAttribute('href', '/suprimentos/disparo-solicitacoes')
   })
 
   it('chama onSignOut ao clicar em sair da conta', async () => {
@@ -94,7 +93,9 @@ describe('HomePage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo Souza' }))
 
-    expect(screen.queryByRole('menuitem', { name: 'Administração' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('menuitem', { name: 'Administração' }),
+    ).not.toBeInTheDocument()
   })
 
   it('mostra o item Administração no menu para admins', async () => {
@@ -102,6 +103,9 @@ describe('HomePage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Menu de Marcelo Souza' }))
 
-    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('menuitem', { name: 'Administração' })).toHaveAttribute(
+      'href',
+      '/admin',
+    )
   })
 })

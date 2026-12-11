@@ -1,0 +1,86 @@
+{
+  "suprimentos": {
+    "label": "Procurement",
+    "description": "Requests, quotes, bid leveling and follow-up"
+  },
+  "engenharia": {
+    "label": "Engineering",
+    "description": "PPE, tools and metalwork inventory control"
+  },
+  "recursos-humanos": {
+    "label": "Human Resources",
+    "description": "Staffing requests, personnel moves and announcements"
+  },
+  "arquitetura": {
+    "label": "Architecture",
+    "description": "Quote requests for Decoration and Common Areas"
+  },
+  "marketing": {
+    "label": "Marketing",
+    "description": "Campaigns and corporate communications"
+  },
+  "financeiro": {
+    "label": "Finance",
+    "description": "Financial management and payment control"
+  },
+  "tecnologia-da-informacao": {
+    "label": "Information Technology",
+    "description": "Information technology solutions and support"
+  },
+  "comercial": {
+    "label": "Sales",
+    "description": "Sales management and customer relations"
+  },
+  "agenda-fornecedores": {
+    "label": "Supplier Directory",
+    "description": "Register and manage suppliers by supply item"
+  },
+  "analise-solicitacoes": {
+    "label": "Request Review",
+    "description": "Screening of received SOLs before Dispatch"
+  },
+  "disparo-solicitacoes": {
+    "label": "Request Dispatch",
+    "description": "Import the daily Excel file and send quote emails"
+  },
+  "documentos": {
+    "label": "Documents",
+    "description": "PDFs of received SOLs and quotes, by site"
+  },
+  "em-negociacao": {
+    "label": "In Negotiation",
+    "description": "SOLs with 3 quotes ready to negotiate and level"
+  },
+  "equalizacao-orcamentos": {
+    "label": "Quote Leveling",
+    "description": "Compare quotes and generate purchase orders"
+  },
+  "cobrador-entregas": {
+    "label": "Delivery Tracker",
+    "description": "Purchase order calendar by site"
+  },
+  "logistica-interna": {
+    "label": "Internal Logistics",
+    "description": "Transport requests and routes"
+  },
+  "gerador-fretes": {
+    "label": "Freight Generator",
+    "description": "Calculate and generate freight for deliveries"
+  },
+  "dashboard-interativo": {
+    "label": "Interactive Dashboard",
+    "description": "Real-time KPIs and metrics"
+  },
+  "leitor-nota-fiscal": {
+    "label": "Invoice Reader",
+    "description": "Read the invoice, identify items and prepare the order"
+  },
+  "dados-cadastrais-obras": {
+    "label": "Site Registration Data",
+    "description": "Hub with the information and documents of all sites"
+  },
+  "concorrencia-rfq-rfp": {
+    "label": "Bidding (RFQ/RFP)",
+    "description": "Quoting supply lists with suppliers"
+  }
+}

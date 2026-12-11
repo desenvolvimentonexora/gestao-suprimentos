@@ -3,7 +3,9 @@ import { resources } from './index'
 
 function flatten(obj: object, prefix = ''): string[] {
   return Object.entries(obj).flatMap(([key, value]) =>
-    typeof value === 'object' && value !== null ? flatten(value, `${prefix}${key}.`) : [`${prefix}${key}`],
+    typeof value === 'object' && value !== null
+      ? flatten(value, `${prefix}${key}.`)
+      : [`${prefix}${key}`],
   )
 }
 

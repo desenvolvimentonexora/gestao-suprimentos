@@ -18,9 +18,16 @@ export function formatLongDate(date: Date, locale: Locale = DEFAULT_LOCALE): str
 }
 
 export function formatDateTime(date: Date, locale: Locale = DEFAULT_LOCALE): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(date)
 }
 
-export function formatCurrency(value: number, currency: string, locale: Locale = DEFAULT_LOCALE): string {
+export function formatCurrency(
+  value: number,
+  currency: string,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
   return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(value)
 }

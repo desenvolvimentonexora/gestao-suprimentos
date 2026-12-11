@@ -1,7 +1,9 @@
 import { supabase } from '../../lib/supabase'
 import type { TenantRow } from './types'
 
-export async function fetchTenantRow(subdomain: string | null): Promise<TenantRow | null> {
+export async function fetchTenantRow(
+  subdomain: string | null,
+): Promise<TenantRow | null> {
   if (!subdomain) return null
 
   const { data, error } = await supabase

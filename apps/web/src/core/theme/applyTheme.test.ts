@@ -50,7 +50,12 @@ describe('applyTheme', () => {
     applyTheme(
       {
         primary: '#3A7769',
-        status: { atrasado: '#B91C1C', hoje: '#1D4ED8', noPrazo: '#047857', chegouArPendente: '#D97706' },
+        status: {
+          atrasado: '#B91C1C',
+          hoje: '#1D4ED8',
+          noPrazo: '#047857',
+          chegouArPendente: '#D97706',
+        },
       },
       root,
     )
@@ -59,7 +64,9 @@ describe('applyTheme', () => {
     expect(root.style.getPropertyValue('--color-status-atrasado')).toBe('185 28 28')
     expect(root.style.getPropertyValue('--color-status-hoje')).toBe('29 78 216')
     expect(root.style.getPropertyValue('--color-status-no-prazo')).toBe('4 120 87')
-    expect(root.style.getPropertyValue('--color-status-chegou-ar-pendente')).toBe('217 119 6')
+    expect(root.style.getPropertyValue('--color-status-chegou-ar-pendente')).toBe(
+      '217 119 6',
+    )
   })
 
   it('não define nenhuma variável de status quando theme.status não é informado', () => {

@@ -1,8 +1,11 @@
 import { forwardRef, useId, useState, type InputHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Eye, EyeOff } from 'lucide-react'
 
-export interface PasswordInputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface PasswordInputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'type'
+> {
   label: string
   error?: string
   labelClassName?: string
@@ -14,13 +17,17 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     ref,
   ) {
     const [visible, setVisible] = useState(false)
+    const { t } = useTranslation()
     const generatedId = useId()
     const inputId = id ?? generatedId
     const errorId = `${inputId}-error`
 
     return (
       <div className="flex flex-col gap-1">
-        <label htmlFor={inputId} className={`text-sm font-medium text-ink ${labelClassName}`}>
+        <label
+          htmlFor={inputId}
+          className={`text-sm font-medium text-ink ${labelClassName}`}
+        >
           {label}
         </label>
         <div className="relative">
@@ -36,7 +43,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           <button
             type="button"
             onClick={() => setVisible((current) => !current)}
-            aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
+            aria-label={visible ? t('passwordInput.hide') : t('passwordInput.show')}
             className="absolute inset-y-0 right-0 flex items-center px-3 text-ink-muted hover:text-ink"
           >
             {visible ? (

@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, CircleUserRound } from 'lucide-react'
-import { LOCALE_NAMES, SUPPORTED_LOCALES, useLocale, useTranslation, type Locale } from '../../core/i18n'
+import {
+  LOCALE_NAMES,
+  SUPPORTED_LOCALES,
+  useLocale,
+  useTranslation,
+  type Locale,
+} from '../../core/i18n'
 
 export interface UserMenuProps {
   userName: string
@@ -54,11 +60,19 @@ export function UserMenu({
           role="menu"
           className="absolute right-0 z-10 mt-2 min-w-[160px] rounded border border-line bg-surface py-1 shadow-sm"
         >
-          <div className="border-b border-line px-3 py-2 text-sm font-medium text-ink">{userName}</div>
+          <div className="border-b border-line px-3 py-2 text-sm font-medium text-ink">
+            {userName}
+          </div>
           {children?.(() => setMenuOpen(false))}
           {onLocaleChange && (
-            <div role="group" aria-label={t('language.label')} className="border-t border-line py-1">
-              <div className="px-3 pt-1 text-xs uppercase tracking-wide text-ink-muted">{t('language.label')}</div>
+            <div
+              role="group"
+              aria-label={t('language.label')}
+              className="border-t border-line py-1"
+            >
+              <div className="px-3 pt-1 text-xs uppercase tracking-wide text-ink-muted">
+                {t('language.label')}
+              </div>
               {SUPPORTED_LOCALES.map((option) => (
                 <button
                   key={option}

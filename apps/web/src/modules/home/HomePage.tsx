@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Paperclip } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { ModuleCard, ModuleGrid, UserMenu } from '../../components'
 import { useChangeLocale } from '../../core/i18n/useChangeLocale'
 import { TaskBoardContainer } from '../tasks/TaskBoardContainer'
@@ -28,6 +29,8 @@ export function HomePage({
   pendingWork,
 }: HomePageProps) {
   const changeLocale = useChangeLocale()
+  const { t } = useTranslation()
+  const { t: tRegistry } = useTranslation('registry')
   const pendingWorkSegments = pendingWork ? getPendingWorkMessage(pendingWork) : null
   const [taskBoardOpen, setTaskBoardOpen] = useState(false)
 
@@ -42,14 +45,15 @@ export function HomePage({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Abrir suporte"
+            aria-label={t('nav.openSupport')}
             onClick={() => setTaskBoardOpen(true)}
             className="flex items-center gap-1.5 rounded-full border border-white/30 bg-black/20 px-4 py-1.5 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
           >
             <Paperclip size={16} aria-hidden="true" />
-            Suporte
+            {t('nav.support')}
           </button>
-          <UserMenu onLocaleChange={(next) => changeLocale.mutate(next)}
+          <UserMenu
+            onLocaleChange={(next) => changeLocale.mutate(next)}
             userName={fullName}
             onSignOut={onSignOut}
             triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/20 text-on-primary hover:bg-black/30"
@@ -62,7 +66,7 @@ export function HomePage({
                   onClick={closeMenu}
                   className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-bg"
                 >
-                  Administração
+                  {t('nav.admin')}
                 </Link>
               )
             }
@@ -90,7 +94,14 @@ export function HomePage({
       <div className="mx-auto mt-10 max-w-[960px]">
         <ModuleGrid>
           {sectorRegistry.map((item) => (
-            <ModuleCard key={item.id} {...item} />
+            <ModuleCard
+              key={item.id}
+              icon={item.icon}
+              status={item.status}
+              route={item.route}
+              label={tRegistry(`${item.id}.label`)}
+              description={tRegistry(`${item.id}.description`)}
+            />
           ))}
         </ModuleGrid>
       </div>
@@ -101,7 +112,7 @@ export function HomePage({
           onClick={onSignOut}
           className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-sm text-on-primary transition duration-DEFAULT hover:bg-black/30"
         >
-          ↩ Sair da conta
+          {t('nav.signOutAccount')}
         </button>
       </div>
 

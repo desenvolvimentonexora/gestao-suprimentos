@@ -16,5 +16,41 @@
   },
   "userMenu": {
     "label": "Menu de {{name}}"
+  },
+  "modal": {
+    "close": "Fechar"
+  },
+  "passwordInput": {
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha"
+  },
+  "spinner": {
+    "loading": "Carregando"
+  },
+  "toast": {
+    "dismiss": "Fechar aviso"
+  },
+  "moduleCard": {
+    "unavailable": "Módulo ainda não disponível"
+  },
+  "comingSoon": "Em breve",
+  "status": {
+    "available": "DISPONÍVEL",
+    "beta": "BETA",
+    "soon": "EM BREVE"
+  },
+  "nav": {
+    "support": "Suporte",
+    "openSupport": "Abrir suporte",
+    "admin": "Administração",
+    "backToSectors": "← Setores",
+    "backToSuprimentos": "← Suprimentos",
+    "signOutAccount": "↩ Sair da conta",
+    "search": "Buscar…",
+    "searchLabel": "Buscar",
+    "sectors": "Setores"
+  },
+  "placeholder": {
+    "underConstruction": "Este módulo está em construção e chega em uma próxima fase."
   }
 }

@@ -86,9 +86,13 @@ describe('LoginPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Esqueci minha senha' }))
     await userEvent.type(screen.getByLabelText('E-mail'), 'admin@nexora.com')
-    await userEvent.click(screen.getByRole('button', { name: 'Enviar link de redefinição' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Enviar link de redefinição' }),
+    )
 
     expect(auth.resetPasswordForEmail).toHaveBeenCalledWith('admin@nexora.com')
-    expect(await screen.findByText(/enviamos um link de redefinição/i)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/enviamos um link de redefinição/i),
+    ).toBeInTheDocument()
   })
 })

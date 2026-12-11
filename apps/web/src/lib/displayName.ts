@@ -28,7 +28,10 @@ function pick(names: I18nNames, locale: Locale): string | null {
  * - Categoria: traduzida se houver tradução curada no idioma.
  * - pt-BR (idioma base do cadastro) sempre mostra o `name` original.
  */
-export function getDisplayName(entity: TranslatableMaterial | TranslatableCategory, locale: Locale): string {
+export function getDisplayName(
+  entity: TranslatableMaterial | TranslatableCategory,
+  locale: Locale,
+): string {
   if (locale === 'pt-BR') return entity.name
   if ('translate_enabled' in entity && !entity.translate_enabled) return entity.name
   return pick(entity.name_i18n, locale) ?? entity.name
@@ -40,5 +43,9 @@ export function isTranslationStale(material: {
   translate_enabled?: boolean | null
   name_i18n_source?: string | null
 }): boolean {
-  return Boolean(material.translate_enabled) && material.name_i18n_source != null && material.name_i18n_source !== material.name
+  return (
+    Boolean(material.translate_enabled) &&
+    material.name_i18n_source != null &&
+    material.name_i18n_source !== material.name
+  )
 }

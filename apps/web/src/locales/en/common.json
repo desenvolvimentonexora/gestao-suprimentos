@@ -16,5 +16,41 @@
   },
   "userMenu": {
     "label": "Menu for {{name}}"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "passwordInput": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "spinner": {
+    "loading": "Loading"
+  },
+  "toast": {
+    "dismiss": "Dismiss notice"
+  },
+  "moduleCard": {
+    "unavailable": "Module not available yet"
+  },
+  "comingSoon": "Coming soon",
+  "status": {
+    "available": "AVAILABLE",
+    "beta": "BETA",
+    "soon": "COMING SOON"
+  },
+  "nav": {
+    "support": "Support",
+    "openSupport": "Open support",
+    "admin": "Administration",
+    "backToSectors": "← Sectors",
+    "backToSuprimentos": "← Procurement",
+    "signOutAccount": "↩ Sign out of account",
+    "search": "Search…",
+    "searchLabel": "Search",
+    "sectors": "Sectors"
+  },
+  "placeholder": {
+    "underConstruction": "This module is under construction and will arrive in a later phase."
   }
 }

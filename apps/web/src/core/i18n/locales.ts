@@ -10,7 +10,9 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 }
 
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value)
+  return (
+    typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value)
+  )
 }
 
 /** Converte "pt", "en-US", "es-MX" etc. em um idioma suportado; null se não houver correspondência. */

@@ -1,9 +1,21 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useNavigate,
+} from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { Spinner } from '../components'
-import { fetchCurrentUserProfile, getSession, onAuthStateChange, signOut } from '../core/auth'
+import {
+  fetchCurrentUserProfile,
+  getSession,
+  onAuthStateChange,
+  signOut,
+} from '../core/auth'
 import { useSettings, type Brand } from '../core/config'
 import { applyTheme } from '../core/theme'
 import { resolveLocale, setLocale } from '../core/i18n'
@@ -43,7 +55,13 @@ function useSignOutHandler() {
   }
 }
 
-function RequireSession({ session, children }: { session: Session | null; children: ReactNode }) {
+function RequireSession({
+  session,
+  children,
+}: {
+  session: Session | null
+  children: ReactNode
+}) {
   if (!session) return <Navigate to="/login" replace />
   return <>{children}</>
 }
@@ -55,7 +73,9 @@ function RequireAdmin({ isAdmin, children }: { isAdmin: boolean; children: React
 
 function LoginRoute({ brand }: { brand: Brand }) {
   const navigate = useNavigate()
-  return <LoginPage brand={brand} onLoginSuccess={() => navigate('/', { replace: true })} />
+  return (
+    <LoginPage brand={brand} onLoginSuccess={() => navigate('/', { replace: true })} />
+  )
 }
 
 function HomeRoute({
@@ -106,7 +126,13 @@ function SuprimentosRoute({
   )
 }
 
-function AgendaFornecedoresRoute({ tenantId, userId }: { tenantId: string; userId: string }) {
+function AgendaFornecedoresRoute({
+  tenantId,
+  userId,
+}: {
+  tenantId: string
+  userId: string
+}) {
   return <AgendaFornecedoresPage tenantId={tenantId} userId={userId} />
 }
 
@@ -114,7 +140,13 @@ function UnitsRoute({ tenantId }: { tenantId: string }) {
   return <UnitsPage tenantId={tenantId} />
 }
 
-function AnaliseSolicitacoesRoute({ tenantId, userId }: { tenantId: string; userId: string }) {
+function AnaliseSolicitacoesRoute({
+  tenantId,
+  userId,
+}: {
+  tenantId: string
+  userId: string
+}) {
   return <AnaliseSolicitacoesPage tenantId={tenantId} userId={userId} />
 }
 
@@ -126,7 +158,13 @@ function ComparisonRoute({ tenantId, userId }: { tenantId: string; userId: strin
   return <ComparisonPage tenantId={tenantId} userId={userId} />
 }
 
-function DeliveryCalendarRoute({ tenantId, userId }: { tenantId: string; userId: string }) {
+function DeliveryCalendarRoute({
+  tenantId,
+  userId,
+}: {
+  tenantId: string
+  userId: string
+}) {
   return <DeliveryCalendarPage tenantId={tenantId} userId={userId} />
 }
 
@@ -192,7 +230,11 @@ export function AppRoot() {
   const tenantDefaultLocale = settingsQuery.data?.default_locale
   useEffect(() => {
     void setLocale(
-      resolveLocale({ userLocale, tenantDefault: tenantDefaultLocale, browserLocale: navigator.language }),
+      resolveLocale({
+        userLocale,
+        tenantDefault: tenantDefaultLocale,
+        browserLocale: navigator.language,
+      }),
     )
   }, [userLocale, tenantDefaultLocale])
 
@@ -210,8 +252,8 @@ export function AppRoot() {
   if (tenantQuery.isError || !tenant) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6 text-center text-ink-muted">
-        Não foi possível identificar o cliente para este endereço. Verifique a URL ou entre em
-        contato com o suporte.
+        Não foi possível identificar o cliente para este endereço. Verifique a URL ou
+        entre em contato com o suporte.
       </div>
     )
   }
@@ -267,14 +309,23 @@ export function AppRoot() {
           <Route
             path="/suprimentos/agenda-fornecedores"
             element={
-              <AgendaFornecedoresRoute tenantId={tenant.tenantId} userId={session?.user.id ?? ''} />
+              <AgendaFornecedoresRoute
+                tenantId={tenant.tenantId}
+                userId={session?.user.id ?? ''}
+              />
             }
           />
-          <Route path="/suprimentos/unidades" element={<UnitsRoute tenantId={tenant.tenantId} />} />
+          <Route
+            path="/suprimentos/unidades"
+            element={<UnitsRoute tenantId={tenant.tenantId} />}
+          />
           <Route
             path="/suprimentos/analise-solicitacoes"
             element={
-              <AnaliseSolicitacoesRoute tenantId={tenant.tenantId} userId={session?.user.id ?? ''} />
+              <AnaliseSolicitacoesRoute
+                tenantId={tenant.tenantId}
+                userId={session?.user.id ?? ''}
+              />
             }
           />
           <Route
@@ -286,12 +337,20 @@ export function AppRoot() {
           <Route
             path="/suprimentos/equalizacao"
             element={
-              <ComparisonRoute tenantId={tenant.tenantId} userId={session?.user.id ?? ''} />
+              <ComparisonRoute
+                tenantId={tenant.tenantId}
+                userId={session?.user.id ?? ''}
+              />
             }
           />
           <Route
             path="/suprimentos/entregas"
-            element={<DeliveryCalendarRoute tenantId={tenant.tenantId} userId={session?.user.id ?? ''} />}
+            element={
+              <DeliveryCalendarRoute
+                tenantId={tenant.tenantId}
+                userId={session?.user.id ?? ''}
+              />
+            }
           />
           <Route
             path="/admin"

@@ -14,7 +14,9 @@ export function useChangeLocale() {
       await setLocale(locale)
       await updateMyLocale(locale)
     },
-    onMutate: () => ({ previous: isLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE }),
+    onMutate: () => ({
+      previous: isLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE,
+    }),
     onError: (_error, _locale, context) => {
       if (context) void setLocale(context.previous)
     },
