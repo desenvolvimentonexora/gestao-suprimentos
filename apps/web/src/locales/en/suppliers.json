@@ -213,5 +213,12 @@
     "failed": "Could not generate the translations. Please try again.",
     "nameEnOf": "English name of {{name}}",
     "nameEsOf": "Spanish name of {{name}}"
+  },
+  "insumoTranslation": {
+    "translateThis": "Translate this item",
+    "needsDescription": "Enter the description to enable translation.",
+    "stale": "Outdated translation",
+    "selectInsumo": "Select {{name}}",
+    "translateSelected": "Translate selected ({{count}})"
   }
 }

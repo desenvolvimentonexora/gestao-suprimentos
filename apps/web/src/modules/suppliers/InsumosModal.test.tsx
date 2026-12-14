@@ -37,6 +37,8 @@ function baseProps() {
     onCreateVariant: vi.fn(),
     isCreating: false,
     onDeleteVariant: vi.fn(),
+    onSuggestTranslations: vi.fn().mockResolvedValue([]),
+    onSaveTranslations: vi.fn().mockResolvedValue(undefined),
     isDeleting: false,
   }
 }
@@ -74,7 +76,13 @@ describe('InsumosModal', () => {
     await userEvent.type(screen.getByLabelText('Unidade'), 'un')
     await userEvent.click(screen.getByRole('button', { name: 'Adicionar insumo' }))
 
-    expect(onCreateVariant).toHaveBeenCalledWith('m2', '1/2', 'rosca fina', 'un')
+    expect(onCreateVariant).toHaveBeenCalledWith(
+      'm2',
+      '1/2',
+      'rosca fina',
+      'un',
+      undefined,
+    )
   })
 
   it('cancela o formulário de novo insumo sem chamar onCreateVariant', async () => {

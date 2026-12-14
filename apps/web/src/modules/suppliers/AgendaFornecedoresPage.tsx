@@ -2,7 +2,11 @@ import { i18n, useLocale } from '../../core/i18n'
 import { getDisplayName } from '../../lib/displayName'
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { saveMaterialTranslations, translateMaterials } from './api'
+import {
+  saveMaterialTranslations,
+  saveVariantTranslations,
+  translateMaterials,
+} from './api'
 import { Button, Toast, type ToastVariant } from '../../components'
 import { useSettings, useVocabulary } from '../../core/config'
 import { CategoryColumn } from './CategoryColumn'
@@ -307,9 +311,21 @@ export function AgendaFornecedoresPage({
         onClose={() => setInsumosOpen(false)}
         materials={materialsQuery.data ?? []}
         variants={materialVariantsQuery.data ?? []}
-        onCreateVariant={(materialId, code, description, unitOfMeasure) =>
-          createMaterialVariant.mutate({ materialId, code, description, unitOfMeasure })
+        onCreateVariant={(materialId, code, description, unitOfMeasure, translation) =>
+          createMaterialVariant.mutate({
+            materialId,
+            code,
+            description,
+            unitOfMeasure,
+            translation,
+          })
         }
+        onSuggestTranslations={translateMaterials}
+        onSaveTranslations={async (rows) => {
+          await saveVariantTranslations(rows)
+          await queryClient.invalidateQueries({ queryKey: ['material-variants'] })
+          await queryClient.invalidateQueries({ queryKey: ['materials'] })
+        }}
         isCreating={createMaterialVariant.isPending}
         onDeleteVariant={(variantId) =>
           deleteMaterialVariant.mutate(variantId, {

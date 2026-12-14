@@ -10,5 +10,6 @@ vi.mock('../core/materials', () => ({
   useDisplayNames: () => ({
     material: (name: string) => name,
     category: (name: string) => name,
+    description: (text: string) => text,
   }),
 }))

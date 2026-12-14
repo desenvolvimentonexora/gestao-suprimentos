@@ -445,9 +445,12 @@ export type Database = {
           created_by: string | null
           deleted_at: string | null
           description: string | null
+          description_i18n: Json | null
+          description_i18n_source: string | null
           id: string
           material_id: string
           tenant_id: string
+          translate_enabled: boolean
           unit_of_measure: string | null
           updated_at: string
         }
@@ -458,9 +461,12 @@ export type Database = {
           created_by?: string | null
           deleted_at?: string | null
           description?: string | null
+          description_i18n?: Json | null
+          description_i18n_source?: string | null
           id?: string
           material_id: string
           tenant_id: string
+          translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
         }
@@ -470,9 +476,12 @@ export type Database = {
           created_by?: string | null
           deleted_at?: string | null
           description?: string | null
+          description_i18n?: Json | null
+          description_i18n_source?: string | null
           id?: string
           material_id?: string
           tenant_id?: string
+          translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
         }

@@ -14,8 +14,11 @@ import { getTenantDefaultLocale, i18n } from '../../core/i18n'
 function materialLabel(
   material: MaterialWithSupplierCount,
   displayMaterial: (name: string) => string = (name) => name,
+  displayDescription: (text: string) => string = (text) => text,
 ): string {
-  return material.description ?? displayMaterial(material.name)
+  return material.description
+    ? displayDescription(material.description)
+    : displayMaterial(material.name)
 }
 
 interface MaterialNameGroup {
@@ -188,8 +191,12 @@ export function DisparoSolModal({
                             onChange={() => toggleMaterial(material.id)}
                           />
                           {material.code
-                            ? `${material.code} · ${materialLabel(material, displayName.material)}`
-                            : materialLabel(material, displayName.material)}
+                            ? `${material.code} · ${materialLabel(material, displayName.material, displayName.description)}`
+                            : materialLabel(
+                                material,
+                                displayName.material,
+                                displayName.description,
+                              )}
                         </span>
                         <span className="text-xs text-ink-muted">
                           {material.supplierCount}{' '}

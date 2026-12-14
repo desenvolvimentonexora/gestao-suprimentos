@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Button, Modal, Spinner } from '../../components'
 import { useTranslation } from 'react-i18next'
-import type { MaterialRow, MaterialTranslationSuggestion } from './types'
+import type { MaterialTranslationSuggestion } from './types'
 
 export interface TranslateMaterialsModalProps {
   isOpen: boolean
-  materials: MaterialRow[]
+  /** Itens a traduzir: nome do material ou descrição do insumo (id + texto canônico). */
+  items: { id: string; name: string }[]
   onClose: () => void
   onSuggest: (
     items: { id: string; name: string }[],
@@ -22,7 +23,7 @@ interface Row extends MaterialTranslationSuggestion {
 // Montado só quando aberto (estado sempre começa limpo). Tradução em lote: a IA sugere, a pessoa revisa/edita cada linha e só então grava.
 export function TranslateMaterialsModal({
   isOpen,
-  materials,
+  items,
   onClose,
   onSuggest,
   onConfirm,
@@ -35,12 +36,12 @@ export function TranslateMaterialsModal({
   useEffect(() => {
     if (!isOpen) return
     let cancelled = false
-    onSuggest(materials.map((m) => ({ id: m.id, name: m.name })))
+    onSuggest(items.map((m) => ({ id: m.id, name: m.name })))
       .then((suggestions) => {
         if (cancelled) return
         const byId = new Map(suggestions.map((s) => [s.id, s]))
         setRows(
-          materials.map((m) => ({
+          items.map((m) => ({
             name: m.name,
             ...(byId.get(m.id) ?? {
               id: m.id,
@@ -61,7 +62,7 @@ export function TranslateMaterialsModal({
     }
     // onSuggest é recriado a cada render do pai; só abrir/fechar dispara a busca.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, materials])
+  }, [isOpen, items])
 
   function update(id: string, field: 'en' | 'es', value: string) {
     setRows(

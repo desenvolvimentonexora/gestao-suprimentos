@@ -236,7 +236,9 @@ export function ComparisonTable({
               return (
                 <tr key={item.id} className="border-b border-line">
                   <td className="min-w-[240px] py-2.5 pr-4 pl-3 text-ink">
-                    {item.materialDescription ?? displayName.material(item.materialName)}
+                    {item.materialDescription
+                      ? displayName.description(item.materialDescription)
+                      : displayName.material(item.materialName)}
                   </td>
                   <td className={`${COLUMN_DIVIDER} px-3 py-2.5 text-ink-muted`}>
                     {item.unitOfMeasure ?? '—'}

@@ -213,5 +213,12 @@
     "failed": "No fue posible generar las traducciones. Inténtelo de nuevo.",
     "nameEnOf": "Nombre en inglés de {{name}}",
     "nameEsOf": "Nombre en español de {{name}}"
+  },
+  "insumoTranslation": {
+    "translateThis": "Traducir este insumo",
+    "needsDescription": "Ingrese la descripción para poder traducir.",
+    "stale": "Traducción desactualizada",
+    "selectInsumo": "Seleccionar {{name}}",
+    "translateSelected": "Traducir seleccionados ({{count}})"
   }
 }

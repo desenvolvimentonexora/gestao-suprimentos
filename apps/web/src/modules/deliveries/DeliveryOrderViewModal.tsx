@@ -118,8 +118,9 @@ export function DeliveryOrderViewModal({
                         </td>
                         <td className="py-1 pr-3">{item.materialCode ?? '—'}</td>
                         <td className="py-1 pr-3">
-                          {item.materialDescription ??
-                            displayName.material(item.materialName)}
+                          {item.materialDescription
+                            ? displayName.description(item.materialDescription)
+                            : displayName.material(item.materialName)}
                         </td>
                         <td className="py-1 pr-3">{item.quantity}</td>
                         <td className="py-1 pr-3">{item.unitOfMeasure ?? '—'}</td>

@@ -129,7 +129,9 @@ export async function updateMaterial(
 export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
   const { data, error } = await supabase
     .from('material_variants')
-    .select('id, material_id, code, description, unit_of_measure, materials(name)')
+    .select(
+      'id, material_id, code, description, unit_of_measure, translate_enabled, description_i18n, description_i18n_source, materials(name)',
+    )
     .is('deleted_at', null)
     .order('code')
 
@@ -142,7 +144,27 @@ export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
     code: row.code,
     description: row.description,
     unitOfMeasure: row.unit_of_measure,
+    translate_enabled: row.translate_enabled,
+    description_i18n: row.description_i18n as Record<string, string> | null,
+    description_i18n_source: row.description_i18n_source,
   }))
+}
+
+// Tradução do insumo: a descrição continua canônica; en/es são só exibição.
+export async function saveVariantTranslations(
+  rows: { id: string; name: string; en: string; es: string }[],
+): Promise<void> {
+  for (const row of rows) {
+    const { error } = await supabase
+      .from('material_variants')
+      .update({
+        translate_enabled: true,
+        description_i18n: { en: row.en, es: row.es },
+        description_i18n_source: row.name,
+      })
+      .eq('id', row.id)
+    if (error) throw error
+  }
 }
 
 export async function createMaterialVariant(
@@ -151,6 +173,7 @@ export async function createMaterialVariant(
   code: string,
   description: string,
   unitOfMeasure: string,
+  translation?: { en: string; es: string },
 ): Promise<MaterialVariantRow> {
   const { data, error } = await supabase
     .from('material_variants')
@@ -160,6 +183,13 @@ export async function createMaterialVariant(
       code: code || null,
       description: description || null,
       unit_of_measure: unitOfMeasure || null,
+      ...(translation && description
+        ? {
+            translate_enabled: true,
+            description_i18n: { en: translation.en.trim(), es: translation.es.trim() },
+            description_i18n_source: description,
+          }
+        : {}),
     })
     .select('id, material_id, code, description, unit_of_measure, materials(name)')
     .single()

@@ -18,12 +18,21 @@ vi.mock('../../lib/supabase', () => {
     supply_categories: [
       { name: 'Serralheria', name_i18n: { en: 'Metalwork', es: 'Cerrajería' } },
     ],
+    material_variants: [
+      { description: 'parafuso 1/4"X60', description_i18n: { en: 'screw 1/4"X60' } },
+    ],
   }
   return {
     supabase: {
-      from: (table: string) => ({
-        select: () => ({ is: () => Promise.resolve({ data: rows[table], error: null }) }),
-      }),
+      from: (table: string) => {
+        // Cadeia de filtros (.eq/.not/.is) que termina numa promessa com as linhas.
+        const chain: Record<string, unknown> = {
+          then: (resolve: (value: unknown) => void) =>
+            resolve({ data: rows[table], error: null }),
+        }
+        for (const method of ['eq', 'not', 'is']) chain[method] = () => chain
+        return { select: () => chain }
+      },
     },
   }
 })
@@ -48,5 +57,7 @@ describe('useDisplayNames', () => {
     expect(result.current.material('Cimento')).toBe('Cimento')
     expect(result.current.material('Desconhecido')).toBe('Desconhecido')
     expect(result.current.category('Serralheria')).toBe('Metalwork')
+    expect(result.current.description('parafuso 1/4"X60')).toBe('screw 1/4"X60')
+    expect(result.current.description('outra descrição')).toBe('outra descrição')
   })
 })

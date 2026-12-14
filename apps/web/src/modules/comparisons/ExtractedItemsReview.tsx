@@ -132,8 +132,9 @@ export function ExtractedItemsReview({
               <option value="">{t('extractedItemsReview.selecione')}</option>
               {requestItems.map((requestItem) => (
                 <option key={requestItem.id} value={requestItem.id}>
-                  {requestItem.materialDescription ??
-                    displayName.material(requestItem.materialName)}
+                  {requestItem.materialDescription
+                    ? displayName.description(requestItem.materialDescription)
+                    : displayName.material(requestItem.materialName)}
                 </option>
               ))}
             </select>

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useCallback } from 'react'
 import { useLocale } from '../i18n'
-import { getDisplayName } from '../../lib/displayName'
+import { getDisplayName, getVariantDisplayDescription } from '../../lib/displayName'
 import { supabase } from '../../lib/supabase'
 
 // Telas de outros módulos recebem o nome CANÔNICO do material/categoria (via join) e só
@@ -21,17 +21,30 @@ interface NamedRow {
 async function fetchDisplayNames(): Promise<{
   materials: NamedRow[]
   categories: NamedRow[]
+  variants: { description: string; description_i18n: I18n }[]
 }> {
-  const [materials, categories] = await Promise.all([
+  const [materials, categories, variants] = await Promise.all([
     supabase
       .from('materials')
       .select('name, name_i18n, translate_enabled')
       .is('deleted_at', null),
     supabase.from('supply_categories').select('name, name_i18n').is('deleted_at', null),
+    // Só os insumos com tradução ativa (poucos): descrição canônica → tradução.
+    supabase
+      .from('material_variants')
+      .select('description, description_i18n')
+      .eq('translate_enabled', true)
+      .not('description', 'is', null)
+      .is('deleted_at', null),
   ])
   if (materials.error) throw materials.error
   if (categories.error) throw categories.error
+  if (variants.error) throw variants.error
   return {
+    variants: variants.data.map((row) => ({
+      description: row.description as string,
+      description_i18n: row.description_i18n as I18n,
+    })),
     materials: materials.data.map((row) => ({
       ...row,
       name_i18n: row.name_i18n as I18n,
@@ -74,5 +87,23 @@ export function useDisplayNames() {
     [data, locale],
   )
 
-  return { material, category }
+  const description = useCallback(
+    (text: string): string => {
+      if (locale === 'pt-BR' || !data) return text
+      const found = data.variants.find((row) => row.description === text)
+      return found
+        ? (getVariantDisplayDescription(
+            {
+              description: text,
+              translate_enabled: true,
+              description_i18n: found.description_i18n,
+            },
+            locale,
+          ) ?? text)
+        : text
+    },
+    [data, locale],
+  )
+
+  return { material, category, description }
 }
