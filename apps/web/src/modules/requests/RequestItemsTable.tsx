@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { formatItemReference } from './formatItemReference'
 import type { RequestItemRow } from './types'
@@ -33,6 +34,7 @@ export function RequestItemsTable({
   diasValue,
 }: RequestItemsTableProps) {
   const { t } = useTranslation('requests')
+  const displayName = useDisplayNames()
   return (
     <div className="overflow-x-auto rounded-lg border border-line">
       <table className="w-full border-collapse text-left text-sm">
@@ -77,7 +79,9 @@ export function RequestItemsTable({
           {items.map((item, index) => (
             <tr key={item.id} className="divide-x divide-ink-muted/20 text-ink">
               <td className="px-3 py-2">{unitName}</td>
-              <td className="px-3 py-2">{item.materialCode ?? item.materialName}</td>
+              <td className="px-3 py-2">
+                {item.materialCode ?? displayName.material(item.materialName)}
+              </td>
               <td className="px-3 py-2">{item.statusCode ?? '—'}</td>
               <td className="px-3 py-2">{item.materialDescription ?? '—'}</td>
               <td className="px-3 py-2">{item.unitOfMeasure ?? '—'}</td>

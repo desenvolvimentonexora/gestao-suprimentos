@@ -1,4 +1,5 @@
-import { i18n } from '../../core/i18n'
+import { i18n, useLocale } from '../../core/i18n'
+import { getDisplayName } from '../../lib/displayName'
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { saveMaterialTranslations, translateMaterials } from './api'
@@ -88,6 +89,7 @@ export function AgendaFornecedoresPage({
   const materialsQuery = useMaterials()
   const materialVariantsQuery = useMaterialVariants()
   const queryClient = useQueryClient()
+  const locale = useLocale()
   const createMaterial = useCreateMaterial(tenantId)
   const createMaterialVariant = useCreateMaterialVariant(tenantId)
   const deleteMaterialVariant = useDeleteMaterialVariant()
@@ -207,7 +209,9 @@ export function AgendaFornecedoresPage({
 
           <div className="lg:h-full lg:overflow-y-auto">
             <SupplierColumn
-              materialName={selectedMaterial?.name ?? null}
+              materialName={
+                selectedMaterial ? getDisplayName(selectedMaterial, locale) : null
+              }
               supplierLabel={supplierLabel}
               suppliers={supplierRows}
               totalCount={suppliersQuery.data?.total ?? 0}

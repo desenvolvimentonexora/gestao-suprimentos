@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../../core/materials'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../../components'
@@ -28,12 +29,19 @@ export interface MaterialsPopupProps {
   onUpdateLeadTimes: (materialVariantId: string, leadTimes: LeadTimes) => void
 }
 
-function variantLabel(variant: {
-  materialName: string
-  code: string | null
-  description: string | null
-}) {
-  const parts = [variant.materialName, variant.code, variant.description].filter(Boolean)
+function variantLabel(
+  variant: {
+    materialName: string
+    code: string | null
+    description: string | null
+  },
+  displayMaterial: (name: string) => string,
+) {
+  const parts = [
+    displayMaterial(variant.materialName),
+    variant.code,
+    variant.description,
+  ].filter(Boolean)
   return parts.join(' — ')
 }
 
@@ -101,6 +109,7 @@ export function MaterialsPopup({
   onUpdateLeadTimes,
 }: MaterialsPopupProps) {
   const { t } = useTranslation('suppliers')
+  const displayName = useDisplayNames()
   const [search, setSearch] = useState('')
   const [showNewVariantForm, setShowNewVariantForm] = useState(false)
   const [newMaterialId, setNewMaterialId] = useState(allMaterials[0]?.id ?? '')
@@ -204,8 +213,10 @@ export function MaterialsPopup({
                       <td className="py-1.5 pr-2 text-ink">{link.code ?? '—'}</td>
                       <td className="py-1.5 pr-2 text-ink">
                         <DescriptionCell
-                          text={link.description ?? link.materialName}
-                          label={variantLabel(link)}
+                          text={
+                            link.description ?? displayName.material(link.materialName)
+                          }
+                          label={variantLabel(link, displayName.material)}
                           isExpanded={expandedDescriptionIds.includes(
                             link.materialVariantId,
                           )}
@@ -227,7 +238,7 @@ export function MaterialsPopup({
                           min={0}
                           defaultValue={link.purchaseDays ?? ''}
                           aria-label={t('materialsPopup.purchase', {
-                            name: variantLabel(link),
+                            name: variantLabel(link, displayName.material),
                           })}
                           onBlur={(e) =>
                             handleLeadTimeBlur(link, 'purchaseDays', e.target.value)
@@ -241,7 +252,7 @@ export function MaterialsPopup({
                           min={0}
                           defaultValue={link.pickingDays ?? ''}
                           aria-label={t('materialsPopup.picking', {
-                            name: variantLabel(link),
+                            name: variantLabel(link, displayName.material),
                           })}
                           onBlur={(e) =>
                             handleLeadTimeBlur(link, 'pickingDays', e.target.value)
@@ -255,7 +266,7 @@ export function MaterialsPopup({
                           min={0}
                           defaultValue={link.deliveryDays ?? ''}
                           aria-label={t('materialsPopup.delivery', {
-                            name: variantLabel(link),
+                            name: variantLabel(link, displayName.material),
                           })}
                           onBlur={(e) =>
                             handleLeadTimeBlur(link, 'deliveryDays', e.target.value)
@@ -270,7 +281,7 @@ export function MaterialsPopup({
                         <button
                           type="button"
                           aria-label={t('materialsPopup.remove', {
-                            name: variantLabel(link),
+                            name: variantLabel(link, displayName.material),
                           })}
                           onClick={() => onRemoveLink(link.materialVariantId)}
                           className="text-ink-muted hover:text-accent"
@@ -313,14 +324,16 @@ export function MaterialsPopup({
                 <button
                   key={variant.id}
                   type="button"
-                  aria-label={t('materialsPopup.add', { name: variantLabel(variant) })}
+                  aria-label={t('materialsPopup.add', {
+                    name: variantLabel(variant, displayName.material),
+                  })}
                   onClick={() => {
                     onAddLink(variant.id)
                     setSearch('')
                   }}
                   className="rounded px-2 py-1 text-left text-sm text-ink hover:bg-bg"
                 >
-                  {variantLabel(variant)}
+                  {variantLabel(variant, displayName.material)}
                 </button>
               ))}
             </div>

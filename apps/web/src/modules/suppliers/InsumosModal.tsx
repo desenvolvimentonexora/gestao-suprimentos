@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../components'
@@ -20,13 +21,20 @@ export interface InsumosModalProps {
   isDeleting: boolean
 }
 
-function variantLabel(variant: {
-  materialName: string
-  code: string | null
-  description: string | null
-  unitOfMeasure?: string | null
-}) {
-  const parts = [variant.materialName, variant.code, variant.description].filter(Boolean)
+function variantLabel(
+  variant: {
+    materialName: string
+    code: string | null
+    description: string | null
+    unitOfMeasure?: string | null
+  },
+  displayMaterial: (name: string) => string,
+) {
+  const parts = [
+    displayMaterial(variant.materialName),
+    variant.code,
+    variant.description,
+  ].filter(Boolean)
   const label = parts.join(' — ')
   return variant.unitOfMeasure ? `${label} (${variant.unitOfMeasure})` : label
 }
@@ -42,6 +50,7 @@ export function InsumosModal({
   isDeleting,
 }: InsumosModalProps) {
   const { t } = useTranslation('suppliers')
+  const displayName = useDisplayNames()
   const [search, setSearch] = useState('')
   const [showNewForm, setShowNewForm] = useState(false)
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
@@ -160,11 +169,13 @@ export function InsumosModal({
                 key={variant.id}
                 className="flex items-center justify-between gap-2 py-2"
               >
-                <span className="text-sm text-ink">{variantLabel(variant)}</span>
+                <span className="text-sm text-ink">
+                  {variantLabel(variant, displayName.material)}
+                </span>
                 <button
                   type="button"
                   aria-label={t('insumosModal.deleteItem', {
-                    name: variantLabel(variant),
+                    name: variantLabel(variant, displayName.material),
                   })}
                   onClick={() => onDeleteVariant(variant.id)}
                   disabled={isDeleting}

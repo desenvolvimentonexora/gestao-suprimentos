@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { formatCurrency } from '../../lib/formatters'
 import { Fragment, useEffect, useState } from 'react'
 import { TriangleAlert, Trophy } from 'lucide-react'
@@ -45,6 +46,7 @@ export function ComparisonTable({
   isEditable,
 }: ComparisonTableProps) {
   const { t } = useTranslation('comparisons')
+  const displayName = useDisplayNames()
   const [excludedQuotationIds, setExcludedQuotationIds] = useState<string[]>([])
 
   function priceFor(quotation: ComparisonQuotationRow, requestItemId: string) {
@@ -234,7 +236,7 @@ export function ComparisonTable({
               return (
                 <tr key={item.id} className="border-b border-line">
                   <td className="min-w-[240px] py-2.5 pr-4 pl-3 text-ink">
-                    {item.materialDescription ?? item.materialName}
+                    {item.materialDescription ?? displayName.material(item.materialName)}
                   </td>
                   <td className={`${COLUMN_DIVIDER} px-3 py-2.5 text-ink-muted`}>
                     {item.unitOfMeasure ?? '—'}

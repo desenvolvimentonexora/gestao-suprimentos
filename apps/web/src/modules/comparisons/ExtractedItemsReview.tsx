@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
 import { Button } from '../../components'
 import type { ComparisonRequestItemRow, ExtractedItemReview } from './types'
@@ -39,6 +40,7 @@ export function ExtractedItemsReview({
   hideTerms = false,
 }: ExtractedItemsReviewProps) {
   const { t } = useTranslation('comparisons')
+  const displayName = useDisplayNames()
   const [rows, setRows] = useState(items)
   const [terms, setTerms] = useState<ExtractedQuotationTerms>({ freight, paymentTerms })
   const [error, setError] = useState<string | null>(null)
@@ -130,7 +132,8 @@ export function ExtractedItemsReview({
               <option value="">{t('extractedItemsReview.selecione')}</option>
               {requestItems.map((requestItem) => (
                 <option key={requestItem.id} value={requestItem.id}>
-                  {requestItem.materialDescription ?? requestItem.materialName}
+                  {requestItem.materialDescription ??
+                    displayName.material(requestItem.materialName)}
                 </option>
               ))}
             </select>

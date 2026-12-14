@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { useMemo, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -62,8 +63,11 @@ function toFormShape(values?: SupplierFormValues): FormShape {
   }
 }
 
-function variantLabel(variant: MaterialVariantRow) {
-  return [variant.materialName, variant.code, variant.description]
+function variantLabel(
+  variant: MaterialVariantRow,
+  displayMaterial: (name: string) => string,
+) {
+  return [displayMaterial(variant.materialName), variant.code, variant.description]
     .filter(Boolean)
     .join(' — ')
 }
@@ -78,6 +82,7 @@ export function SupplierFormModal({
   isSubmitting,
 }: SupplierFormModalProps) {
   const { t } = useTranslation('suppliers')
+  const displayName = useDisplayNames()
   const supplierFormSchema = useMemo(() => makeSupplierFormSchema(t), [t])
   const [materialSearch, setMaterialSearch] = useState('')
 
@@ -225,7 +230,7 @@ export function SupplierFormModal({
                         )
                       }}
                     />
-                    {variantLabel(variant)}
+                    {variantLabel(variant, displayName.material)}
                   </label>
                 ))}
               </div>

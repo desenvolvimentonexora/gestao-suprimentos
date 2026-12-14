@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { formatSubpedidoLabel } from './formatSubpedidoLabel'
 import type { DeliveryOrderItemDetail } from './types'
 
@@ -17,6 +18,7 @@ export function DeliveryPartialChecklist({
   isSaving,
   onToggleItem,
 }: DeliveryPartialChecklistProps) {
+  const displayName = useDisplayNames()
   return (
     <ul className="flex flex-col gap-2 rounded border border-line bg-bg p-3">
       {items.map((item, index) => (
@@ -30,7 +32,7 @@ export function DeliveryPartialChecklist({
           />
           <label htmlFor={`partial-item-${item.id}`} className="flex-1">
             {formatSubpedidoLabel(orderNumber, index)} ·{' '}
-            {item.materialCode ?? item.materialName}
+            {item.materialCode ?? displayName.material(item.materialName)}
           </label>
         </li>
       ))}
