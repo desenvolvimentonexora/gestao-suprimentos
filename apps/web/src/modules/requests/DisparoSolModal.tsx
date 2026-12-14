@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { getActiveLocale } from '../../lib/formatters'
 import { useState } from 'react'
 import { MapPin } from 'lucide-react'
@@ -10,8 +11,11 @@ import { useTranslation } from 'react-i18next'
 import { getTenantDefaultLocale, i18n } from '../../core/i18n'
 
 /** Descrição do insumo (a variante específica); cai pro nome do material (a categoria) só quando não há descrição cadastrada. */
-function materialLabel(material: MaterialWithSupplierCount): string {
-  return material.description ?? material.name
+function materialLabel(
+  material: MaterialWithSupplierCount,
+  displayMaterial: (name: string) => string = (name) => name,
+): string {
+  return material.description ?? displayMaterial(material.name)
 }
 
 interface MaterialNameGroup {
@@ -55,6 +59,7 @@ export function DisparoSolModal({
   isSubmitting,
 }: DisparoSolModalProps) {
   const { t } = useTranslation('requests')
+  const displayName = useDisplayNames()
   const [subjectCategory, setSubjectCategory] = useState(request.subjectCategory ?? '')
   const [notes, setNotes] = useState(request.notes ?? '')
   const [materialSearch, setMaterialSearch] = useState('')
@@ -85,7 +90,8 @@ export function DisparoSolModal({
 
   const selectedMaterialLabels = materials
     .filter((material) => selectedMaterialIds.has(material.id))
-    .map(materialLabel)
+    // E-mail ao fornecedor: nome canônico, sem tradução de exibição.
+    .map((material) => materialLabel(material))
 
   // O e-mail é modelo para fornecedores: usa o idioma padrão do tenant.
   const tt = i18n.getFixedT(getTenantDefaultLocale(), 'requests')
@@ -152,7 +158,7 @@ export function DisparoSolModal({
               <div key={group.categoryId} className="flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2 rounded bg-bg px-2 py-1">
                   <span className="text-xs font-semibold uppercase tracking-wide text-ink">
-                    {group.categoryName}
+                    {displayName.category(group.categoryName)}
                   </span>
                   <span className="text-xs text-ink-muted">
                     {t('disparoSolModal.suppliersRegistered', {
@@ -167,7 +173,7 @@ export function DisparoSolModal({
                   >
                     {materialGroup.variants.length > 1 && (
                       <span className="text-xs font-medium text-ink-muted">
-                        {materialGroup.materialName}
+                        {displayName.material(materialGroup.materialName)}
                       </span>
                     )}
                     {materialGroup.variants.map((material) => (
@@ -182,8 +188,8 @@ export function DisparoSolModal({
                             onChange={() => toggleMaterial(material.id)}
                           />
                           {material.code
-                            ? `${material.code} · ${materialLabel(material)}`
-                            : materialLabel(material)}
+                            ? `${material.code} · ${materialLabel(material, displayName.material)}`
+                            : materialLabel(material, displayName.material)}
                         </span>
                         <span className="text-xs text-ink-muted">
                           {material.supplierCount}{' '}

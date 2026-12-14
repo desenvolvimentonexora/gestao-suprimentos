@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../../core/materials'
 import { useState } from 'react'
 import { Button, Modal } from '../../../components'
 import type { CategoryRow, MaterialRow, MaterialVariantRow } from '../types'
@@ -26,6 +27,7 @@ export function MoveToMaterialPopup({
   isSubmitting,
 }: MoveToMaterialPopupProps) {
   const { t } = useTranslation('suppliers')
+  const displayName = useDisplayNames()
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
   const [variantId, setVariantId] = useState('')
 
@@ -105,7 +107,7 @@ export function MoveToMaterialPopup({
               {variantsOfSelectedMaterial.map((variant) => (
                 <option key={variant.id} value={variant.id}>
                   {[variant.code, variant.description].filter(Boolean).join(' — ') ||
-                    variant.materialName}
+                    displayName.material(variant.materialName)}
                 </option>
               ))}
             </select>

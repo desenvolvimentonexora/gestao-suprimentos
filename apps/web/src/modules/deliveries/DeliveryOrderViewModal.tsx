@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { Modal, Spinner } from '../../components'
 import { formatCurrency, formatDate } from '../../lib/formatters'
 import { computeOrderTotal } from './computeOrderTotal'
@@ -27,6 +28,7 @@ export function DeliveryOrderViewModal({
   onClose,
 }: DeliveryOrderViewModalProps) {
   const { t } = useTranslation('deliveries')
+  const displayName = useDisplayNames()
   if (!order) {
     return (
       <Modal isOpen={isOpen} onClose={onClose} title={t('deliveryOrderViewModal.pedido')}>
@@ -116,7 +118,8 @@ export function DeliveryOrderViewModal({
                         </td>
                         <td className="py-1 pr-3">{item.materialCode ?? '—'}</td>
                         <td className="py-1 pr-3">
-                          {item.materialDescription ?? item.materialName}
+                          {item.materialDescription ??
+                            displayName.material(item.materialName)}
                         </td>
                         <td className="py-1 pr-3">{item.quantity}</td>
                         <td className="py-1 pr-3">{item.unitOfMeasure ?? '—'}</td>

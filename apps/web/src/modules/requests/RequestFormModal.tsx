@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMemo } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
@@ -61,6 +62,7 @@ export function RequestFormModal({
   unitLabel,
 }: RequestFormModalProps) {
   const { t } = useTranslation('requests')
+  const displayName = useDisplayNames()
   const requestFormSchema = useMemo(() => makeRequestFormSchema(t), [t])
   const {
     register,
@@ -139,7 +141,10 @@ export function RequestFormModal({
                 >
                   <option value="">{t('requestFormModal.selecione')}</option>
                   {groupMaterialOptionsByName(materials).map((group) => (
-                    <optgroup key={group.materialName} label={group.materialName}>
+                    <optgroup
+                      key={group.materialName}
+                      label={displayName.material(group.materialName)}
+                    >
                       {group.options.map((material) => {
                         // material é, na prática, um insumo (material_variants)
                         // — o grupo acima (nome do material) é só a
@@ -147,7 +152,9 @@ export function RequestFormModal({
                         // variantes com códigos diferentes. Mostrar a
                         // descrição da variante (o insumo específico) evita
                         // opções quase idênticas, diferindo só pelo código.
-                        const label = material.description ?? material.materialName
+                        const label =
+                          material.description ??
+                          displayName.material(material.materialName)
                         return (
                           <option key={material.id} value={material.id}>
                             {material.code ? `${material.code} · ${label}` : label}

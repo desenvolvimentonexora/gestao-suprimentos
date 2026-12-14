@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
 import { Clock, Folder, Heart, Search } from 'lucide-react'
 import { Badge, Button, ComingSoonButton } from '../../components'
@@ -60,6 +61,7 @@ export function NegotiatingRequestCard({
   onOpenAttachments,
 }: NegotiatingRequestCardProps) {
   const { t } = useTranslation('quotations')
+  const displayName = useDisplayNames()
   const [isExpanded, setIsExpanded] = useState(false)
 
   const daysInNegotiation = getDaysInNegotiation(request.negotiatingStartedAt, today)
@@ -235,7 +237,7 @@ export function NegotiatingRequestCard({
                   <tr key={item.id} className="divide-x divide-ink-muted/20 text-ink">
                     <td className="px-3 py-2">{request.unitName}</td>
                     <td className="px-3 py-2">
-                      {item.materialCode ?? item.materialName}
+                      {item.materialCode ?? displayName.material(item.materialName)}
                     </td>
                     <td className="px-3 py-2">{item.statusCode ?? '—'}</td>
                     <td className="px-3 py-2">{item.materialDescription ?? '—'}</td>

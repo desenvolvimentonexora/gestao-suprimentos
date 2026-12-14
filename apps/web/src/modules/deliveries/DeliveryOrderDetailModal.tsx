@@ -1,3 +1,4 @@
+import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
 import {
   AlertTriangle,
@@ -66,6 +67,7 @@ export function DeliveryOrderDetailModal({
   isSavingNotes,
 }: DeliveryOrderDetailModalProps) {
   const { t } = useTranslation('deliveries')
+  const displayName = useDisplayNames()
   const [showPartial, setShowPartial] = useState(false)
 
   if (!order) {
@@ -228,7 +230,7 @@ export function DeliveryOrderDetailModal({
               >
                 <span>
                   {formatSubpedidoLabel(order.orderNumber, index)} ·{' '}
-                  {item.materialCode ?? item.materialName} ·{' '}
+                  {item.materialCode ?? displayName.material(item.materialName)} ·{' '}
                   {t('deliveryOrderDetailModal.qty', {
                     quantity: item.quantity,
                     unit: item.unitOfMeasure ?? '',

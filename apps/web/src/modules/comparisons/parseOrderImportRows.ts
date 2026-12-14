@@ -6,9 +6,7 @@ import type {
 } from './types'
 
 export interface OrderImportLookup {
-  findComparisonByExternalRef: (
-    externalRef: string,
-  ) => {
+  findComparisonByExternalRef: (externalRef: string) => {
     comparisonId: string
     requestId: string
     unitId: string
