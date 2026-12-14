@@ -58,3 +58,21 @@
     }
   }
 }
+
+/* Faixa de cotações: rola metade da largura (conteúdo duplicado) e recomeça sem salto. */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker-scroll 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+  }
+}

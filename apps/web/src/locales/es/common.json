@@ -52,5 +52,13 @@
   },
   "placeholder": {
     "underConstruction": "Este módulo está en construcción y llegará en una próxima fase."
+  },
+  "ticker": {
+    "label": "Tipos de cambio",
+    "pause": "Pausar cotizaciones",
+    "play": "Reanudar cotizaciones",
+    "usdBrl": "Dólar/R$",
+    "eurBrl": "Euro/R$",
+    "eurUsd": "Euro/US$"
   }
 }

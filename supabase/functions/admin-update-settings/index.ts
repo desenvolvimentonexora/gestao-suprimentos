@@ -8,6 +8,7 @@ interface UpdateSettingsBody {
   // Formato por idioma: { "pt-BR": { unit: "Obra" }, en: { ... } }; o plano antigo também é aceito.
   vocabulary?: Record<string, string> | Record<string, Record<string, string>>
   default_locale?: string
+  currency?: string
   modules?: string[]
 }
 
@@ -21,14 +22,18 @@ Deno.serve(async (req) => {
     if (!authHeader) return jsonResponse({ error: 'Não autenticado.' }, 401)
 
     const body = (await req.json()) as UpdateSettingsBody
-    const { theme, brand, vocabulary, modules, default_locale } = body
+    const { theme, brand, vocabulary, modules, default_locale, currency } = body
 
-    if (!theme && !brand && !vocabulary && !modules && !default_locale) {
+    if (!theme && !brand && !vocabulary && !modules && !default_locale && !currency) {
       return jsonResponse({ error: 'Nada para salvar.' }, 400)
     }
 
     if (default_locale && !['pt-BR', 'en', 'es'].includes(default_locale)) {
       return jsonResponse({ error: 'Idioma não suportado.' }, 400)
+    }
+
+    if (currency && !['BRL', 'EUR', 'USD'].includes(currency)) {
+      return jsonResponse({ error: 'Moeda não suportada.' }, 400)
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!
@@ -60,6 +65,7 @@ Deno.serve(async (req) => {
     if (vocabulary) updates.vocabulary = vocabulary
     if (modules) updates.modules = modules
     if (default_locale) updates.default_locale = default_locale
+    if (currency) updates.currency = currency
 
     const { error: updateError } = await adminClient
       .from('settings')

@@ -70,5 +70,16 @@
     "modulosAtivos": "Módulos activos",
     "escolhaQuaisFerramentasDeSuprimentos": "Elija qué herramientas de Suministros aparecen para los usuarios de este cliente.",
     "aindaNaoImplementado": "Aún no implementado"
+  },
+  "currencySection": {
+    "title": "Moneda de visualización",
+    "help": "Los valores siguen guardados en reales; esta moneda define cómo se muestran, convertidos a la cotización del día (Banco Central Europeo, actualizada una vez por día hábil).",
+    "label": "Moneda del cliente",
+    "save": "Guardar moneda",
+    "rate": "{{pair}}: {{rate}} (cotización del {{date}})",
+    "noRates": "No hay cotización disponible por ahora. Los valores se mostrarán en reales.",
+    "BRL": "Real (BRL)",
+    "EUR": "Euro (EUR)",
+    "USD": "Dólar estadounidense (USD)"
   }
 }

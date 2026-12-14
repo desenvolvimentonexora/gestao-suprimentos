@@ -3,7 +3,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
-import { Button, Input, LanguageSwitcher, PasswordInput } from '../components'
+import { useExchangeRates } from '../core/currency'
+import {
+  Button,
+  CurrencyTicker,
+  Input,
+  LanguageSwitcher,
+  PasswordInput,
+} from '../components'
 import { setLocale } from '../core/i18n'
 import { resetPasswordForEmail, signInWithPassword } from '../core/auth'
 import type { Brand } from '../core/config'
@@ -166,53 +173,57 @@ function ForgotPasswordForm() {
 
 export function LoginPage({ brand, onLoginSuccess }: LoginPageProps) {
   const { t } = useTranslation('auth')
+  const ratesQuery = useExchangeRates()
   const [mode, setMode] = useState<'login' | 'forgot'>('login')
 
   return (
-    <div className="flex min-h-screen flex-col sm:flex-row">
-      <LoginPanel brand={brand} />
-      <div className="relative flex flex-1 items-center justify-center bg-bg px-6 py-10">
-        <LanguageSwitcher
-          className="absolute right-4 top-4"
-          onChange={(next) => void setLocale(next)}
-        />
-        <div className="w-full max-w-[380px]">
-          {mode === 'login' && (
-            <>
-              <h1 className="text-center text-2xl font-semibold text-ink">
-                {t('login.welcome')}
-              </h1>
-              <p className="mt-1 text-center text-sm text-ink-muted">
-                {t('login.subtitle')}
-              </p>
-            </>
-          )}
-          <div className="mt-6">
-            {mode === 'login' ? (
-              <LoginForm onLoginSuccess={onLoginSuccess} />
-            ) : (
-              <ForgotPasswordForm />
+    <div className="flex min-h-screen flex-col">
+      {ratesQuery.data && <CurrencyTicker rates={ratesQuery.data} />}
+      <div className="flex flex-1 flex-col sm:flex-row">
+        <LoginPanel brand={brand} />
+        <div className="relative flex flex-1 items-center justify-center bg-bg px-6 py-10">
+          <LanguageSwitcher
+            className="absolute right-4 top-4"
+            onChange={(next) => void setLocale(next)}
+          />
+          <div className="w-full max-w-[380px]">
+            {mode === 'login' && (
+              <>
+                <h1 className="text-center text-2xl font-semibold text-ink">
+                  {t('login.welcome')}
+                </h1>
+                <p className="mt-1 text-center text-sm text-ink-muted">
+                  {t('login.subtitle')}
+                </p>
+              </>
             )}
-          </div>
-          <button
-            type="button"
-            onClick={() => setMode(mode === 'login' ? 'forgot' : 'login')}
-            className="mt-4 text-sm text-ink-muted underline-offset-2 hover:text-ink hover:underline"
-          >
-            {mode === 'login' ? t('login.forgot') : t('login.backToLogin')}
-          </button>
+            <div className="mt-6">
+              {mode === 'login' ? (
+                <LoginForm onLoginSuccess={onLoginSuccess} />
+              ) : (
+                <ForgotPasswordForm />
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMode(mode === 'login' ? 'forgot' : 'login')}
+              className="mt-4 text-sm text-ink-muted underline-offset-2 hover:text-ink hover:underline"
+            >
+              {mode === 'login' ? t('login.forgot') : t('login.backToLogin')}
+            </button>
 
-          <div className="mt-10 flex flex-col items-center gap-2">
-            <span className="text-xs uppercase tracking-wide text-ink-muted">
-              {t('login.poweredBy')}
-            </span>
-            <div className="flex items-center gap-4">
-              <img src="/assets/logo-nexora.png" alt="Nexora" className="h-6" />
-              <img
-                src="/assets/logo-iriz.jpeg"
-                alt="Iriz Soluções em T.I."
-                className="h-8 mix-blend-multiply"
-              />
+            <div className="mt-10 flex flex-col items-center gap-2">
+              <span className="text-xs uppercase tracking-wide text-ink-muted">
+                {t('login.poweredBy')}
+              </span>
+              <div className="flex items-center gap-4">
+                <img src="/assets/logo-nexora.png" alt="Nexora" className="h-6" />
+                <img
+                  src="/assets/logo-iriz.jpeg"
+                  alt="Iriz Soluções em T.I."
+                  className="h-8 mix-blend-multiply"
+                />
+              </div>
             </div>
           </div>
         </div>

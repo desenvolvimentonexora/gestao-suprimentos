@@ -362,6 +362,46 @@ export type Database = {
           },
         ]
       }
+      exchange_rates: {
+        Row: {
+          base_currency: string
+          created_at: string
+          fetched_at: string
+          id: string
+          previous_rate: number | null
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_currency: string
+          created_at?: string
+          fetched_at?: string
+          id?: string
+          previous_rate?: number | null
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source?: string
+          updated_at?: string
+        }
+        Update: {
+          base_currency?: string
+          created_at?: string
+          fetched_at?: string
+          id?: string
+          previous_rate?: number | null
+          quote_currency?: string
+          rate?: number
+          rate_date?: string
+          source?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       import_mappings: {
         Row: {
           column_mapping: NonNullable<Json>

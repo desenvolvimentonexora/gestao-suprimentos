@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components'
 import { useSettings } from '../../core/config'
+import { useExchangeRates } from '../../core/currency'
+import { CurrencySection } from './CurrencySection'
 import { DefaultLanguageSection } from './DefaultLanguageSection'
 import { IdentitySection } from './IdentitySection'
 import { InviteUserModal } from './InviteUserModal'
@@ -38,6 +40,7 @@ export function AdminPage({ tenantId }: AdminPageProps) {
   const [inviteOpen, setInviteOpen] = useState(false)
 
   const settingsQuery = useSettings(tenantId)
+  const ratesQuery = useExchangeRates()
   const rolesQuery = useRoles()
   const usersQuery = useAdminUsers()
 
@@ -100,6 +103,13 @@ export function AdminPage({ tenantId }: AdminPageProps) {
 
             {tab === 'vocabulario' && (
               <>
+                <CurrencySection
+                  currency={settings.currency}
+                  rates={ratesQuery.data ?? []}
+                  onSave={(currency) => updateSettings.mutate({ currency })}
+                  isSaving={updateSettings.isPending}
+                />
+                <div className="mt-4" />
                 <DefaultLanguageSection
                   defaultLocale={settings.default_locale}
                   onSave={(locale) => updateSettings.mutate({ default_locale: locale })}
