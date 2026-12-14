@@ -70,5 +70,16 @@
   },
   "identity": {
     "currentLogo": "Logo atual"
+  },
+  "currencySection": {
+    "title": "Moeda de exibição",
+    "help": "Os valores continuam gravados em reais; esta moeda define como aparecem, convertidos pela cotação do dia (Banco Central Europeu, atualizada uma vez por dia útil).",
+    "label": "Moeda do cliente",
+    "save": "Salvar moeda",
+    "rate": "{{pair}}: {{rate}} (cotação de {{date}})",
+    "noRates": "Sem cotação disponível no momento. Os valores serão exibidos em reais.",
+    "BRL": "Real (BRL)",
+    "EUR": "Euro (EUR)",
+    "USD": "Dólar americano (USD)"
   }
 }

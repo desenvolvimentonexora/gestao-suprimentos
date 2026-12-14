@@ -19,6 +19,8 @@ import {
 import { useSettings, type Brand } from '../core/config'
 import { applyTheme } from '../core/theme'
 import { isLocale, resolveLocale, setLocale, setTenantDefaultLocale } from '../core/i18n'
+import { useExchangeRates } from '../core/currency'
+import { configureCurrency } from '../lib/currency'
 import { getTenant } from '../core/tenant'
 import { useUserPermissions } from '../core/permissions'
 import { HomePage } from '../modules/home/HomePage'
@@ -211,6 +213,7 @@ export function AppRoot() {
   const tenant = tenantQuery.data
 
   const settingsQuery = useSettings(tenant?.tenantId)
+  const ratesQuery = useExchangeRates()
 
   useEffect(() => {
     if (settingsQuery.data) applyTheme(settingsQuery.data.theme)
@@ -241,6 +244,10 @@ export function AppRoot() {
       }),
     )
   }, [userLocale, tenantDefaultLocale])
+
+  // Moeda de exibição do tenant (valores gravados em BRL; converte pela cotação). Configurado
+  // no render, antes dos filhos, e idempotente; o redesenho vem da chegada dos dados.
+  configureCurrency(settingsQuery.data?.currency, ratesQuery.data)
 
   const permissionsQuery = useUserPermissions(session?.user.id ?? null)
   const isAdmin = (permissionsQuery.data ?? []).includes('admin.full_access')

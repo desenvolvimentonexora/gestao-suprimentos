@@ -52,5 +52,13 @@
   },
   "placeholder": {
     "underConstruction": "This module is under construction and will arrive in a later phase."
+  },
+  "ticker": {
+    "label": "Exchange rates",
+    "pause": "Pause rates",
+    "play": "Resume rates",
+    "usdBrl": "US Dollar/BRL",
+    "eurBrl": "Euro/BRL",
+    "eurUsd": "Euro/US Dollar"
   }
 }

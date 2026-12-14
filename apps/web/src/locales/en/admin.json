@@ -70,5 +70,16 @@
     "modulosAtivos": "Active modules",
     "escolhaQuaisFerramentasDeSuprimentos": "Choose which Procurement tools appear for this customer's users.",
     "aindaNaoImplementado": "Not implemented yet"
+  },
+  "currencySection": {
+    "title": "Display currency",
+    "help": "Values stay stored in reais; this currency sets how they appear, converted at the day rate (European Central Bank, updated once per business day).",
+    "label": "Customer currency",
+    "save": "Save currency",
+    "rate": "{{pair}}: {{rate}} (rate of {{date}})",
+    "noRates": "No exchange rate available right now. Values will be shown in reais.",
+    "BRL": "Brazilian real (BRL)",
+    "EUR": "Euro (EUR)",
+    "USD": "US dollar (USD)"
   }
 }

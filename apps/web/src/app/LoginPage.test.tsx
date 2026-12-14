@@ -4,6 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LoginPage } from './LoginPage'
 import * as auth from '../core/auth'
 
+const ratesState: { data: unknown } = { data: undefined }
+vi.mock('../core/currency', () => ({ useExchangeRates: () => ratesState }))
+
 vi.mock('../core/auth', () => ({
   signInWithPassword: vi.fn(),
   resetPasswordForEmail: vi.fn(),
@@ -18,8 +21,32 @@ const brand = {
 
 describe('LoginPage', () => {
   beforeEach(() => {
+    ratesState.data = undefined
     vi.mocked(auth.signInWithPassword).mockReset()
     vi.mocked(auth.resetPasswordForEmail).mockReset()
+  })
+
+  it('mostra a faixa de cotações quando há cotação disponível', () => {
+    ratesState.data = [
+      {
+        base_currency: 'USD',
+        quote_currency: 'BRL',
+        rate: 5.7655,
+        previous_rate: 5.74,
+        rate_date: '2026-12-14',
+        fetched_at: '',
+      },
+    ]
+    render(<LoginPage brand={brand} onLoginSuccess={vi.fn()} />)
+    expect(screen.getByRole('region', { name: 'Cotações de câmbio' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pausar cotações' })).toBeInTheDocument()
+  })
+
+  it('não mostra a faixa sem cotação (falha do provedor)', () => {
+    render(<LoginPage brand={brand} onLoginSuccess={vi.fn()} />)
+    expect(
+      screen.queryByRole('region', { name: 'Cotações de câmbio' }),
+    ).not.toBeInTheDocument()
   })
 
   it('mostra a tagline da marca e as boas-vindas', () => {

@@ -69,6 +69,7 @@ export interface UpdateSettingsInput {
   brand?: BrandValues
   vocabulary?: VocabularyByLocale
   default_locale?: 'pt-BR' | 'en' | 'es'
+  currency?: 'BRL' | 'EUR' | 'USD'
   modules?: string[]
 }
 
