@@ -53,12 +53,22 @@ export function useCreateMaterialVariant(tenantId: string) {
       code,
       description,
       unitOfMeasure,
+      translation,
     }: {
       materialId: string
       code: string
       description: string
       unitOfMeasure: string
-    }) => createMaterialVariant(tenantId, materialId, code, description, unitOfMeasure),
+      translation?: { en: string; es: string }
+    }) =>
+      createMaterialVariant(
+        tenantId,
+        materialId,
+        code,
+        description,
+        unitOfMeasure,
+        translation,
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['material-variants'] })
       queryClient.invalidateQueries({ queryKey: ['materials'] })

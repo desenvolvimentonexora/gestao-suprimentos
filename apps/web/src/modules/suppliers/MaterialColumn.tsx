@@ -248,7 +248,7 @@ export function MaterialColumn({
       {translateOpen && (
         <TranslateMaterialsModal
           isOpen
-          materials={materials.filter((m) => selectedIds.includes(m.id))}
+          items={materials.filter((m) => selectedIds.includes(m.id))}
           onClose={() => setTranslateOpen(false)}
           onSuggest={onSuggestTranslations}
           onConfirm={async (rows) => {

@@ -37,6 +37,8 @@ function baseProps() {
     onCreateVariant: vi.fn(),
     isCreating: false,
     onDeleteVariant: vi.fn(),
+    onSuggestTranslations: vi.fn().mockResolvedValue([]),
+    onSaveTranslations: vi.fn().mockResolvedValue(undefined),
     isDeleting: false,
   }
 }

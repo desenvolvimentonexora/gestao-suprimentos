@@ -66,8 +66,13 @@ function toFormShape(values?: SupplierFormValues): FormShape {
 function variantLabel(
   variant: MaterialVariantRow,
   displayMaterial: (name: string) => string,
+  displayDescription: (text: string) => string,
 ) {
-  return [displayMaterial(variant.materialName), variant.code, variant.description]
+  return [
+    displayMaterial(variant.materialName),
+    variant.code,
+    variant.description ? displayDescription(variant.description) : variant.description,
+  ]
     .filter(Boolean)
     .join(' — ')
 }
@@ -230,7 +235,7 @@ export function SupplierFormModal({
                         )
                       }}
                     />
-                    {variantLabel(variant, displayName.material)}
+                    {variantLabel(variant, displayName.material, displayName.description)}
                   </label>
                 ))}
               </div>

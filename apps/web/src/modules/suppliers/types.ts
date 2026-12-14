@@ -48,6 +48,9 @@ export interface MaterialVariantRow {
   code: string | null
   description: string | null
   unitOfMeasure: string | null
+  translate_enabled?: boolean
+  description_i18n?: Record<string, string> | null
+  description_i18n_source?: string | null
 }
 
 export interface SupplierContactRow {

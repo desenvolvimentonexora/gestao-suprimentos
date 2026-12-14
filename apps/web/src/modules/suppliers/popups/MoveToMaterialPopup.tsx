@@ -106,8 +106,14 @@ export function MoveToMaterialPopup({
             >
               {variantsOfSelectedMaterial.map((variant) => (
                 <option key={variant.id} value={variant.id}>
-                  {[variant.code, variant.description].filter(Boolean).join(' — ') ||
-                    displayName.material(variant.materialName)}
+                  {[
+                    variant.code,
+                    variant.description
+                      ? displayName.description(variant.description)
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' — ') || displayName.material(variant.materialName)}
                 </option>
               ))}
             </select>

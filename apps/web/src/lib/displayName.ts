@@ -37,6 +37,28 @@ export function getDisplayName(
   return pick(entity.name_i18n, locale) ?? entity.name
 }
 
+interface TranslatableVariant {
+  description: string | null
+  translate_enabled?: boolean | null
+  description_i18n?: I18nNames
+}
+
+/** Descrição do insumo (variante) para EXIBIÇÃO; `description` segue canônica. Null/vazio volta como está. */
+export function getVariantDisplayDescription(
+  variant: TranslatableVariant,
+  locale: Locale,
+): string | null {
+  if (!variant.description) return variant.description
+  return getDisplayName(
+    {
+      name: variant.description,
+      translate_enabled: variant.translate_enabled,
+      name_i18n: variant.description_i18n,
+    },
+    locale,
+  )
+}
+
 /** Tradução de material guardada com base em um `name` que já foi editado depois. */
 export function isTranslationStale(material: {
   name: string

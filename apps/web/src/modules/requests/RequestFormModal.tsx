@@ -152,9 +152,9 @@ export function RequestFormModal({
                         // variantes com códigos diferentes. Mostrar a
                         // descrição da variante (o insumo específico) evita
                         // opções quase idênticas, diferindo só pelo código.
-                        const label =
-                          material.description ??
-                          displayName.material(material.materialName)
+                        const label = material.description
+                          ? displayName.description(material.description)
+                          : displayName.material(material.materialName)
                         return (
                           <option key={material.id} value={material.id}>
                             {material.code ? `${material.code} · ${label}` : label}

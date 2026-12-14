@@ -2,7 +2,14 @@ import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../components'
-import type { MaterialRow, MaterialVariantRow } from './types'
+import type {
+  MaterialRow,
+  MaterialTranslationSuggestion,
+  MaterialVariantRow,
+} from './types'
+import { TranslateMaterialsModal } from './TranslateMaterialsModal'
+import { Spinner } from '../../components'
+import { isTranslationStale } from '../../lib/displayName'
 import { useTranslation } from 'react-i18next'
 
 export interface InsumosModalProps {
@@ -15,7 +22,14 @@ export interface InsumosModalProps {
     code: string,
     description: string,
     unitOfMeasure: string,
+    translation?: { en: string; es: string },
   ) => void
+  onSuggestTranslations: (
+    items: { id: string; name: string }[],
+  ) => Promise<MaterialTranslationSuggestion[]>
+  onSaveTranslations: (
+    rows: { id: string; name: string; en: string; es: string }[],
+  ) => Promise<void>
   isCreating: boolean
   onDeleteVariant: (variantId: string) => void
   isDeleting: boolean
@@ -29,11 +43,12 @@ function variantLabel(
     unitOfMeasure?: string | null
   },
   displayMaterial: (name: string) => string,
+  displayDescription: (text: string) => string = (text) => text,
 ) {
   const parts = [
     displayMaterial(variant.materialName),
     variant.code,
-    variant.description,
+    variant.description ? displayDescription(variant.description) : variant.description,
   ].filter(Boolean)
   const label = parts.join(' — ')
   return variant.unitOfMeasure ? `${label} (${variant.unitOfMeasure})` : label
@@ -45,6 +60,8 @@ export function InsumosModal({
   materials,
   variants,
   onCreateVariant,
+  onSuggestTranslations,
+  onSaveTranslations,
   isCreating,
   onDeleteVariant,
   isDeleting,
@@ -57,6 +74,32 @@ export function InsumosModal({
   const [code, setCode] = useState('')
   const [description, setDescription] = useState('')
   const [unitOfMeasure, setUnitOfMeasure] = useState('')
+  const [translateEnabled, setTranslateEnabled] = useState(false)
+  const [en, setEn] = useState('')
+  const [es, setEs] = useState('')
+  const [suggesting, setSuggesting] = useState(false)
+  const [suggestError, setSuggestError] = useState<string | null>(null)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [translateOpen, setTranslateOpen] = useState(false)
+
+  async function suggest() {
+    if (!description.trim()) return
+    setSuggesting(true)
+    setSuggestError(null)
+    try {
+      const [result] = await onSuggestTranslations([
+        { id: 'form', name: description.trim() },
+      ])
+      if (result) {
+        setEn(result.en)
+        setEs(result.es)
+      }
+    } catch (e) {
+      setSuggestError(e instanceof Error ? e.message : t('materialTranslation.failed'))
+    } finally {
+      setSuggesting(false)
+    }
+  }
 
   const normalizedSearch = search.trim().toLowerCase()
   const filteredVariants =
@@ -73,6 +116,10 @@ export function InsumosModal({
     setCode('')
     setDescription('')
     setUnitOfMeasure('')
+    setTranslateEnabled(false)
+    setEn('')
+    setEs('')
+    setSuggestError(null)
     setShowNewForm(true)
   }
 
@@ -82,7 +129,15 @@ export function InsumosModal({
 
   function handleCreate() {
     if (!materialId || !code.trim()) return
-    onCreateVariant(materialId, code.trim(), description.trim(), unitOfMeasure.trim())
+    onCreateVariant(
+      materialId,
+      code.trim(),
+      description.trim(),
+      unitOfMeasure.trim(),
+      translateEnabled && description.trim()
+        ? { en: en.trim(), es: es.trim() }
+        : undefined,
+    )
     closeNewForm()
   }
 
@@ -138,6 +193,56 @@ export function InsumosModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
+            <label className="flex items-center gap-2 text-sm text-ink">
+              <input
+                type="checkbox"
+                checked={translateEnabled}
+                disabled={!description.trim()}
+                onChange={(e) => {
+                  setTranslateEnabled(e.target.checked)
+                  if (e.target.checked && !en && !es) void suggest()
+                }}
+              />
+              {t('insumoTranslation.translateThis')}
+            </label>
+            {!description.trim() && (
+              <p className="text-xs text-ink-muted">
+                {t('insumoTranslation.needsDescription')}
+              </p>
+            )}
+            {translateEnabled && description.trim() && (
+              <div className="flex flex-col gap-2">
+                <Input
+                  label={t('materialTranslation.nameEn')}
+                  value={en}
+                  onChange={(e) => setEn(e.target.value)}
+                />
+                <Input
+                  label={t('materialTranslation.nameEs')}
+                  value={es}
+                  onChange={(e) => setEs(e.target.value)}
+                />
+                {suggestError && (
+                  <p role="alert" className="text-xs text-red-700">
+                    {suggestError}
+                  </p>
+                )}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={suggesting}
+                  onClick={() => void suggest()}
+                >
+                  {suggesting ? (
+                    <span className="flex items-center gap-2">
+                      <Spinner /> {t('materialTranslation.suggesting')}
+                    </span>
+                  ) : (
+                    t('materialTranslation.suggest')
+                  )}
+                </Button>
+              </div>
+            )}
             <Input
               label={t('insumosModal.unidade')}
               value={unitOfMeasure}
@@ -158,6 +263,26 @@ export function InsumosModal({
           </div>
         )}
 
+        {selectedIds.length > 0 && (
+          <Button variant="secondary" onClick={() => setTranslateOpen(true)}>
+            {t('insumoTranslation.translateSelected', { count: selectedIds.length })}
+          </Button>
+        )}
+        {translateOpen && (
+          <TranslateMaterialsModal
+            isOpen
+            items={variants
+              .filter((v) => selectedIds.includes(v.id) && v.description)
+              .map((v) => ({ id: v.id, name: v.description as string }))}
+            onClose={() => setTranslateOpen(false)}
+            onSuggest={onSuggestTranslations}
+            onConfirm={async (rows) => {
+              await onSaveTranslations(rows)
+              setSelectedIds([])
+            }}
+          />
+        )}
+
         <div className="flex max-h-80 flex-col divide-y divide-line overflow-y-auto">
           {filteredVariants.length === 0 ? (
             <p className="py-4 text-sm text-ink-muted">
@@ -169,13 +294,42 @@ export function InsumosModal({
                 key={variant.id}
                 className="flex items-center justify-between gap-2 py-2"
               >
-                <span className="text-sm text-ink">
-                  {variantLabel(variant, displayName.material)}
+                <input
+                  type="checkbox"
+                  aria-label={t('insumoTranslation.selectInsumo', {
+                    name: variantLabel(variant, (name) => name),
+                  })}
+                  disabled={!variant.description}
+                  checked={selectedIds.includes(variant.id)}
+                  onChange={(e) =>
+                    setSelectedIds((current) =>
+                      e.target.checked
+                        ? [...current, variant.id]
+                        : current.filter((id) => id !== variant.id),
+                    )
+                  }
+                />
+                <span className="flex-1 text-sm text-ink">
+                  {variantLabel(variant, displayName.material, displayName.description)}
                 </span>
+                {variant.translate_enabled &&
+                  isTranslationStale({
+                    name: variant.description ?? '',
+                    translate_enabled: variant.translate_enabled,
+                    name_i18n_source: variant.description_i18n_source,
+                  }) && (
+                    <span className="shrink-0 text-xs text-amber-700">
+                      {t('insumoTranslation.stale')}
+                    </span>
+                  )}
                 <button
                   type="button"
                   aria-label={t('insumosModal.deleteItem', {
-                    name: variantLabel(variant, displayName.material),
+                    name: variantLabel(
+                      variant,
+                      displayName.material,
+                      displayName.description,
+                    ),
                   })}
                   onClick={() => onDeleteVariant(variant.id)}
                   disabled={isDeleting}
