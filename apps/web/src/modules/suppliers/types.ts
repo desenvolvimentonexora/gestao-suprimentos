@@ -51,6 +51,8 @@ export interface MaterialVariantRow {
   translate_enabled?: boolean
   description_i18n?: Record<string, string> | null
   description_i18n_source?: string | null
+  /** Peso por unidade, sempre em kg (a exibição converte para lb em inglês). */
+  weight_kg?: number | null
 }
 
 export interface SupplierContactRow {

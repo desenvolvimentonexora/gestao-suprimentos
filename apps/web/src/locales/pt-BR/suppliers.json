@@ -220,5 +220,10 @@
     "stale": "Tradução desatualizada",
     "selectInsumo": "Selecionar {{name}}",
     "translateSelected": "Traduzir selecionados ({{count}})"
+  },
+  "insumoWeight": {
+    "label": "Peso por unidade ({{unit}})",
+    "invalid": "Informe um peso válido (maior ou igual a zero).",
+    "inline": "Peso: {{weight}}"
   }
 }

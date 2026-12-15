@@ -137,6 +137,7 @@ export function InsumosModal({
       translateEnabled && description.trim()
         ? { en: en.trim(), es: es.trim() }
         : undefined,
+      parsedWeight === null ? null : displayValueToKg(parsedWeight, locale),
     )
     closeNewForm()
   }
