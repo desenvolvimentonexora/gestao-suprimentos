@@ -9,7 +9,9 @@ import type {
 } from './types'
 import { TranslateMaterialsModal } from './TranslateMaterialsModal'
 import { Spinner } from '../../components'
+import { useLocale } from '../../core/i18n'
 import { isTranslationStale } from '../../lib/displayName'
+import { displayValueToKg, formatWeight, getWeightUnit } from '../../lib/weight'
 import { useTranslation } from 'react-i18next'
 
 export interface InsumosModalProps {
@@ -23,6 +25,7 @@ export interface InsumosModalProps {
     description: string,
     unitOfMeasure: string,
     translation?: { en: string; es: string },
+    weightKg?: number | null,
   ) => void
   onSuggestTranslations: (
     items: { id: string; name: string }[],
@@ -68,12 +71,14 @@ export function InsumosModal({
 }: InsumosModalProps) {
   const { t } = useTranslation('suppliers')
   const displayName = useDisplayNames()
+  const locale = useLocale()
   const [search, setSearch] = useState('')
   const [showNewForm, setShowNewForm] = useState(false)
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
   const [code, setCode] = useState('')
   const [description, setDescription] = useState('')
   const [unitOfMeasure, setUnitOfMeasure] = useState('')
+  const [weight, setWeight] = useState('')
   const [translateEnabled, setTranslateEnabled] = useState(false)
   const [en, setEn] = useState('')
   const [es, setEs] = useState('')
@@ -116,6 +121,7 @@ export function InsumosModal({
     setCode('')
     setDescription('')
     setUnitOfMeasure('')
+    setWeight('')
     setTranslateEnabled(false)
     setEn('')
     setEs('')
@@ -127,8 +133,13 @@ export function InsumosModal({
     setShowNewForm(false)
   }
 
+  const weightUnit = getWeightUnit(locale)
+  const parsedWeight = weight.trim() === '' ? null : Number(weight.replace(',', '.'))
+  const weightInvalid =
+    parsedWeight !== null && (!Number.isFinite(parsedWeight) || parsedWeight < 0)
+
   function handleCreate() {
-    if (!materialId || !code.trim()) return
+    if (!materialId || !code.trim() || weightInvalid) return
     onCreateVariant(
       materialId,
       code.trim(),
@@ -249,11 +260,18 @@ export function InsumosModal({
               value={unitOfMeasure}
               onChange={(e) => setUnitOfMeasure(e.target.value)}
             />
+            <Input
+              label={t('insumoWeight.label', { unit: weightUnit })}
+              inputMode="decimal"
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              error={weightInvalid ? t('insumoWeight.invalid') : undefined}
+            />
             <div className="flex gap-2">
               <Button
                 type="button"
                 onClick={handleCreate}
-                disabled={!materialId || !code.trim() || isCreating}
+                disabled={!materialId || !code.trim() || weightInvalid || isCreating}
               >
                 {t('insumosModal.adicionarInsumo')}
               </Button>
@@ -312,6 +330,13 @@ export function InsumosModal({
                 />
                 <span className="flex-1 text-sm text-ink">
                   {variantLabel(variant, displayName.material, displayName.description)}
+                  {variant.weight_kg != null && (
+                    <span className="ml-2 text-xs text-ink-muted">
+                      {t('insumoWeight.inline', {
+                        weight: formatWeight(variant.weight_kg, locale),
+                      })}
+                    </span>
+                  )}
                 </span>
                 {variant.translate_enabled &&
                   isTranslationStale({
