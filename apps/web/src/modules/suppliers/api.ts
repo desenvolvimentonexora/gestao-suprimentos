@@ -130,7 +130,7 @@ export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
   const { data, error } = await supabase
     .from('material_variants')
     .select(
-      'id, material_id, code, description, unit_of_measure, translate_enabled, description_i18n, description_i18n_source, materials(name)',
+      'id, material_id, code, description, unit_of_measure, translate_enabled, description_i18n, description_i18n_source, weight_kg, materials(name)',
     )
     .is('deleted_at', null)
     .order('code')
@@ -147,6 +147,7 @@ export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
     translate_enabled: row.translate_enabled,
     description_i18n: row.description_i18n as Record<string, string> | null,
     description_i18n_source: row.description_i18n_source,
+    weight_kg: row.weight_kg,
   }))
 }
 
@@ -174,6 +175,7 @@ export async function createMaterialVariant(
   description: string,
   unitOfMeasure: string,
   translation?: { en: string; es: string },
+  weightKg?: number | null,
 ): Promise<MaterialVariantRow> {
   const { data, error } = await supabase
     .from('material_variants')
@@ -183,6 +185,7 @@ export async function createMaterialVariant(
       code: code || null,
       description: description || null,
       unit_of_measure: unitOfMeasure || null,
+      weight_kg: weightKg ?? null,
       ...(translation && description
         ? {
             translate_enabled: true,

@@ -311,13 +311,21 @@ export function AgendaFornecedoresPage({
         onClose={() => setInsumosOpen(false)}
         materials={materialsQuery.data ?? []}
         variants={materialVariantsQuery.data ?? []}
-        onCreateVariant={(materialId, code, description, unitOfMeasure, translation) =>
+        onCreateVariant={(
+          materialId,
+          code,
+          description,
+          unitOfMeasure,
+          translation,
+          weightKg,
+        ) =>
           createMaterialVariant.mutate({
             materialId,
             code,
             description,
             unitOfMeasure,
             translation,
+            weightKg,
           })
         }
         onSuggestTranslations={translateMaterials}

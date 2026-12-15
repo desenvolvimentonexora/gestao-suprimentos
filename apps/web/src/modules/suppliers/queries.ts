@@ -54,12 +54,14 @@ export function useCreateMaterialVariant(tenantId: string) {
       description,
       unitOfMeasure,
       translation,
+      weightKg,
     }: {
       materialId: string
       code: string
       description: string
       unitOfMeasure: string
       translation?: { en: string; es: string }
+      weightKg?: number | null
     }) =>
       createMaterialVariant(
         tenantId,
@@ -68,6 +70,7 @@ export function useCreateMaterialVariant(tenantId: string) {
         description,
         unitOfMeasure,
         translation,
+        weightKg,
       ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['material-variants'] })

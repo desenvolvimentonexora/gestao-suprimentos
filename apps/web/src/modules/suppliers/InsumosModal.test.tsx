@@ -82,7 +82,43 @@ describe('InsumosModal', () => {
       'rosca fina',
       'un',
       undefined,
+      null,
     )
+  })
+
+  it('grava o peso em kg e mostra a unidade do idioma no rótulo', async () => {
+    const onCreateVariant = vi.fn()
+    render(<InsumosModal {...baseProps()} onCreateVariant={onCreateVariant} />)
+
+    await userEvent.click(screen.getByRole('button', { name: '+ Novo insumo' }))
+    await userEvent.type(screen.getByLabelText('Código'), '1/2')
+    await userEvent.type(screen.getByLabelText('Peso por unidade (kg)'), '12,5')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar insumo' }))
+
+    expect(onCreateVariant).toHaveBeenCalledWith(
+      expect.any(String),
+      '1/2',
+      '',
+      '',
+      undefined,
+      12.5,
+    )
+  })
+
+  it('mostra o peso do insumo na lista', () => {
+    const variants = [
+      {
+        id: 'v9',
+        materialId: 'm1',
+        materialName: 'Cimento',
+        code: 'C1',
+        description: null,
+        unitOfMeasure: null,
+        weight_kg: 50,
+      },
+    ]
+    render(<InsumosModal {...baseProps()} variants={variants} />)
+    expect(screen.getByText(/Peso: 50 kg/)).toBeInTheDocument()
   })
 
   it('cancela o formulário de novo insumo sem chamar onCreateVariant', async () => {

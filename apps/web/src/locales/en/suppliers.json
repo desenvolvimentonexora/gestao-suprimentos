@@ -220,5 +220,10 @@
     "stale": "Outdated translation",
     "selectInsumo": "Select {{name}}",
     "translateSelected": "Translate selected ({{count}})"
+  },
+  "insumoWeight": {
+    "label": "Weight per unit ({{unit}})",
+    "invalid": "Enter a valid weight (zero or more).",
+    "inline": "Weight: {{weight}}"
   }
 }

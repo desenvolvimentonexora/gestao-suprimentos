@@ -453,6 +453,7 @@ export type Database = {
           translate_enabled: boolean
           unit_of_measure: string | null
           updated_at: string
+          weight_kg: number | null
         }
         ComputedFields: never
         Insert: {
@@ -469,6 +470,7 @@ export type Database = {
           translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
+          weight_kg?: number | null
         }
         Update: {
           code?: string | null
@@ -484,6 +486,7 @@ export type Database = {
           translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
+          weight_kg?: number | null
         }
         Relationships: [
           {
