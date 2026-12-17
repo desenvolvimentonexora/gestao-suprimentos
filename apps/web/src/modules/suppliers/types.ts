@@ -53,6 +53,11 @@ export interface MaterialVariantRow {
   description_i18n_source?: string | null
   /** Peso por unidade, sempre em kg (a exibição converte para lb em inglês). */
   weight_kg?: number | null
+  /** Dimensões em mm (a exibição converte para polegadas em inglês). */
+  length_mm?: number | null
+  width_mm?: number | null
+  height_mm?: number | null
+  diameter_mm?: number | null
 }
 
 export interface SupplierContactRow {

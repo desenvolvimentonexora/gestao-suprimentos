@@ -318,6 +318,7 @@ export function AgendaFornecedoresPage({
           unitOfMeasure,
           translation,
           weightKg,
+          dimensions,
         ) =>
           createMaterialVariant.mutate({
             materialId,
@@ -326,6 +327,7 @@ export function AgendaFornecedoresPage({
             unitOfMeasure,
             translation,
             weightKg,
+            dimensions,
           })
         }
         onSuggestTranslations={translateMaterials}

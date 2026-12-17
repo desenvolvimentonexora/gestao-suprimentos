@@ -83,6 +83,7 @@ describe('InsumosModal', () => {
       'un',
       undefined,
       null,
+      { length_mm: null, width_mm: null, height_mm: null, diameter_mm: null },
     )
   })
 
@@ -102,7 +103,46 @@ describe('InsumosModal', () => {
       '',
       undefined,
       12.5,
+      { length_mm: null, width_mm: null, height_mm: null, diameter_mm: null },
     )
+  })
+
+  it('grava as dimensões em mm e mostra na lista', async () => {
+    const onCreateVariant = vi.fn()
+    render(<InsumosModal {...baseProps()} onCreateVariant={onCreateVariant} />)
+
+    await userEvent.click(screen.getByRole('button', { name: '+ Novo insumo' }))
+    await userEvent.type(screen.getByLabelText('Código'), 'V10')
+    await userEvent.type(screen.getByLabelText('Comprimento'), '6000')
+    await userEvent.type(screen.getByLabelText('Diâmetro'), '12,5')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar insumo' }))
+
+    expect(onCreateVariant).toHaveBeenCalledWith(
+      expect.any(String),
+      'V10',
+      '',
+      '',
+      undefined,
+      null,
+      { length_mm: 6000, width_mm: null, height_mm: null, diameter_mm: 12.5 },
+    )
+  })
+
+  it('mostra as dimensões do insumo na lista', () => {
+    const variants = [
+      {
+        id: 'v8',
+        materialId: 'm1',
+        materialName: 'Vergalhão',
+        code: 'V1',
+        description: null,
+        unitOfMeasure: null,
+        length_mm: 6000,
+        diameter_mm: 10,
+      },
+    ]
+    render(<InsumosModal {...baseProps()} variants={variants} />)
+    expect(screen.getByText(/C 6\.000 mm × Ø 10 mm/)).toBeInTheDocument()
   })
 
   it('mostra o peso do insumo na lista', () => {

@@ -11,6 +11,14 @@ import { TranslateMaterialsModal } from './TranslateMaterialsModal'
 import { Spinner } from '../../components'
 import { useLocale } from '../../core/i18n'
 import { isTranslationStale } from '../../lib/displayName'
+import {
+  DIMENSION_KEYS,
+  displayValueToMm,
+  formatDimensions,
+  getLengthUnit,
+  type DimensionKey,
+  type Dimensions,
+} from '../../lib/length'
 import { displayValueToKg, formatWeight, getWeightUnit } from '../../lib/weight'
 import { useTranslation } from 'react-i18next'
 
@@ -26,6 +34,7 @@ export interface InsumosModalProps {
     unitOfMeasure: string,
     translation?: { en: string; es: string },
     weightKg?: number | null,
+    dimensions?: Dimensions,
   ) => void
   onSuggestTranslations: (
     items: { id: string; name: string }[],
@@ -36,6 +45,17 @@ export interface InsumosModalProps {
   isCreating: boolean
   onDeleteVariant: (variantId: string) => void
   isDeleting: boolean
+}
+
+const EMPTY_DIMS: Record<DimensionKey, string> = {
+  length_mm: '',
+  width_mm: '',
+  height_mm: '',
+  diameter_mm: '',
+}
+
+function parseDecimal(raw: string): number | null {
+  return raw.trim() === '' ? null : Number(raw.replace(',', '.'))
 }
 
 function variantLabel(
@@ -79,6 +99,7 @@ export function InsumosModal({
   const [description, setDescription] = useState('')
   const [unitOfMeasure, setUnitOfMeasure] = useState('')
   const [weight, setWeight] = useState('')
+  const [dims, setDims] = useState<Record<DimensionKey, string>>(EMPTY_DIMS)
   const [translateEnabled, setTranslateEnabled] = useState(false)
   const [en, setEn] = useState('')
   const [es, setEs] = useState('')
@@ -122,6 +143,7 @@ export function InsumosModal({
     setDescription('')
     setUnitOfMeasure('')
     setWeight('')
+    setDims(EMPTY_DIMS)
     setTranslateEnabled(false)
     setEn('')
     setEs('')
@@ -138,8 +160,20 @@ export function InsumosModal({
   const weightInvalid =
     parsedWeight !== null && (!Number.isFinite(parsedWeight) || parsedWeight < 0)
 
+  const lengthUnit = getLengthUnit(locale)
+  const dimensionLabels = {
+    length_mm: t('insumoDimensions.short.length_mm'),
+    width_mm: t('insumoDimensions.short.width_mm'),
+    height_mm: t('insumoDimensions.short.height_mm'),
+    diameter_mm: t('insumoDimensions.short.diameter_mm'),
+  }
+  const parsedDims = DIMENSION_KEYS.map((k) => [k, parseDecimal(dims[k])] as const)
+  const dimsInvalid = parsedDims.some(
+    ([, v]) => v !== null && (!Number.isFinite(v) || v < 0),
+  )
+
   function handleCreate() {
-    if (!materialId || !code.trim() || weightInvalid) return
+    if (!materialId || !code.trim() || weightInvalid || dimsInvalid) return
     onCreateVariant(
       materialId,
       code.trim(),
@@ -149,6 +183,9 @@ export function InsumosModal({
         ? { en: en.trim(), es: es.trim() }
         : undefined,
       parsedWeight === null ? null : displayValueToKg(parsedWeight, locale),
+      Object.fromEntries(
+        parsedDims.map(([k, v]) => [k, v === null ? null : displayValueToMm(v, locale)]),
+      ) as Dimensions,
     )
     closeNewForm()
   }
@@ -267,11 +304,36 @@ export function InsumosModal({
               onChange={(e) => setWeight(e.target.value)}
               error={weightInvalid ? t('insumoWeight.invalid') : undefined}
             />
+            <fieldset className="grid grid-cols-2 gap-2">
+              <legend className="mb-1 text-sm font-medium text-ink">
+                {t('insumoDimensions.legend', { unit: lengthUnit })}
+              </legend>
+              {DIMENSION_KEYS.map((k) => (
+                <Input
+                  key={k}
+                  label={t(`insumoDimensions.${k}`)}
+                  inputMode="decimal"
+                  value={dims[k]}
+                  onChange={(e) => setDims((prev) => ({ ...prev, [k]: e.target.value }))}
+                />
+              ))}
+            </fieldset>
+            {dimsInvalid && (
+              <p role="alert" className="text-sm text-status-atrasado">
+                {t('insumoDimensions.invalid')}
+              </p>
+            )}
             <div className="flex gap-2">
               <Button
                 type="button"
                 onClick={handleCreate}
-                disabled={!materialId || !code.trim() || weightInvalid || isCreating}
+                disabled={
+                  !materialId ||
+                  !code.trim() ||
+                  weightInvalid ||
+                  dimsInvalid ||
+                  isCreating
+                }
               >
                 {t('insumosModal.adicionarInsumo')}
               </Button>
@@ -330,6 +392,11 @@ export function InsumosModal({
                 />
                 <span className="flex-1 text-sm text-ink">
                   {variantLabel(variant, displayName.material, displayName.description)}
+                  {formatDimensions(variant, dimensionLabels, locale) && (
+                    <span className="ml-2 text-xs text-ink-muted">
+                      {formatDimensions(variant, dimensionLabels, locale)}
+                    </span>
+                  )}
                   {variant.weight_kg != null && (
                     <span className="ml-2 text-xs text-ink-muted">
                       {t('insumoWeight.inline', {

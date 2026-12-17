@@ -4,6 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
+import type { Dimensions } from '../../lib/length'
 import {
   createMaterial,
   createMaterialVariant,
@@ -55,6 +56,7 @@ export function useCreateMaterialVariant(tenantId: string) {
       unitOfMeasure,
       translation,
       weightKg,
+      dimensions,
     }: {
       materialId: string
       code: string
@@ -62,6 +64,7 @@ export function useCreateMaterialVariant(tenantId: string) {
       unitOfMeasure: string
       translation?: { en: string; es: string }
       weightKg?: number | null
+      dimensions?: Dimensions
     }) =>
       createMaterialVariant(
         tenantId,
@@ -71,6 +74,7 @@ export function useCreateMaterialVariant(tenantId: string) {
         unitOfMeasure,
         translation,
         weightKg,
+        dimensions,
       ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['material-variants'] })

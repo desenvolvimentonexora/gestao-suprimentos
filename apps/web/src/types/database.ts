@@ -447,13 +447,17 @@ export type Database = {
           description: string | null
           description_i18n: Json | null
           description_i18n_source: string | null
+          diameter_mm: number | null
+          height_mm: number | null
           id: string
+          length_mm: number | null
           material_id: string
           tenant_id: string
           translate_enabled: boolean
           unit_of_measure: string | null
           updated_at: string
           weight_kg: number | null
+          width_mm: number | null
         }
         ComputedFields: never
         Insert: {
@@ -464,13 +468,17 @@ export type Database = {
           description?: string | null
           description_i18n?: Json | null
           description_i18n_source?: string | null
+          diameter_mm?: number | null
+          height_mm?: number | null
           id?: string
+          length_mm?: number | null
           material_id: string
           tenant_id: string
           translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
           weight_kg?: number | null
+          width_mm?: number | null
         }
         Update: {
           code?: string | null
@@ -480,13 +488,17 @@ export type Database = {
           description?: string | null
           description_i18n?: Json | null
           description_i18n_source?: string | null
+          diameter_mm?: number | null
+          height_mm?: number | null
           id?: string
+          length_mm?: number | null
           material_id?: string
           tenant_id?: string
           translate_enabled?: boolean
           unit_of_measure?: string | null
           updated_at?: string
           weight_kg?: number | null
+          width_mm?: number | null
         }
         Relationships: [
           {

@@ -225,5 +225,19 @@
     "label": "Peso por unidade ({{unit}})",
     "invalid": "Informe um peso válido (maior ou igual a zero).",
     "inline": "Peso: {{weight}}"
+  },
+  "insumoDimensions": {
+    "legend": "Dimensões ({{unit}})",
+    "length_mm": "Comprimento",
+    "width_mm": "Largura",
+    "height_mm": "Altura / espessura",
+    "diameter_mm": "Diâmetro",
+    "invalid": "Informe dimensões válidas (maiores ou iguais a zero).",
+    "short": {
+      "length_mm": "C",
+      "width_mm": "L",
+      "height_mm": "A",
+      "diameter_mm": "Ø"
+    }
   }
 }
