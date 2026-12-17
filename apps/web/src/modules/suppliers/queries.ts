@@ -57,6 +57,7 @@ export function useCreateMaterialVariant(tenantId: string) {
       translation,
       weightKg,
       dimensions,
+      areaM2,
     }: {
       materialId: string
       code: string
@@ -65,6 +66,7 @@ export function useCreateMaterialVariant(tenantId: string) {
       translation?: { en: string; es: string }
       weightKg?: number | null
       dimensions?: Dimensions
+      areaM2?: number | null
     }) =>
       createMaterialVariant(
         tenantId,
@@ -75,6 +77,7 @@ export function useCreateMaterialVariant(tenantId: string) {
         translation,
         weightKg,
         dimensions,
+        areaM2,
       ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['material-variants'] })

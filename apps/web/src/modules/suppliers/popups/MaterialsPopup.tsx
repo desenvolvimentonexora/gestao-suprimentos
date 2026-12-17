@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../../core/materials'
+import { displayUnitLabel } from '../../../lib/measureUnit'
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../../components'
@@ -237,7 +238,7 @@ export function MaterialsPopup({
                         />
                       </td>
                       <td className="py-1.5 pr-2 text-ink-muted">
-                        {link.unitOfMeasure ?? '—'}
+                        {displayUnitLabel(link.unitOfMeasure) ?? '—'}
                       </td>
                       <td className="py-1.5 pr-2">
                         <input

@@ -239,5 +239,10 @@
       "height_mm": "H",
       "diameter_mm": "Ø"
     }
+  },
+  "insumoArea": {
+    "label": "Área por unidad ({{unit}})",
+    "invalid": "Ingrese un área válida (cero o más).",
+    "inline": "Área: {{area}}"
   }
 }

@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../core/materials'
+import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
 import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { formatItemReference } from './formatItemReference'
 import type { RequestItemRow } from './types'
@@ -84,8 +85,10 @@ export function RequestItemsTable({
               </td>
               <td className="px-3 py-2">{item.statusCode ?? '—'}</td>
               <td className="px-3 py-2">{item.materialDescription ?? '—'}</td>
-              <td className="px-3 py-2">{item.unitOfMeasure ?? '—'}</td>
-              <td className="px-3 py-2">{item.quantity}</td>
+              <td className="px-3 py-2">{displayUnitLabel(item.unitOfMeasure) ?? '—'}</td>
+              <td className="px-3 py-2">
+                {formatDisplayQuantity(item.quantity, item.unitOfMeasure)}
+              </td>
               <td className="px-3 py-2">{formatItemReference(displayNumber, index)}</td>
               <td className="px-3 py-2">{neededBy ? formatDateOnly(neededBy) : '—'}</td>
               <td className="px-3 py-2">{formatDate(createdAt)}</td>

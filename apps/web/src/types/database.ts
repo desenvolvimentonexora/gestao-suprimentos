@@ -440,6 +440,7 @@ export type Database = {
       }
       material_variants: {
         Row: {
+          area_m2: number | null
           code: string | null
           created_at: string
           created_by: string | null
@@ -461,6 +462,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          area_m2?: number | null
           code?: string | null
           created_at?: string
           created_by?: string | null
@@ -481,6 +483,7 @@ export type Database = {
           width_mm?: number | null
         }
         Update: {
+          area_m2?: number | null
           code?: string | null
           created_at?: string
           created_by?: string | null

@@ -11,6 +11,7 @@ import { TranslateMaterialsModal } from './TranslateMaterialsModal'
 import { Spinner } from '../../components'
 import { useLocale } from '../../core/i18n'
 import { isTranslationStale } from '../../lib/displayName'
+import { displayValueToM2, formatArea, getAreaUnit } from '../../lib/area'
 import {
   DIMENSION_KEYS,
   displayValueToMm,
@@ -35,6 +36,7 @@ export interface InsumosModalProps {
     translation?: { en: string; es: string },
     weightKg?: number | null,
     dimensions?: Dimensions,
+    areaM2?: number | null,
   ) => void
   onSuggestTranslations: (
     items: { id: string; name: string }[],
@@ -99,6 +101,7 @@ export function InsumosModal({
   const [description, setDescription] = useState('')
   const [unitOfMeasure, setUnitOfMeasure] = useState('')
   const [weight, setWeight] = useState('')
+  const [area, setArea] = useState('')
   const [dims, setDims] = useState<Record<DimensionKey, string>>(EMPTY_DIMS)
   const [translateEnabled, setTranslateEnabled] = useState(false)
   const [en, setEn] = useState('')
@@ -143,6 +146,7 @@ export function InsumosModal({
     setDescription('')
     setUnitOfMeasure('')
     setWeight('')
+    setArea('')
     setDims(EMPTY_DIMS)
     setTranslateEnabled(false)
     setEn('')
@@ -160,6 +164,10 @@ export function InsumosModal({
   const weightInvalid =
     parsedWeight !== null && (!Number.isFinite(parsedWeight) || parsedWeight < 0)
 
+  const areaUnit = getAreaUnit(locale)
+  const parsedArea = parseDecimal(area)
+  const areaInvalid =
+    parsedArea !== null && (!Number.isFinite(parsedArea) || parsedArea < 0)
   const lengthUnit = getLengthUnit(locale)
   const dimensionLabels = {
     length_mm: t('insumoDimensions.short.length_mm'),
@@ -173,7 +181,7 @@ export function InsumosModal({
   )
 
   function handleCreate() {
-    if (!materialId || !code.trim() || weightInvalid || dimsInvalid) return
+    if (!materialId || !code.trim() || weightInvalid || dimsInvalid || areaInvalid) return
     onCreateVariant(
       materialId,
       code.trim(),
@@ -186,6 +194,7 @@ export function InsumosModal({
       Object.fromEntries(
         parsedDims.map(([k, v]) => [k, v === null ? null : displayValueToMm(v, locale)]),
       ) as Dimensions,
+      parsedArea === null ? null : displayValueToM2(parsedArea, locale),
     )
     closeNewForm()
   }
@@ -304,6 +313,13 @@ export function InsumosModal({
               onChange={(e) => setWeight(e.target.value)}
               error={weightInvalid ? t('insumoWeight.invalid') : undefined}
             />
+            <Input
+              label={t('insumoArea.label', { unit: areaUnit })}
+              inputMode="decimal"
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
+              error={areaInvalid ? t('insumoArea.invalid') : undefined}
+            />
             <fieldset className="grid grid-cols-2 gap-2">
               <legend className="mb-1 text-sm font-medium text-ink">
                 {t('insumoDimensions.legend', { unit: lengthUnit })}
@@ -332,6 +348,7 @@ export function InsumosModal({
                   !code.trim() ||
                   weightInvalid ||
                   dimsInvalid ||
+                  areaInvalid ||
                   isCreating
                 }
               >
@@ -395,6 +412,13 @@ export function InsumosModal({
                   {formatDimensions(variant, dimensionLabels, locale) && (
                     <span className="ml-2 text-xs text-ink-muted">
                       {formatDimensions(variant, dimensionLabels, locale)}
+                    </span>
+                  )}
+                  {variant.area_m2 != null && (
+                    <span className="ml-2 text-xs text-ink-muted">
+                      {t('insumoArea.inline', {
+                        area: formatArea(variant.area_m2, locale),
+                      })}
                     </span>
                   )}
                   {variant.weight_kg != null && (

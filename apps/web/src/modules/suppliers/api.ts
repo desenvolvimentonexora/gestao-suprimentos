@@ -131,7 +131,7 @@ export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
   const { data, error } = await supabase
     .from('material_variants')
     .select(
-      'id, material_id, code, description, unit_of_measure, translate_enabled, description_i18n, description_i18n_source, weight_kg, length_mm, width_mm, height_mm, diameter_mm, materials(name)',
+      'id, material_id, code, description, unit_of_measure, translate_enabled, description_i18n, description_i18n_source, weight_kg, area_m2, length_mm, width_mm, height_mm, diameter_mm, materials(name)',
     )
     .is('deleted_at', null)
     .order('code')
@@ -149,6 +149,7 @@ export async function fetchMaterialVariants(): Promise<MaterialVariantRow[]> {
     description_i18n: row.description_i18n as Record<string, string> | null,
     description_i18n_source: row.description_i18n_source,
     weight_kg: row.weight_kg,
+    area_m2: row.area_m2,
     length_mm: row.length_mm,
     width_mm: row.width_mm,
     height_mm: row.height_mm,
@@ -182,6 +183,7 @@ export async function createMaterialVariant(
   translation?: { en: string; es: string },
   weightKg?: number | null,
   dimensions?: Dimensions,
+  areaM2?: number | null,
 ): Promise<MaterialVariantRow> {
   const { data, error } = await supabase
     .from('material_variants')
@@ -192,6 +194,7 @@ export async function createMaterialVariant(
       description: description || null,
       unit_of_measure: unitOfMeasure || null,
       weight_kg: weightKg ?? null,
+      area_m2: areaM2 ?? null,
       length_mm: dimensions?.length_mm ?? null,
       width_mm: dimensions?.width_mm ?? null,
       height_mm: dimensions?.height_mm ?? null,

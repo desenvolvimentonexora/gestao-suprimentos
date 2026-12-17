@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../core/materials'
+import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
 import { Modal, Spinner } from '../../components'
 import { formatCurrency, formatDate } from '../../lib/formatters'
 import { computeOrderTotal } from './computeOrderTotal'
@@ -122,8 +123,12 @@ export function DeliveryOrderViewModal({
                             ? displayName.description(item.materialDescription)
                             : displayName.material(item.materialName)}
                         </td>
-                        <td className="py-1 pr-3">{item.quantity}</td>
-                        <td className="py-1 pr-3">{item.unitOfMeasure ?? '—'}</td>
+                        <td className="py-1 pr-3">
+                          {formatDisplayQuantity(item.quantity, item.unitOfMeasure)}
+                        </td>
+                        <td className="py-1 pr-3">
+                          {displayUnitLabel(item.unitOfMeasure) ?? '—'}
+                        </td>
                         <td className="py-1 pr-3">
                           {formatCurrencyBRL(item.quantity * item.unitPrice)}
                         </td>

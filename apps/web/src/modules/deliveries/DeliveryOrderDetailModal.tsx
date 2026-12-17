@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../core/materials'
+import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
 import { useState } from 'react'
 import {
   AlertTriangle,
@@ -232,8 +233,8 @@ export function DeliveryOrderDetailModal({
                   {formatSubpedidoLabel(order.orderNumber, index)} ·{' '}
                   {item.materialCode ?? displayName.material(item.materialName)} ·{' '}
                   {t('deliveryOrderDetailModal.qty', {
-                    quantity: item.quantity,
-                    unit: item.unitOfMeasure ?? '',
+                    quantity: formatDisplayQuantity(item.quantity, item.unitOfMeasure),
+                    unit: displayUnitLabel(item.unitOfMeasure) ?? '',
                   })}
                 </span>
                 <span className="text-ink-muted">

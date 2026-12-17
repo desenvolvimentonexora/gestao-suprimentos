@@ -54,6 +54,8 @@ export interface MaterialVariantRow {
   /** Peso por unidade, sempre em kg (a exibição converte para lb em inglês). */
   weight_kg?: number | null
   /** Dimensões em mm (a exibição converte para polegadas em inglês). */
+  /** Área por unidade, sempre em m² (a exibição converte para ft² em inglês). */
+  area_m2?: number | null
   length_mm?: number | null
   width_mm?: number | null
   height_mm?: number | null

@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../core/materials'
+import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
 import { useState } from 'react'
 import { Clock, Folder, Heart, Search } from 'lucide-react'
 import { Badge, Button, ComingSoonButton } from '../../components'
@@ -241,8 +242,10 @@ export function NegotiatingRequestCard({
                     </td>
                     <td className="px-3 py-2">{item.statusCode ?? '—'}</td>
                     <td className="px-3 py-2">{item.materialDescription ?? '—'}</td>
-                    <td className="px-3 py-2">{item.unitOfMeasure ?? '—'}</td>
-                    <td className="px-3 py-2">{item.quantity}</td>
+                    <td className="px-3 py-2">{displayUnitLabel(item.unitOfMeasure) ?? '—'}</td>
+                    <td className="px-3 py-2">
+                      {formatDisplayQuantity(item.quantity, item.unitOfMeasure)}
+                    </td>
                     <td className="px-3 py-2">
                       {formatItemReference(displayNumber, index)}
                     </td>

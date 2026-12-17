@@ -84,6 +84,7 @@ describe('InsumosModal', () => {
       undefined,
       null,
       { length_mm: null, width_mm: null, height_mm: null, diameter_mm: null },
+      null,
     )
   })
 
@@ -104,6 +105,7 @@ describe('InsumosModal', () => {
       undefined,
       12.5,
       { length_mm: null, width_mm: null, height_mm: null, diameter_mm: null },
+      null,
     )
   })
 
@@ -125,6 +127,7 @@ describe('InsumosModal', () => {
       undefined,
       null,
       { length_mm: 6000, width_mm: null, height_mm: null, diameter_mm: 12.5 },
+      null,
     )
   })
 
@@ -143,6 +146,47 @@ describe('InsumosModal', () => {
     ]
     render(<InsumosModal {...baseProps()} variants={variants} />)
     expect(screen.getByText(/C 6\.000 mm × Ø 10 mm/)).toBeInTheDocument()
+  })
+
+  it('grava a área em m² e mostra na lista', async () => {
+    const onCreateVariant = vi.fn()
+    const { rerender } = render(
+      <InsumosModal {...baseProps()} onCreateVariant={onCreateVariant} />,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: '+ Novo insumo' }))
+    await userEvent.type(screen.getByLabelText('Código'), 'P1')
+    await userEvent.type(screen.getByLabelText('Área por unidade (m²)'), '1,44')
+    await userEvent.click(screen.getByRole('button', { name: 'Adicionar insumo' }))
+
+    expect(onCreateVariant).toHaveBeenCalledWith(
+      expect.any(String),
+      'P1',
+      '',
+      '',
+      undefined,
+      null,
+      { length_mm: null, width_mm: null, height_mm: null, diameter_mm: null },
+      1.44,
+    )
+
+    rerender(
+      <InsumosModal
+        {...baseProps()}
+        variants={[
+          {
+            id: 'v7',
+            materialId: 'm1',
+            materialName: 'Piso',
+            code: 'P1',
+            description: null,
+            unitOfMeasure: null,
+            area_m2: 1.44,
+          },
+        ]}
+      />,
+    )
+    expect(screen.getByText(/Área: 1,44 m²/)).toBeInTheDocument()
   })
 
   it('mostra o peso do insumo na lista', () => {

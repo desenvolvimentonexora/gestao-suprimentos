@@ -1,5 +1,6 @@
 import { useDisplayNames } from '../../core/materials'
 import { formatCurrency } from '../../lib/formatters'
+import { displayUnitLabel, formatDisplayQuantity, toDisplayUnitPrice } from '../../lib/measureUnit'
 import { Fragment, useEffect, useState } from 'react'
 import { TriangleAlert, Trophy } from 'lucide-react'
 import { getCheapestQuotationId, getQuotationTotal } from './combinedPrice'
@@ -241,10 +242,10 @@ export function ComparisonTable({
                       : displayName.material(item.materialName)}
                   </td>
                   <td className={`${COLUMN_DIVIDER} px-3 py-2.5 text-ink-muted`}>
-                    {item.unitOfMeasure ?? '—'}
+                    {displayUnitLabel(item.unitOfMeasure) ?? '—'}
                   </td>
                   <td className={`${COLUMN_DIVIDER} px-3 py-2.5 text-ink-muted`}>
-                    {item.quantity}
+                    {formatDisplayQuantity(item.quantity, item.unitOfMeasure)}
                   </td>
                   {quotations.map((quotation) => {
                     const isExcluded = excludedQuotationIds.includes(
@@ -266,7 +267,9 @@ export function ComparisonTable({
                         >
                           {price?.unitPrice == null
                             ? '—'
-                            : currencyFormatter.format(price.unitPrice)}
+                            : currencyFormatter.format(
+                                toDisplayUnitPrice(price.unitPrice, item.unitOfMeasure),
+                              )}
                         </td>
                         <td
                           data-testid={`itemTotal-${quotation.quotationId}-${item.id}`}
@@ -282,7 +285,7 @@ export function ComparisonTable({
                     className={`${COLUMN_DIVIDER} bg-surface px-3 py-2.5 text-right font-semibold ${bestSupplier ? CHEAPEST_UNIT_PRICE_TEXT : 'text-ink-muted'}`}
                   >
                     {bestSupplier
-                      ? `${bestSupplier.supplierName} — ${currencyFormatter.format(bestSupplier.unitPrice)}`
+                      ? `${bestSupplier.supplierName} — ${currencyFormatter.format(toDisplayUnitPrice(bestSupplier.unitPrice, item.unitOfMeasure))}`
                       : '—'}
                   </td>
                 </tr>
