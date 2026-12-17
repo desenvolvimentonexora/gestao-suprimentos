@@ -25,6 +25,7 @@ import {
   useCategories,
   useCreateMaterial,
   useCreateMaterialVariant,
+  useUpdateMaterialVariant,
   useDeleteMaterial,
   useDeleteMaterialVariant,
   useDeleteSupplier,
@@ -97,6 +98,7 @@ export function AgendaFornecedoresPage({
   const createMaterial = useCreateMaterial(tenantId)
   const createMaterialVariant = useCreateMaterialVariant(tenantId)
   const deleteMaterialVariant = useDeleteMaterialVariant()
+  const updateMaterialVariant = useUpdateMaterialVariant()
   const updateMaterial = useUpdateMaterial()
   const deleteMaterial = useDeleteMaterial()
   const deleteSupplier = useDeleteSupplier()
@@ -338,7 +340,16 @@ export function AgendaFornecedoresPage({
           await queryClient.invalidateQueries({ queryKey: ['material-variants'] })
           await queryClient.invalidateQueries({ queryKey: ['materials'] })
         }}
-        isCreating={createMaterialVariant.isPending}
+        onUpdateVariant={(id, input) =>
+          updateMaterialVariant.mutate(
+            { id, input },
+            {
+              onError: (error) =>
+                setToast({ variant: 'error', message: errorMessage(error) ?? '' }),
+            },
+          )
+        }
+        isCreating={createMaterialVariant.isPending || updateMaterialVariant.isPending}
         onDeleteVariant={(variantId) =>
           deleteMaterialVariant.mutate(variantId, {
             onError: (error) =>

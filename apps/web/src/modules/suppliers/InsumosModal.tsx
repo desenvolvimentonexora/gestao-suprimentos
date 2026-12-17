@@ -1,26 +1,38 @@
 import { useDisplayNames } from '../../core/materials'
 import { useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import { Button, Input, Modal } from '../../components'
 import type {
   MaterialRow,
   MaterialTranslationSuggestion,
   MaterialVariantRow,
+  VariantUpdateInput,
 } from './types'
 import { TranslateMaterialsModal } from './TranslateMaterialsModal'
 import { Spinner } from '../../components'
 import { useLocale } from '../../core/i18n'
 import { isTranslationStale } from '../../lib/displayName'
-import { displayValueToM2, formatArea, getAreaUnit } from '../../lib/area'
+import {
+  displayValueToM2,
+  formatArea,
+  getAreaUnit,
+  m2ToDisplayValue,
+} from '../../lib/area'
 import {
   DIMENSION_KEYS,
   displayValueToMm,
   formatDimensions,
   getLengthUnit,
+  mmToDisplayValue,
   type DimensionKey,
   type Dimensions,
 } from '../../lib/length'
-import { displayValueToKg, formatWeight, getWeightUnit } from '../../lib/weight'
+import {
+  displayValueToKg,
+  formatWeight,
+  getWeightUnit,
+  kgToDisplayValue,
+} from '../../lib/weight'
 import { useTranslation } from 'react-i18next'
 
 export interface InsumosModalProps {
@@ -44,6 +56,7 @@ export interface InsumosModalProps {
   onSaveTranslations: (
     rows: { id: string; name: string; en: string; es: string }[],
   ) => Promise<void>
+  onUpdateVariant: (id: string, input: VariantUpdateInput) => void
   isCreating: boolean
   onDeleteVariant: (variantId: string) => void
   isDeleting: boolean
@@ -54,6 +67,10 @@ const EMPTY_DIMS: Record<DimensionKey, string> = {
   width_mm: '',
   height_mm: '',
   diameter_mm: '',
+}
+
+function formatFieldNumber(n: number, locale: string): string {
+  return n.toLocaleString(locale, { maximumFractionDigits: 4, useGrouping: false })
 }
 
 function parseDecimal(raw: string): number | null {
@@ -87,6 +104,7 @@ export function InsumosModal({
   onCreateVariant,
   onSuggestTranslations,
   onSaveTranslations,
+  onUpdateVariant,
   isCreating,
   onDeleteVariant,
   isDeleting,
@@ -96,6 +114,13 @@ export function InsumosModal({
   const locale = useLocale()
   const [search, setSearch] = useState('')
   const [showNewForm, setShowNewForm] = useState(false)
+  const [editing, setEditing] = useState<{
+    id: string
+    original: MaterialVariantRow
+    weight: string
+    area: string
+    dims: Record<DimensionKey, string>
+  } | null>(null)
   const [materialId, setMaterialId] = useState(materials[0]?.id ?? '')
   const [code, setCode] = useState('')
   const [description, setDescription] = useState('')
@@ -157,6 +182,43 @@ export function InsumosModal({
 
   function closeNewForm() {
     setShowNewForm(false)
+    setEditing(null)
+  }
+
+  function openEditForm(variant: MaterialVariantRow) {
+    const field = (n: number | null | undefined) =>
+      n == null ? '' : formatFieldNumber(n, locale)
+    const weightField = field(
+      variant.weight_kg == null ? null : kgToDisplayValue(variant.weight_kg, locale),
+    )
+    const areaField = field(
+      variant.area_m2 == null ? null : m2ToDisplayValue(variant.area_m2, locale),
+    )
+    const dimFields = Object.fromEntries(
+      DIMENSION_KEYS.map((k) => [
+        k,
+        field(variant[k] == null ? null : mmToDisplayValue(variant[k], locale)),
+      ]),
+    ) as Record<DimensionKey, string>
+    setMaterialId(variant.materialId)
+    setCode(variant.code ?? '')
+    setDescription(variant.description ?? '')
+    setUnitOfMeasure(variant.unitOfMeasure ?? '')
+    setWeight(weightField)
+    setArea(areaField)
+    setDims(dimFields)
+    setTranslateEnabled(Boolean(variant.translate_enabled))
+    setEn(variant.description_i18n?.en ?? '')
+    setEs(variant.description_i18n?.es ?? '')
+    setSuggestError(null)
+    setEditing({
+      id: variant.id,
+      original: variant,
+      weight: weightField,
+      area: areaField,
+      dims: dimFields,
+    })
+    setShowNewForm(true)
   }
 
   const weightUnit = getWeightUnit(locale)
@@ -182,6 +244,44 @@ export function InsumosModal({
 
   function handleCreate() {
     if (!materialId || !code.trim() || weightInvalid || dimsInvalid || areaInvalid) return
+    if (editing) {
+      // Campo que o usuário não tocou mantém o valor gravado (evita perder precisão na ida e volta de unidades).
+      const o = editing.original
+      onUpdateVariant(editing.id, {
+        materialId,
+        code: code.trim(),
+        description: description.trim(),
+        unitOfMeasure: unitOfMeasure.trim(),
+        translation:
+          translateEnabled && description.trim()
+            ? { en: en.trim(), es: es.trim() }
+            : undefined,
+        weightKg:
+          weight === editing.weight
+            ? (o.weight_kg ?? null)
+            : parsedWeight === null
+              ? null
+              : displayValueToKg(parsedWeight, locale),
+        areaM2:
+          area === editing.area
+            ? (o.area_m2 ?? null)
+            : parsedArea === null
+              ? null
+              : displayValueToM2(parsedArea, locale),
+        dimensions: Object.fromEntries(
+          parsedDims.map(([k, v]) => [
+            k,
+            dims[k] === editing.dims[k]
+              ? (o[k] ?? null)
+              : v === null
+                ? null
+                : displayValueToMm(v, locale),
+          ]),
+        ) as Dimensions,
+      })
+      closeNewForm()
+      return
+    }
     onCreateVariant(
       materialId,
       code.trim(),
@@ -352,7 +452,9 @@ export function InsumosModal({
                   isCreating
                 }
               >
-                {t('insumosModal.adicionarInsumo')}
+                {editing
+                  ? t('insumosModal.salvarAlteracoes')
+                  : t('insumosModal.adicionarInsumo')}
               </Button>
               <Button type="button" variant="ghost" onClick={closeNewForm}>
                 {t('insumosModal.cancelar')}
@@ -439,6 +541,20 @@ export function InsumosModal({
                       {t('insumoTranslation.stale')}
                     </span>
                   )}
+                <button
+                  type="button"
+                  aria-label={t('insumosModal.editItem', {
+                    name: variantLabel(
+                      variant,
+                      displayName.material,
+                      displayName.description,
+                    ),
+                  })}
+                  onClick={() => openEditForm(variant)}
+                  className="shrink-0 text-ink-muted hover:text-ink"
+                >
+                  <Pencil size={16} aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   aria-label={t('insumosModal.deleteItem', {

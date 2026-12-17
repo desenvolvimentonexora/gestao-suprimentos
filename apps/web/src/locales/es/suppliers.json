@@ -75,7 +75,9 @@
     "unidade": "Unidad",
     "adicionarInsumo": "Agregar insumo",
     "cancelar": "Cancelar",
-    "nenhumInsumoEncontrado": "No se encontraron insumos."
+    "nenhumInsumoEncontrado": "No se encontraron insumos.",
+    "editItem": "Editar {{name}}",
+    "salvarAlteracoes": "Guardar cambios"
   },
   "materialColumn": {
     "edit": "Editar {{name}}",

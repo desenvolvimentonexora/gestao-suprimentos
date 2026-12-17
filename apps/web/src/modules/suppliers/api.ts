@@ -1,6 +1,7 @@
 import { supabase } from '../../lib/supabase'
 import type { Dimensions } from '../../lib/length'
 import type { SupplierFormValues } from './SupplierFormModal'
+import type { VariantUpdateInput } from './types'
 import type {
   CategoryRow,
   CompanyCandidate,
@@ -172,6 +173,39 @@ export async function saveVariantTranslations(
       .eq('id', row.id)
     if (error) throw error
   }
+}
+
+export async function updateMaterialVariant(
+  id: string,
+  input: VariantUpdateInput,
+): Promise<void> {
+  const description = input.description.trim()
+  const { error } = await supabase
+    .from('material_variants')
+    .update({
+      material_id: input.materialId,
+      code: input.code.trim() || null,
+      description: description || null,
+      unit_of_measure: input.unitOfMeasure.trim() || null,
+      weight_kg: input.weightKg,
+      area_m2: input.areaM2,
+      length_mm: input.dimensions.length_mm ?? null,
+      width_mm: input.dimensions.width_mm ?? null,
+      height_mm: input.dimensions.height_mm ?? null,
+      diameter_mm: input.dimensions.diameter_mm ?? null,
+      ...(input.translation && description
+        ? {
+            translate_enabled: true,
+            description_i18n: {
+              en: input.translation.en.trim(),
+              es: input.translation.es.trim(),
+            },
+            description_i18n_source: description,
+          }
+        : { translate_enabled: false }),
+    })
+    .eq('id', id)
+  if (error) throw error
 }
 
 export async function createMaterialVariant(

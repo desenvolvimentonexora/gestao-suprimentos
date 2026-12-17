@@ -75,7 +75,9 @@
     "unidade": "Unit",
     "adicionarInsumo": "Add supply",
     "cancelar": "Cancel",
-    "nenhumInsumoEncontrado": "No supplies found."
+    "nenhumInsumoEncontrado": "No supplies found.",
+    "editItem": "Edit {{name}}",
+    "salvarAlteracoes": "Save changes"
   },
   "materialColumn": {
     "edit": "Edit {{name}}",

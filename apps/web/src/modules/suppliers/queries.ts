@@ -8,6 +8,7 @@ import type { Dimensions } from '../../lib/length'
 import {
   createMaterial,
   createMaterialVariant,
+  updateMaterialVariant,
   createSupplier,
   deleteMaterial,
   deleteMaterialVariant,
@@ -31,7 +32,7 @@ import {
 } from './api'
 import type { SupplierFormValues } from './SupplierFormModal'
 import type { SupplierFilter } from './api'
-import type { MaterialFormValues } from './types'
+import type { MaterialFormValues, VariantUpdateInput } from './types'
 
 export function useCategories() {
   return useQuery({ queryKey: ['supply-categories'], queryFn: fetchCategories })
@@ -43,6 +44,19 @@ export function useMaterials() {
 
 export function useMaterialVariants() {
   return useQuery({ queryKey: ['material-variants'], queryFn: fetchMaterialVariants })
+}
+
+export function useUpdateMaterialVariant() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: VariantUpdateInput }) =>
+      updateMaterialVariant(id, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['material-variants'] })
+      queryClient.invalidateQueries({ queryKey: ['materials'] })
+    },
+  })
 }
 
 export function useCreateMaterialVariant(tenantId: string) {

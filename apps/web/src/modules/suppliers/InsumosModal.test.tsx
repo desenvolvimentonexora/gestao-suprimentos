@@ -35,6 +35,7 @@ function baseProps() {
     materials,
     variants,
     onCreateVariant: vi.fn(),
+    onUpdateVariant: vi.fn(),
     isCreating: false,
     onDeleteVariant: vi.fn(),
     onSuggestTranslations: vi.fn().mockResolvedValue([]),
@@ -187,6 +188,48 @@ describe('InsumosModal', () => {
       />,
     )
     expect(screen.getByText(/Área: 1,44 m²/)).toBeInTheDocument()
+  })
+
+  it('edita um insumo existente e só regrava o que foi alterado', async () => {
+    const onUpdateVariant = vi.fn()
+    const variants = [
+      {
+        id: 'v5',
+        materialId: 'm1',
+        materialName: 'Cimento',
+        code: 'C1',
+        description: 'saco',
+        unitOfMeasure: 'kg',
+        weight_kg: 50,
+        length_mm: 6000,
+      },
+    ]
+    render(
+      <InsumosModal
+        {...baseProps()}
+        variants={variants}
+        onUpdateVariant={onUpdateVariant}
+      />,
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: /^Editar Cimento/ }))
+    expect(screen.getByLabelText('Peso por unidade (kg)')).toHaveValue('50')
+    expect(screen.getByLabelText('Código')).toHaveValue('C1')
+
+    await userEvent.clear(screen.getByLabelText('Área por unidade (m²)'))
+    await userEvent.type(screen.getByLabelText('Área por unidade (m²)'), '2,5')
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }))
+
+    expect(onUpdateVariant).toHaveBeenCalledWith('v5', {
+      materialId: 'm1',
+      code: 'C1',
+      description: 'saco',
+      unitOfMeasure: 'kg',
+      translation: undefined,
+      weightKg: 50,
+      areaM2: 2.5,
+      dimensions: { length_mm: 6000, width_mm: null, height_mm: null, diameter_mm: null },
+    })
   })
 
   it('mostra o peso do insumo na lista', () => {

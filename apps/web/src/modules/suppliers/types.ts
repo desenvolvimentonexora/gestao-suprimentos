@@ -1,3 +1,4 @@
+import type { Dimensions } from '../../lib/length'
 export interface CategoryRow {
   id: string
   name: string
@@ -39,6 +40,18 @@ export interface MaterialRow {
   categoryId: string
   supplierCount: number
   icon: string
+}
+
+/** Campos editáveis de um insumo; usado ao atualizar (todos os valores já em unidades de gravação: kg, mm, m²). */
+export interface VariantUpdateInput {
+  materialId: string
+  code: string
+  description: string
+  unitOfMeasure: string
+  translation?: { en: string; es: string }
+  weightKg: number | null
+  areaM2: number | null
+  dimensions: Dimensions
 }
 
 export interface MaterialVariantRow {

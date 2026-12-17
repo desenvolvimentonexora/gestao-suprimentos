@@ -25,7 +25,9 @@
     "adicionarInsumo": "Adicionar insumo",
     "cancelar": "Cancelar",
     "nenhumInsumoEncontrado": "Nenhum insumo encontrado.",
-    "deleteItem": "Excluir {{name}}"
+    "deleteItem": "Excluir {{name}}",
+    "editItem": "Editar {{name}}",
+    "salvarAlteracoes": "Salvar alterações"
   },
   "materialColumn": {
     "nomeDoMaterial": "Nome do material",
