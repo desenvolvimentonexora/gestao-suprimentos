@@ -13,7 +13,7 @@ import {
   ShoppingCart,
   User,
 } from 'lucide-react'
-import { Button, Modal, Spinner } from '../../components'
+import { Button, MeasureTotals, Modal, Spinner } from '../../components'
 import { formatCurrency, formatDate, formatLongDate } from '../../lib/formatters'
 import { buildCobrancaMessage } from './buildCobrancaMessage'
 import { openMailto } from './buildMailtoUrl'
@@ -243,6 +243,7 @@ export function DeliveryOrderDetailModal({
               </li>
             ))}
           </ul>
+          <MeasureTotals items={order.items} className="mt-2" />
         </div>
 
         <DeliveryNotesField

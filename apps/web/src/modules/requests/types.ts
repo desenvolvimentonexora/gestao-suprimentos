@@ -1,3 +1,4 @@
+import type { MeasureFields } from '../../lib/measureTotals'
 export type RequestStatus =
   | 'draft'
   | 'open'
@@ -9,7 +10,7 @@ export type RequestStatus =
   | 'extension_requested'
   | 'released_to_dispatch'
 
-export interface RequestItemRow {
+export interface RequestItemRow extends MeasureFields {
   id: string
   /** Na verdade o id da variante (material_variants.id) — a requisição fica amarrada ao código exato. */
   materialId: string

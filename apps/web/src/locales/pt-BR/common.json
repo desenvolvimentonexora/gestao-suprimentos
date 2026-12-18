@@ -60,5 +60,12 @@
     "usdBrl": "Dólar/R$",
     "eurBrl": "Euro/R$",
     "eurUsd": "Euro/US$"
+  },
+  "measureTotals": {
+    "title": "Totais físicos",
+    "weight": "Peso total",
+    "length": "Comprimento total",
+    "area": "Área total",
+    "partial": "({{covered}} de {{total}} itens com dado)"
   }
 }

@@ -1,6 +1,11 @@
 import { useDisplayNames } from '../../core/materials'
+import { MeasureTotals } from '../../components'
 import { formatCurrency } from '../../lib/formatters'
-import { displayUnitLabel, formatDisplayQuantity, toDisplayUnitPrice } from '../../lib/measureUnit'
+import {
+  displayUnitLabel,
+  formatDisplayQuantity,
+  toDisplayUnitPrice,
+} from '../../lib/measureUnit'
 import { Fragment, useEffect, useState } from 'react'
 import { TriangleAlert, Trophy } from 'lucide-react'
 import { getCheapestQuotationId, getQuotationTotal } from './combinedPrice'
@@ -328,6 +333,15 @@ export function ComparisonTable({
                 </td>
               ))}
               <td className={COLUMN_DIVIDER} />
+            </tr>
+
+            <tr>
+              <td
+                colSpan={4 + quotations.length * 2}
+                className="border-b border-line px-3 py-2"
+              >
+                <MeasureTotals items={requestItems} />
+              </td>
             </tr>
 
             <tr>

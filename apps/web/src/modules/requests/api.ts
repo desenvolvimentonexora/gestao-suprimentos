@@ -18,7 +18,7 @@ export async function fetchRequests(): Promise<RequestRow[]> {
   const { data, error } = await supabase
     .from('requests')
     .select(
-      'id, status, needed_by, external_ref, sequence_number, created_at, subject_category, notes, negotiating_started_at, dispatch_blocked_reason, units(id, name), negotiator:users!negotiator_id(id, full_name), request_items(id, material_variant_id, quantity, unit_of_measure, status_code, authorized_at, pendente, motivo_pendencia, deleted_at, material_variants(code, description, materials(name))), quotations(id, status, deleted_at)',
+      'id, status, needed_by, external_ref, sequence_number, created_at, subject_category, notes, negotiating_started_at, dispatch_blocked_reason, units(id, name), negotiator:users!negotiator_id(id, full_name), request_items(id, material_variant_id, quantity, unit_of_measure, status_code, authorized_at, pendente, motivo_pendencia, deleted_at, material_variants(code, description, weight_kg, length_mm, area_m2, materials(name))), quotations(id, status, deleted_at)',
     )
     .is('deleted_at', null)
     .order('created_at', { ascending: false })
@@ -54,6 +54,9 @@ export async function fetchRequests(): Promise<RequestRow[]> {
         materialName: item.material_variants?.materials?.name ?? '',
         materialCode: item.material_variants?.code ?? null,
         materialDescription: item.material_variants?.description ?? null,
+        weightKg: item.material_variants?.weight_kg ?? null,
+        lengthMm: item.material_variants?.length_mm ?? null,
+        areaM2: item.material_variants?.area_m2 ?? null,
         quantity: Number(item.quantity),
         unitOfMeasure: item.unit_of_measure,
         statusCode: item.status_code,

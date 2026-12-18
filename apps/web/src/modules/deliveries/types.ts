@@ -1,3 +1,4 @@
+import type { MeasureFields } from '../../lib/measureTotals'
 export type DeliveryOrderApiStatus = 'issued' | 'cancelled'
 
 export type DeliveryStatus = 'atrasado' | 'hoje' | 'no_prazo' | 'chegou_ar_pendente'
@@ -20,7 +21,7 @@ export interface UnitOption {
   name: string
 }
 
-export interface DeliveryOrderItemDetail {
+export interface DeliveryOrderItemDetail extends MeasureFields {
   id: string
   materialCode: string | null
   materialName: string

@@ -1,6 +1,6 @@
 import { useDisplayNames } from '../../core/materials'
 import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
-import { Modal, Spinner } from '../../components'
+import { MeasureTotals, Modal, Spinner } from '../../components'
 import { formatCurrency, formatDate } from '../../lib/formatters'
 import { computeOrderTotal } from './computeOrderTotal'
 import { filterPendingItems } from './filterPendingItems'
@@ -75,6 +75,8 @@ export function DeliveryOrderViewModal({
             </div>
           ))}
         </div>
+
+        <MeasureTotals items={order.items} />
 
         <div>
           <p className="mb-2 text-sm font-medium text-ink">

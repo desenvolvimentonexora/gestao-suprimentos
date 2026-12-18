@@ -61,3 +61,17 @@ export function formatDimensions(
     .map((k) => `${labels[k]} ${formatLength(dims[k] as number, locale)}`)
     .join(' × ')
 }
+
+/** Comprimento somado (muitos itens): metros em pt/es, pés em en. */
+export function formatLengthTotal(
+  mm: number,
+  locale: Locale = getActiveLocale(),
+): string {
+  const feet = getLengthUnit(locale) === 'in'
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: feet ? 'foot' : 'meter',
+    unitDisplay: 'short',
+    maximumFractionDigits: 2,
+  }).format(feet ? mm / 304.8 : mm / 1000)
+}

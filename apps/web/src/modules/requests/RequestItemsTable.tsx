@@ -1,4 +1,5 @@
 import { useDisplayNames } from '../../core/materials'
+import { MeasureTotals } from '../../components'
 import { displayUnitLabel, formatDisplayQuantity } from '../../lib/measureUnit'
 import { formatDate as formatDateValue, formatIsoDateOnly } from '../../lib/formatters'
 import { formatItemReference } from './formatItemReference'
@@ -100,6 +101,7 @@ export function RequestItemsTable({
           ))}
         </tbody>
       </table>
+      <MeasureTotals items={items} className="border-t border-line px-3 py-2" />
     </div>
   )
 }

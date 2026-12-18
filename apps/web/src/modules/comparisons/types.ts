@@ -1,7 +1,8 @@
+import type { MeasureFields } from '../../lib/measureTotals'
 export type ComparisonStatus =
   'draft' | 'pending_approval' | 'approved' | 'pending_release' | 'released' | 'rejected'
 
-export interface ComparisonRequestItemRow {
+export interface ComparisonRequestItemRow extends MeasureFields {
   id: string
   materialName: string
   materialDescription: string | null

@@ -64,7 +64,7 @@ const DELIVERY_ORDER_DETAIL_COLUMNS = `
   requests(needed_by, negotiator:users!negotiator_id(full_name)),
   order_items(
     id, quantity, unit_price, delivered_at, material_name_raw,
-    material_variants(code, description, materials(name)),
+    material_variants(code, description, weight_kg, length_mm, area_m2, materials(name)),
     request_items(unit_of_measure),
     suppliers(id, name, city, supplier_contacts(id, name, phone, email))
   )
@@ -118,6 +118,9 @@ export async function fetchDeliveryOrderDetail(
       materialCode: item.material_variants?.code ?? null,
       materialName: item.material_variants?.materials?.name ?? item.material_name_raw,
       materialDescription: item.material_variants?.description ?? null,
+      weightKg: item.material_variants?.weight_kg ?? null,
+      lengthMm: item.material_variants?.length_mm ?? null,
+      areaM2: item.material_variants?.area_m2 ?? null,
       unitOfMeasure: item.request_items?.unit_of_measure ?? null,
       quantity: Number(item.quantity),
       unitPrice: Number(item.unit_price),

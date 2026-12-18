@@ -44,7 +44,7 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
   const { data, error } = await supabase
     .from('requests')
     .select(
-      'id, units(name), external_ref, sequence_number, request_items(id, quantity, unit_of_measure, deleted_at, material_variants(description, materials(name))), quotations(id, status, deleted_at, freight_amount, payment_terms, delivery_days, suppliers(name), quotation_items(id, request_item_id, unit_price, lead_time_days))',
+      'id, units(name), external_ref, sequence_number, request_items(id, quantity, unit_of_measure, deleted_at, material_variants(description, weight_kg, length_mm, area_m2, materials(name))), quotations(id, status, deleted_at, freight_amount, payment_terms, delivery_days, suppliers(name), quotation_items(id, request_item_id, unit_price, lead_time_days))',
     )
     .eq('status', 'negotiating')
     .is('deleted_at', null)
@@ -108,6 +108,9 @@ export async function fetchComparableRequests(): Promise<ComparableRequestRow[]>
           id: item.id,
           materialName: item.material_variants?.materials?.name ?? '',
           materialDescription: item.material_variants?.description ?? null,
+          weightKg: item.material_variants?.weight_kg ?? null,
+          lengthMm: item.material_variants?.length_mm ?? null,
+          areaM2: item.material_variants?.area_m2 ?? null,
           quantity: Number(item.quantity),
           unitOfMeasure: item.unit_of_measure,
         }))
